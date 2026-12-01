@@ -527,10 +527,9 @@ function checkFit() {
 /* ---------- the line under the sheet ---------- */
 // Left: the Git branch these pages are from (js/branch.js). Middle: the page's file
 // name, such as "pages/p001.html". Both are read-only and appear when the pointer
-// is over the line. Right: icons that go to the beginning, the Contents, the Commentary
-// and the end,
-// and a small note icon, amber while annotations are on and dimmed grey while they're off;
-// clicking it switches them.
+// is over the line. Right: icons that go to the beginning, the Contents, the
+// Commentary and the end, then a small note icon, amber while annotations are on and
+// dimmed grey while they're off; clicking it switches them.
 const NOTE_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h12a1 1 0 0 1 1 1v8.5l-4.5 4.5H4a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1z"/><path d="M17 13h-3.5a1 1 0 0 0-1 1v3.5"/><path d="M6.5 7.5h7M6.5 10.5h4.5"/></svg>';
 // Where the icons beside it go. To have the contents icon open the Commentary's
 // contents instead, change CONTENTS_PAGE to 'commentary-contents.html'. FIRST_PAGE is
