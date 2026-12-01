@@ -66,6 +66,34 @@ pages, so serve the folder over HTTP. Any of these works:
   <https://nodejs.org/api/net.html#serverlistenport-host-backlog-callback>;
   how the browser is started: <https://nodejs.org/api/child_process.html#child_processspawncommand-args-options>;
   `xdg-open`: <https://portland.freedesktop.org/doc/xdg-open.html>
+  **`?pull`: update from GitHub without leaving the browser.** With `./launch` running,
+  add `?pull` to any page's address, for example
+  `http://127.0.0.1:PORT/pages/p100.html?pull`. The server runs
+
+  ```bash
+  git pull --ff-only
+  ```
+
+  in this folder, shows what git printed, and after 3 seconds goes back to the same page
+  without `?pull`, so you see the new version.
+
+  - `git pull` fetches the newest commits from GitHub (`origin`) and brings this copy up
+    to date. Docs: <https://git-scm.com/docs/git-pull>
+  - `--ff-only` only ever moves this copy forward to what GitHub has. If this copy has
+    commits of its own that GitHub doesn't, git refuses instead of making a merge commit,
+    the page says "Not pulled", and nothing changes. Docs:
+    <https://git-scm.com/docs/git-pull#Documentation/git-pull.txt---ff-only>
+  - git runs directly (Node's `execFile`, no shell), in this folder, one pull at a time,
+    and is stopped if it hasn't finished in 2 minutes (`PULL_TIMEOUT` in `launch.js`). It
+    uses the same SSH keys and credentials as the terminal that ran `./launch`; if your
+    key needs a passphrase, the prompt appears in that terminal. Docs:
+    <https://nodejs.org/api/child_process.html#child_processexecfilefile-args-options-callback>
+  - Only this computer can ask: the server answers only on `127.0.0.1`, and it refuses a
+    `?pull` that another web site sends (the browser marks those `Sec-Fetch-Site:
+    cross-site`) or that names another host. Docs:
+    <https://www.w3.org/TR/fetch-metadata/#sec-fetch-site-header>
+  - On GitHub Pages, and with WebStorm's or Python's server, there is nothing to run git,
+    so `?pull` does nothing there.
 - **WebStorm**: right-click `index.html` → *Open in Browser*. WebStorm's built-in server
   serves the project (http://localhost:63342/…). Docs:
   <https://www.jetbrains.com/help/webstorm/configuring-browsers.html>
