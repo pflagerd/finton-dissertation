@@ -14,8 +14,9 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
 | `css/dissertation.css` | The printed page: letter-size sheet, margins, Computer Modern type, headings, maths, tables. |
-| `css/reader.css` | The desk around the page: page-turn arrows, highlight marks, notes, pop-ups. |
-| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, notes, fit-to-screen, overfull-page warning. |
+| `css/reader.css` | The desk around the page: page-turn arrows, highlight marks, notes, pop-ups, right-click menu, the line under the page. |
+| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, notes, the right-click menu and annotations switch, the line under the page, fit-to-screen, overfull-page warning. |
+| `js/branch.js` | One line: the name of the Git branch, shown under every page. Change it on each branch. |
 | `js/pages.js` | ES module: the page list and section headings. Generated; see below. |
 | `fonts/` | CMU Serif and CMU Sans Serif (WOFF2), SIL Open Font License (`fonts/OFL.txt`). |
 | `tools/convert.py` | Turns PDF pages into page files. Made every page except Chapter 1. |
@@ -57,9 +58,30 @@ left and right arrow keys turn pages too, as do Page Up at the top of a page and
 Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrows`) and the
 `.turn` rules in `css/reader.css`.
 
-Under each page, the page's own file name (`pages/p001.html` and so on) appears when you
-hover just below the sheet, so you know which file to open in WebStorm. It's plain text, not a
-link (`fileLabel` in `js/reader.js`, `.pagefile` in `css/reader.css`).
+## The line under each page
+
+- **Left:** the Git branch these pages are from, such as `branch: master`. A web page can't
+  ask Git its branch, so the name lives in one line of `js/branch.js`. On a new branch
+  (say, one with only your own notes), change that line once and commit it there.
+- **Middle:** the page's own file name (`pages/p001.html` and so on), so you know which
+  file to open in WebStorm.
+- **Right:** the annotations icon, a small note card. It's amber while annotations are on
+  and dimmed grey while they're off; clicking it switches them.
+
+The branch and file name are plain text, not links, and appear when the pointer is over the
+line. The code is `footLine` in `js/reader.js` and `.pagefoot` in `css/reader.css`.
+
+## Showing and hiding annotations
+
+Right-click anywhere on a page for a menu with one entry, **Show annotations**, ticked while
+they're on. Clicking it, clicking the icon under the page, or pressing **A** switches them.
+"Annotations" means everything added on top of the printed page: highlighted terms, outlined
+figures, their pop-ups and notes, and the dotted underline on cross-reference links (the links
+still work). The markup stays in the page either way; off just sets `class="annotations-off"`
+on `<body>`. They start on, and the choice is remembered across pages in that browser
+(`localStorage`). Shift+right-click gives the browser's own menu. The code is under
+"annotations on and off" and "right-click menu" in `js/reader.js`, and `.ctxmenu` in
+`css/reader.css`.
 
 ## Adding a note
 

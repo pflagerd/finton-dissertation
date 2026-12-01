@@ -2,9 +2,11 @@
 // Loaded by every page as <script type="module" src="../js/reader.js">.
 // It adds the page-turn arrows, turns pages with the arrow keys, scales the sheet to fit
 // small screens, and shows each <aside class="note"> as a pop-up on its marked
-// phrase and as a margin note beside the page.
+// phrase and as a margin note beside the page. Right-clicking opens a small menu
+// whose "Show annotations" switches all of that on and off.
 
 import { pages } from './pages.js';
+import { branch } from './branch.js';
 
 const body = document.body;
 const sheet = document.querySelector('.sheet');
@@ -64,7 +66,8 @@ document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (e.key === 'ArrowLeft' || atTop()) go(pages[index - 1]); }
   else if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (e.key === 'ArrowRight' || atBottom()) go(pages[index + 1]); }
-  else if (e.key === 'Escape') hidePop();
+  else if (e.key === 'Escape') { hidePop(); closeMenu(); }
+  else if ((e.key === 'a' || e.key === 'A') && !e.shiftKey) setAnnotations(!annotationsOn());
 });
 const atTop = () => scrollY <= 0;
 const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
@@ -74,6 +77,7 @@ function fit() {
   const avail = document.documentElement.clientWidth - 24;
   const f = Math.min(1, avail / (8.5 * 96));
   sheet.style.setProperty('--fit', f.toFixed(4));
+  if (foot) foot.style.setProperty('--fit', f.toFixed(4));
   return f;
 }
 
@@ -103,8 +107,8 @@ function collectNotes() {
     a.addEventListener('focus', () => showPop(id, a));
     a.addEventListener('blur', hideSoon);
     a.addEventListener('click', (e) => {
-      if (body.classList.contains('marks-off') && a.matches('a.term')) return;
       e.preventDefault();
+      if (!annotationsOn()) return;
       // A mouse already opened it on hover or focus; a tap toggles it.
       if (pop.dataset.for === id && !pop.hidden && !matchMedia('(hover: hover)').matches) { hidePop(); return; }
       showPop(id, a);
@@ -160,7 +164,7 @@ function showSoon(id, a) { clearTimeout(hideTimer); clearTimeout(showTimer); sho
 function hideSoon() { clearTimeout(showTimer); clearTimeout(hideTimer); hideTimer = setTimeout(hidePop, 250); }
 
 function showPop(id, a) {
-  if (body.classList.contains('marks-off')) return;
+  if (!annotationsOn()) return;
   clearTimeout(hideTimer);
   const rec = noteFor.get(id);
   if (!rec) return;
@@ -196,20 +200,94 @@ function checkFit() {
   if (over) console.warn(`This page runs ${Math.round((tall - PAGE_PX) * 0.75)} pt past the bottom of the sheet (red line).`);
 }
 
-/* ---------- the page file's name, under the sheet ---------- */
-// A read-only label such as "pages/p001.html", invisible until hovered.
-function fileLabel() {
+/* ---------- the line under the sheet ---------- */
+// Left: the Git branch these pages are from (js/branch.js). Middle: the page's file
+// name, such as "pages/p001.html". Both are read-only and appear when the pointer
+// is over the line. Right: a small note icon, amber while annotations are on and
+// dimmed grey while they're off; clicking it switches them.
+const NOTE_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h12a1 1 0 0 1 1 1v8.5l-4.5 4.5H4a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1z"/><path d="M17 13h-3.5a1 1 0 0 0-1 1v3.5"/><path d="M6.5 7.5h7M6.5 10.5h4.5"/></svg>';
+let foot = null, annButton = null;
+function footLine() {
   const name = (pages[index] && pages[index].file) || location.pathname.split('/').pop();
-  const p = document.createElement('p');
-  p.className = 'pagefile';
-  p.textContent = `pages/${name}`;
-  sheet.after(p);
+  foot = document.createElement('div');
+  foot.className = 'pagefoot';
+  const b = document.createElement('span'); b.className = 'branch'; b.textContent = `branch: ${branch}`;
+  const f = document.createElement('span'); f.className = 'pagefile'; f.textContent = `pages/${name}`;
+  annButton = document.createElement('button');
+  annButton.type = 'button'; annButton.className = 'ann-icon'; annButton.innerHTML = NOTE_ICON;
+  annButton.addEventListener('click', () => setAnnotations(!annotationsOn()));
+  foot.append(b, f, annButton);
+  sheet.after(foot);
 }
+
+/* ---------- annotations on and off ---------- */
+// "Annotations" are everything added on top of the printed page: highlighted
+// terms, outlined figures, their pop-ups and notes, and the dotted underline on
+// cross-reference links (the links still work). Off = body.annotations-off; the
+// markup stays in the page. The choice is remembered across pages in this browser.
+const ANN_KEY = 'finton-annotations';
+const annotationsOn = () => !body.classList.contains('annotations-off');
+function setAnnotations(on, remember = true) {
+  body.classList.toggle('annotations-off', !on);
+  menuItem.setAttribute('aria-checked', String(on));
+  if (annButton) {
+    annButton.setAttribute('aria-pressed', String(on));
+    annButton.setAttribute('aria-label', 'Show annotations');
+    annButton.title = on ? 'Annotations are on: click (or press A) to hide them' : 'Annotations are off: click (or press A) to show them';
+  }
+  if (!on) hidePop();
+  else requestAnimationFrame(placeMargin);
+  if (remember) try { localStorage.setItem(ANN_KEY, on ? 'on' : 'off'); } catch { /* storage blocked: just not remembered */ }
+}
+function savedAnnotations() {
+  try { return localStorage.getItem(ANN_KEY) !== 'off'; } catch { return true; }
+}
+
+/* ---------- right-click menu ---------- */
+// Replaces the browser's own menu with one entry, "Show annotations" (a tick
+// when on). Shift+right-click still gives the browser's own menu.
+const menu = document.createElement('div');
+menu.className = 'ctxmenu'; menu.hidden = true; menu.setAttribute('role', 'menu');
+menu.innerHTML = '<button type="button" class="ctxitem" role="menuitemcheckbox" aria-checked="true"><span class="tick" aria-hidden="true"></span><span>Show annotations</span><kbd>A</kbd></button>';
+const menuItem = menu.querySelector('.ctxitem');
+menuItem.addEventListener('click', () => { setAnnotations(!annotationsOn()); closeMenu(); });
+menu.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); closeMenu(); } });
+
+function openMenu(x, y) {
+  menu.hidden = false;
+  const vw = document.documentElement.clientWidth, vh = innerHeight;
+  menu.style.left = `${Math.max(4, Math.min(x, vw - menu.offsetWidth - 4))}px`;
+  menu.style.top = `${Math.max(4, Math.min(y, vh - menu.offsetHeight - 4))}px`;
+  menuItem.focus({ preventScroll: true });
+}
+function closeMenu() {
+  if (menu.hidden) return;
+  const hadFocus = menu.contains(document.activeElement);
+  menu.hidden = true;
+  if (hadFocus && opener && opener.isConnected) opener.focus({ preventScroll: true });
+}
+let opener = null;
+document.addEventListener('contextmenu', (e) => {
+  if (e.shiftKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  e.preventDefault();
+  hidePop();
+  opener = document.activeElement;
+  let x = e.clientX, y = e.clientY;
+  if (!x && !y) { // opened from the keyboard's menu key: put it by the focused thing or the page
+    const r = (opener && opener !== body ? opener : sheet).getBoundingClientRect();
+    x = r.left + 12; y = Math.max(r.top, 0) + 12;
+  }
+  openMenu(x, y);
+});
+document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target)) closeMenu(); }, true);
+addEventListener('scroll', closeMenu, { passive: true });
+addEventListener('blur', closeMenu);
 
 /* ---------- start ---------- */
 arrows();
-fileLabel();
-body.append(pop);
+footLine();
+body.append(pop, menu);
+setAnnotations(savedAnnotations(), false);
 collectNotes();
 fit();
 const relayout = () => { fit(); placeMargin(); placeArrows(); checkFit(); };
@@ -217,8 +295,8 @@ placeArrows();
 // Pictures loading or an overfull page change the sheet's height: keep the arrows centred on it.
 if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(sheet);
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
-addEventListener('resize', () => { hidePop(); relayout(); });
+addEventListener('resize', () => { hidePop(); closeMenu(); relayout(); });
 if (location.hash) {
   const id = location.hash.slice(1);
-  if (noteFor.has(id)) requestAnimationFrame(() => showPop(id, noteFor.get(id).anchors[0]));
+  if (noteFor.has(id) && annotationsOn()) requestAnimationFrame(() => showPop(id, noteFor.get(id).anchors[0]));
 }
