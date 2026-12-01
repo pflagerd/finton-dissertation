@@ -1,0 +1,8 @@
+{
+  "name": "finton-dissertation",
+  "private": true,
+  "description": "Dr. Finton's dissertation as hand-editable web pages",
+  "scripts": {
+    "start": "node launch.js"
+  }
+}

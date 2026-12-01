@@ -11,6 +11,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | Path | What it is |
 |---|---|
 | `index.html` | The way in: sends the browser straight to the cover, `pages/p001.html`. The printed Contents is `pages/p005.html`. |
+| `launch.js`, `package.json` | The launcher: serves the folder on a free port and opens it in your browser (see "Running it"). |
 | `pages/w01-cognitive-economy.html` … | Write-up pages, after the last page: one full write-up each, for a phrase marked in the text (see "Marking a phrase"). |
 | `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
@@ -27,8 +28,28 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 ## Running it
 
 The pages load `js/reader.js` as an ES module, and browsers refuse modules from `file://`
-pages, so serve the folder over HTTP. Either:
+pages, so serve the folder over HTTP. Any of these works:
 
+- **The launcher**, from this folder:
+
+  ```bash
+  node launch.js
+  ```
+
+  - `node` runs the script with Node.js; `launch.js` uses only Node's built-in modules,
+    so there's nothing to install.
+  - It serves this folder on `127.0.0.1` (this computer only) at a port the operating
+    system picks, prints the address, and opens it in your default browser with
+    `xdg-open` (on macOS `open`, on Windows `start`). If no browser opens, open the
+    printed address yourself.
+  - `--no-open` (optional) serves without opening a browser.
+  - Ctrl+C stops it. `npm start` does the same as `node launch.js`, and WebStorm lists it
+    under *npm scripts* in `package.json`.
+
+  Docs: port 0 means "pick a free port":
+  <https://nodejs.org/api/net.html#serverlistenport-host-backlog-callback>;
+  how the browser is started: <https://nodejs.org/api/child_process.html#child_processspawncommand-args-options>;
+  `xdg-open`: <https://portland.freedesktop.org/doc/xdg-open.html>
 - **WebStorm**: right-click `index.html` → *Open in Browser*. WebStorm's built-in server
   serves the project (http://localhost:63342/…). Docs:
   <https://www.jetbrains.com/help/webstorm/configuring-browsers.html>
