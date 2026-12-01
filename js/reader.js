@@ -251,8 +251,9 @@ async function commentaryStart(file) {
   }
   throw new Error(`${file} is not in js/pages.js`);
 }
-// Each page's foot carries its number at the right (C1, C2, ...) and, centred on the
-// same line, the title of the write-up it belongs to (its <h1>).
+// Each page's foot carries its number at the right (C1, C2, ...). Every page after a
+// write-up's first also has, centred on the same line, the write-up's title (its <h1>);
+// the first page already shows that title at its top.
 function numberParts() {
   const h1 = sheet.querySelector('h1');
   const article = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -261,10 +262,12 @@ function numberParts() {
       const folio = document.createElement('div');
       folio.className = 'folio';
       folio.textContent = `C${start + i}`;
+      p.prepend(folio);
+      if (i === 0 || !article) return;
       const running = document.createElement('div');
       running.className = 'runfoot';
       running.textContent = article;
-      p.prepend(running, folio);
+      p.prepend(running);
     });
   }).catch((e) => console.warn(`Couldn't number the Commentary's pages: ${e.message}`));
 }

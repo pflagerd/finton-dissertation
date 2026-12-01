@@ -235,8 +235,9 @@ Commentary, in this order: a blank page (`commentary-blank.html`), the title pag
 `commentary.html` (COMMENTARY, set like the dissertation's title page), its contents
 (`commentary-contents.html`), then the write-ups. Those three pages carry no page number.
 The write-ups' pages are numbered C1, C2, C3 … straight through all of them. Each page's
-number sits at the lower right, with the write-up's title (its `<h1>`) centred on the same
-line, on every page of a write-up, not just its first (`numberParts` in `js/reader.js`;
+number sits at the lower right. Every page after a write-up's first also has the
+write-up's title (its `<h1>`) centred on the same line; the first page shows it at the top
+already (`numberParts` in `js/reader.js`;
 `.folio` and `.runfoot` in `css/dissertation.css`). Because a write-up's pages are made when it opens,
 `js/reader.js` works out where each one starts by making the earlier write-ups' pages out of
 sight and counting them; it fills in the numbers on the contents page the same way. So
