@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligent agent · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<!-- A write-up page, after the dissertation's last page. Phrases marked with
+     <a class="term" href="w04-intelligent-agent.html"> show this page's sections as
+     tabs in their pop-up: each <section> is one tab, named by its <h2>, except
+     sections marked data-tab="no", which show only here. The first section is the
+     Summary tab. Page references are printed page numbers; the PDF page (the file
+     name) is 13 higher from Chapter 1 on. Links with #q-… open the page with the
+     quoted sentence highlighted. -->
+<body data-writeup="4">
+<main class="sheet writeup">
+<h1 id="ia-title">Intelligent agent, as Dr. Finton uses it</h1>
+<p class="byline">A write-up on a phrase in the Abstract · 1 December 2026 · Marked on <a href="p003.html">p. i</a>, <a href="p022.html">p. 9</a> and <a href="p199.html">p. 186</a></p>
+
+<section id="ia-summary">
+<h2 id="ia-summary-h">Summary</h2>
+<p>Dr. Finton uses the phrase "intelligent agent" only three times, starting with the first sentence of his Abstract: "How can an intelligent agent learn an effective representation of its world?" (<a href="p003.html#q-ia-abstract">p. i</a>). He never defines it. His working word is plain "agent", which appears 543 times (my count, "agents" included), always for the learner in a reinforcement learning task: "an agent faces the world without a script; it must explore its environment and experiment in order to learn what to do when it faces different situations" (<a href="p017.html#q-ia-without-script">p. 4</a>). "Intelligent" adds emphasis, not a technical meaning.</p>
+<p>More broadly, "intelligent agent" is the title of Chapter 2 of Russell and Norvig's textbook <i>Artificial Intelligence: A Modern Approach</i> (1995), which defines an agent as "anything that can be viewed as perceiving its environment through sensors and acting upon that environment through effectors" (p. 31). Dr. Finton doesn't cite that book. His sense of "agent" matches the one in Sutton and Barto's reinforcement learning textbook (1998), which he does cite: "The learner and decision-maker is called the agent."</p>
+</section>
+
+<section id="ia-uses">
+<h2 id="ia-uses-h">The three uses</h2>
+<ul>
+  <li><b>Abstract (<a href="p003.html#q-ia-abstract">p. i</a>).</b> "How can an intelligent agent learn an effective representation of its world?" This is the question the whole dissertation answers.</li>
+  <li><b>The gridworld (§1.2.5, <a href="p022.html#q-ia-gridworld">p. 9</a>).</b> "This section shows how an intelligent agent might create a more efficient representation for the task." The agent here is the same learner as everywhere else in the chapter.</li>
+  <li><b>A conjecture (Chapter 6, <a href="p199.html#q-ia-conjecture">p. 186</a>).</b> "We may conjecture that one of the purposes of feature extraction by intelligent agents is to provide a re-coding of the raw features given to the agent, in order to produce a representation with more cognitive economy." The only plural, and the most general of the three (see the tab "Here: intelligent agents in general").</li>
+</ul>
+<p>Two near relatives say the same thing in other words. The dissertation's central question uses "autonomous agent": "How can an autonomous agent construct a good representation for its task, as it learns the task?" (<a href="p015.html#q-ia-autonomous">p. 2</a>). And on <a href="p016.html#q-ia-black-box">p. 3</a> the autonomous agent treats any task "as a black box providing it with certain sensory inputs, effector outputs, and occasional reward signals." His one "rational agent" (<a href="p094.html#q-ia-rational">p. 81</a>) is in his discussion of Rescher's <i>Cognitive Economy</i>, and is Rescher's sense of rationality, not Russell and Norvig's.</p>
+</section>
+
+<section id="ia-russell-norvig">
+<h2 id="ia-russell-norvig-h">Russell and Norvig</h2>
+<p>Quoted from Chapter 2, "Intelligent Agents", of the 1995 first edition, from the copy on Stuart Russell's own web page.</p>
+<ul>
+  <li><b>What the chapter is about (p. 31).</b> "In which we discuss what an intelligent agent does, how it is related to its environment, how it is evaluated, and how we might go about building one."</li>
+  <li><b>Agent (§2.1, p. 31).</b> "An agent is anything that can be viewed as perceiving its environment through sensors and acting upon that environment through effectors."</li>
+  <li><b>The book's aim (§2.1, p. 31).</b> "Our aim in this book is to design agents that do a good job of acting on their environment."</li>
+  <li><b>Ideal rational agent (§2.2, p. 33).</b> "For each possible percept sequence, an ideal rational agent should do whatever action is expected to maximize its performance measure, on the basis of the evidence provided by the percept sequence and whatever built-in knowledge the agent has."</li>
+</ul>
+<p>The definition is deliberately wide: anything that senses and acts counts, whether or not it learns. How well it does is judged by a performance measure chosen from outside. I believe later editions say "actuators" where this one says "effectors", but I haven't checked them.</p>
+</section>
+
+<section id="ia-sutton-barto">
+<h2 id="ia-sutton-barto-h">Sutton and Barto</h2>
+<p>Quoted from §3.1 of the 1998 first edition, the edition in Dr. Finton's bibliography (<a href="p264.html#bib-53">[53]</a>), from the authors' online copy, which has no page numbers.</p>
+<ul>
+  <li><b>Agent and environment.</b> "The learner and decision-maker is called the agent. The thing it interacts with, comprising everything outside the agent, is called the environment."</li>
+  <li><b>Where the boundary lies.</b> "the motors and mechanical linkages of a robot and its sensing hardware should usually be considered parts of the environment rather than parts of the agent." The rule is that "anything that cannot be changed arbitrarily by the agent is considered to be outside of it."</li>
+  <li><b>Control, not knowledge.</b> "The agent-environment boundary represents the limit of the agent's absolute control, not of its knowledge."</li>
+</ul>
+<p>Here the agent is the learner itself, and how well it does is measured by the rewards its environment gives it. That is Dr. Finton's agent: it learns from reward, and the task is "a black box" to it (<a href="p016.html#q-ia-black-box">p. 3</a>).</p>
+</section>
+
+<section id="ia-not-cited">
+<h2 id="ia-not-cited-h">Not cited</h2>
+<p>Neither Russell nor Norvig appears anywhere in the dissertation, bibliography included. I searched the PDF's text for both names. Sutton and Barto, by contrast, are named nine times and their textbook is reference <a href="p264.html#bib-53">[53]</a>.</p>
+<p>Why, I can only guess. My reading is that his "agent" comes from the reinforcement learning literature rather than from Russell and Norvig's framing, because he sets his whole question inside reinforcement learning: "Therefore, this dissertation frames the issues within a particular framework for understanding intelligent action: reinforcement learning" (<a href="p015.html#q-ia-framework">p. 2</a>). In that literature the reward plays roughly the part that Russell and Norvig's performance measure plays, but it comes from the environment, and the agent has to learn from it.</p>
+<p>"Effector" on <a href="p016.html#q-ia-black-box">p. 3</a> is also Russell and Norvig's 1995 word. As far as I know it was common in AI and robotics then, so on its own it doesn't show that he drew on their book.</p>
+</section>
+
+<section id="ia-ctx-intro" data-tab="no">
+<h2 id="ia-ctx-intro-h">Where the meaning shifts</h2>
+<p>The section below is about the one place where Dr. Finton uses the phrase in a wider sense. Pointing at the phrase there adds the section as one more tab in its pop-up, and opens the pop-up on it.</p>
+</section>
+
+<section id="ia-ctx-general" data-tab="context">
+<h2 id="ia-ctx-general-h">Here: intelligent agents in general</h2>
+<p>Here the plural is general. He isn't describing his own learning system but conjecturing about what feature extraction is for in any intelligent agent: "to provide a re-coding of the raw features given to the agent, in order to produce a representation with more cognitive economy" (<a href="p199.html#q-ia-conjecture">p. 186</a>).</p>
+<p>As I read it, that takes in people as well as machines, in the spirit of his <a href="p257.html">Afterword</a> (p. 244), which turns to human cognition. He doesn't say so here, so this is my interpretation.</p>
+</section>
+
+<section id="ia-sources" data-tab="no">
+<h2 id="ia-sources-h">Source list</h2>
+<ol>
+  <li>David J. Finton, <i>Cognitive Economy and the Role of Representation in On-Line Learning</i>, PhD dissertation, University of Wisconsin–Madison, 2002. Online: <a href="p001.html">this site</a>.</li>
+  <li>Russell, S. &amp; Norvig, P. (1995). <i>Artificial Intelligence: A Modern Approach</i>, 1st edition. Prentice Hall. Chapter 2, "Intelligent Agents": <a href="https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf">Stuart Russell's copy</a>. The book's current site: <a href="https://aima.cs.berkeley.edu/">aima.cs.berkeley.edu</a>.</li>
+  <li>Sutton, R. S. &amp; Barto, A. G. (1998). <i>Reinforcement Learning: An Introduction</i>, 1st edition. MIT Press. §3.1: <a href="http://incompleteideas.net/book/first/ebook/node28.html">the authors' online copy</a>. Dr. Finton's reference <a href="p264.html#bib-53">[53]</a>.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
