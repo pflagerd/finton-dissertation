@@ -21,13 +21,13 @@ Actions leading to terminal states are learned first, then the action values of 
 As the system learns about states near the ends of trials, they stop being surprising, and the system focuses its attention on states which precede those states.
 In this way, the action values are learned from the end states backwards to the beginning states, but without all the action-value backups from internal states whose values have not yet been learned.</p>
 
-<p>Because the stack is implemented as a replacing-stack, pushing any item causes the stack to remove any previous instances of that item before adding the new item.
+<p><span class="quote-target" id="q-gl-replacing">Because the stack is implemented as a replacing-stack, pushing any item causes the stack to remove any previous instances of that item before adding the new item.</span>
 To enable the system to cope with continuous state-spaces, in which the same exact state might never be repeated, the stack regards states from the same region as “the same.”
 Therefore pushing a state removes any other states having the same region from the stack.
 This ensures that the stack size does not grow without bound: the number of items on the stack is limited by the number of state-space regions in the <a class="term" href="w02-representation.html">representation</a>, and a particular region will not be explored more than once for any session.
 These are desirable qualities for cyclic tasks like those presented in this chapter, because a single region might otherwise fill the stack with states seen during repeated passes through the region.</p>
 
-<p class="runs-on">The system investigates a state by conducting mini-trials for each possible action</p>
+<p class="runs-on"><span class="quote-target" id="q-gl-investigation">The system investigates a state by conducting mini-trials for each possible action</span></p>
 
 </main>
 

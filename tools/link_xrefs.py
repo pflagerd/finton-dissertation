@@ -47,7 +47,10 @@ def fix_text(t, here):
     t = re.sub(r'\b(Sections?)\s(\d+(?:\.\d+)+)',
                lambda m: link('sec-' + m.group(2).replace('.', '-'), m.group(0), here) or m.group(0), t)
     t = re.sub(r'\b(Chapters?)\s(\d+)\b', lambda m: link(f'chapter-{m.group(2)}', m.group(0), here) or m.group(0), t)
-    t = re.sub(r'\[(\d+(?:,\s?\d+)*)\]', lambda m: '[' + re.sub(
+    # Bibliography numbers start at 1, so a bracket with a 0 in it, such as the interval
+    # [0, 1], is maths, not a citation; so is a bracket just after ∈, as in c ∈ [2, 20].
+    is_maths = lambda m: '0' in re.findall(r'\d+', m.group(1)) or t[:m.start()].rstrip().endswith('∈')
+    t = re.sub(r'\[(\d+(?:,\s?\d+)*)\]', lambda m: m.group(0) if is_maths(m) else '[' + re.sub(
         r'\d+', lambda n: link(f'bib-{n.group(0)}', n.group(0), here) or n.group(0), m.group(1)) + ']', t)
     return t
 

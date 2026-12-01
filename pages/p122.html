@@ -27,7 +27,7 @@ If state generalization at <var>s</var> has resulted in compromises in the actio
 Suppose that action <var>a</var><sub><var>i</var></sub> would lead to state <var>s</var><sup>0</sup>.
 To get a more accurate estimate of the value of <var>a</var><sub><var>i</var></sub> at <var>s</var>, we can look ahead one step, and consider the sum of the immediate reward for choosing <var>a</var><sub><var>i</var></sub> and the value of the resulting state, given by max<sub><var>j</var></sub> <var>Q</var>(<var>s</var><sup>0</sup><var>, a</var><sub><var>j</var></sub>).
 The action which is best according to this one-step look-ahead may be different from the action which maximizes <var>Q</var>(<var>s, a</var>).
-We will call the difference in expected reward for these two actions the <em>incremental regret.</em>
+<span class="quote-target" id="q-gl-regret">We will call the difference in expected reward for these two actions the <em>incremental regret.</em></span>
 The incremental regret thus reflects the compromises in action values caused by state generalization at <var>s</var> : it measures the severity of missing a policy or value distinction.
 We will say that an adequate <a class="term" href="w02-representation.html">representation</a> is one having low incremental regret at</p>
 

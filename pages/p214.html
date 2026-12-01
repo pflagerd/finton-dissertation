@@ -16,7 +16,7 @@
 
 <p>The <var>ϵ</var>-adequacy criterion compares the action-value profile of a region with the profile obtained for a particular state in that region.
 Unfortunately, the agent’s current experience only provides the current result for a single action, instead of the complete profile for a state.
-Therefore, <code>surprising()</code> compromises by simply checking to see if updating the value for the observed action appears to change the region’s value or its policy.
+<span class="quote-target" id="q-gl-surprising">Therefore, <code>surprising()</code> compromises by simply checking to see if updating the value for the observed action appears to change the region’s value or its policy.</span>
 If so, <code>surprising()</code> flags this state as worthy of further investigation.</p>
 
 <p>The key ideas are these: (1) Each state has a set of preferred actions, and bad state generalization can cause the agent to select the wrong actions if the action values for the region do not reflect the correct policy for one of the states in that region.

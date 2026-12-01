@@ -22,7 +22,7 @@ We must be careful to distinguish between the agent’s current estimates, <var>
 The agent observes a sequence of values <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt;</var>, and learns to estimate these values by its function <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>).
 Whether the function <var>Q</var> actually converges is an important and interesting issue, but one which is beyond the scope of this dissertation.
 (Please see Watkins and Dayan, 1992, and Singh, Jaakkola and Jordan, 1995, for analyses of the convergence of Q-learning).
-The true values <var>υ</var><sup><var>π</var></sup>(<var>s, a</var>) represent the set of targets to which the <var>Q</var> function converges.
+<span class="quote-target" id="q-gl-true-values">The true values <var>υ</var><sup><var>π</var></sup>(<var>s, a</var>) represent the set of targets to which the <var>Q</var> function converges.</span>
 Thus the function <var>υ</var> does not depend on the training of a particular agent or the convergence of its action values.
 Instead, it reflects the characteristics of a particular <a class="term" href="w02-representation.html">representation</a>, according to our assumptions regarding the observed values and sampling policy.
 Defining the function <var>υ</var> is non-trivial, and will be left until the following chapter.

@@ -14,7 +14,7 @@
 
 <p class="cont">terms.
 For example, suppose the most general case, in which each detector <var>f</var><sub><var>i</var></sub> has range [<var>a</var><sub><var>i</var></sub><var>, b</var><sub><var>i</var></sub>].
-Then we can write the function <var>Q</var> in terms of a normalized set of detectors {<var>g</var><sub><var>i</var></sub>}, where <var>g</var><sub><var>i</var></sub>(<var>s</var>) =<sup><var>f</var></sup><sup><var>i</var></sup><span class="ss"><sup>(</sup><sub><var>b</var></sub></span><span class="ss"><sup><var>s</var></sup><sub><var>i</var></sub></span><sub>−</sub><sup>)</sup><span class="ss"><sup>−</sup><sub><var>a</var></sub></span><span class="ss"><sup><var>a</var></sup><sub><var>i</var></sub></span><sup><var>i</var></sup> ∈ [0, <a class="xref" href="p260.html#bib-1">1</a>], and we use appropriate weights <var>u</var><sub><var>ik</var></sub> = (<var>b</var><sub><var>i</var></sub> − <var>a</var><sub><var>i</var></sub>)<var>w</var><sub><var>ik</var></sub>.
+Then we can write the function <var>Q</var> in terms of a normalized set of detectors {<var>g</var><sub><var>i</var></sub>}, where <var>g</var><sub><var>i</var></sub>(<var>s</var>) =<sup><var>f</var></sup><sup><var>i</var></sup><span class="ss"><sup>(</sup><sub><var>b</var></sub></span><span class="ss"><sup><var>s</var></sup><sub><var>i</var></sub></span><sub>−</sub><sup>)</sup><span class="ss"><sup>−</sup><sub><var>a</var></sub></span><span class="ss"><sup><var>a</var></sup><sub><var>i</var></sub></span><sup><var>i</var></sup> ∈ [0, 1], and we use appropriate weights <var>u</var><sub><var>ik</var></sub> = (<var>b</var><sub><var>i</var></sub> − <var>a</var><sub><var>i</var></sub>)<var>w</var><sub><var>ik</var></sub>.
 We</p>
 
 <div class="math" style="margin: 0.0pt 0 2.0pt -2.7pt"><img src="../figures/p100-1.svg" style="width: 446.0pt" alt="also introduce a constant-valued detector, gc(s) ≡ 1, with weights uck = a w . In Piiik"></div>
@@ -23,7 +23,7 @@ We</p>
 
 <div class="math" style="margin: 14.6pt 0 4.6pt 98.0pt"><img src="../figures/p100-2.svg" style="width: 244.0pt" alt="X Q(s, ak) = ujkgj(s) j X = uikgi(s) + uckgc(s) i X X X = wikfi(s) − aiwik + aiwik iii X = wikfi(s). i"></div>
 
-<p class="noindent">Since the feature detectors have range [0, <a class="xref" href="p260.html#bib-1">1</a>], we can think of each detector as an <em>indicator</em> of the degree to which its feature describes the current state.</p>
+<p class="noindent">Since the feature detectors have range [0, 1], we can think of each detector as an <em>indicator</em> of the degree to which its feature describes the current state.</p>
 
 <p>This representational model is specific enough to allow us to examine the effects of state generalization on reinforcement learning; yet it is general enough to cover a wide variety of <a class="term" href="w02-representation.html">representations</a>, such as discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representations</a>, partitions, coarse-coded tilings, and functions of overlapping, continuous-valued detectors.
 <span class="quote-target" id="q-rep-discrete">This model is a generalization of Q-learning; we can verify this by showing that its learning rule reduces to that of Q-learning in the case of discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representations</a>.</span>

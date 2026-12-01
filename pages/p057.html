@@ -14,17 +14,17 @@
 
 <p class="cont">taken over transitions to possible resulting states <var>s</var><sup>0</sup> with associated reward <var>r</var>.
 Therefore, we might think to estimate <var>Q</var><sup>∗</sup>(<var>s, a</var>) by a running average of the observations of<var>r̂</var>(<var>s, a</var>).
-We call the algorithm that does this <em>one-step Q-learning</em>.
+<span class="quote-target" id="q-gl-q-learning">We call the algorithm that does this <em>one-step Q-learning</em>.</span>
 At each step, it updates <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>), which is its current estimate of <var>Q</var><sup>∗</sup>(<var>s, a</var>), according to the following rule:</p>
 
 <div class="math" style="margin: 14.6pt 0 14.6pt 108.7pt"><img src="../figures/p057-1.svg" style="width: 224.0pt" alt="Qt+1(st, at) ← (1 − α)Qt(st, at) + αr̂(st, at)"></div>
 
-<p class="noindent">where <var>α</var> ∈ [0, <a class="xref" href="p260.html#bib-1">1</a>] is a learning rate parameter.
+<p class="noindent">where <var>α</var> ∈ [0, 1] is a learning rate parameter.
 This is usually expressed in the following form:</p>
 
 <div class="math" id="eq-5" style="margin: 0.0pt 0 5.3pt 50.0pt"><img src="../figures/p057-eq-5.svg" style="width: 393.3pt" alt="Qt+1(st, at) ← Qt(st, at) + α rt+1 + γ maxa Qt(st+1, a) − Qt(st, at) (5)"></div>
 
-<p class="noindent">This algorithm is a form of model-free, off-policy, temporal-difference learning.
+<p class="noindent"><span class="quote-target" id="q-gl-q-learning-2">This algorithm is a form of model-free, off-policy, temporal-difference learning.</span>
 Modelfree refers to the fact that Q-learning does not require the agent to have a complete model of the environment, as dynamic programming methods typically do.
 Off-policy means that the policy that the agent uses to generate its behavior may be unrelated to the policy which it is estimating.
 This allows the agent to explore the state-space by selecting actions stochastically, even though it is learning the action values of an optimal policy.

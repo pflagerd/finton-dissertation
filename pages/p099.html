@@ -32,8 +32,8 @@ Making use of the whole path gives the true value, but requires the agent to wai
 In TD learning, the parameter <var>λ</var> is set to a value between 0 and 1; TD(0), also called one-step TD, uses the one-step look-ahead, while TD(1) uses the whole-path return, <var>R</var><sub><var>t</var></sub>.
 The Q-learning algorithm is an off-policy version of one-step TD.</p>
 
-<p class="runs-on">As an aside, note that as long as the <var>f</var><sub><var>i</var></sub> are finite, we may assume that their range is [0, <a class="xref" href="p260.html#bib-1">1</a>]; that is, <var>f</var><sub><var>i</var></sub>(<var class="cal">𝒮</var>) ⊆ [0, <a class="xref" href="p260.html#bib-1">1</a>].
-If this is not true for a particular feature set, we can always normalize the <var>f</var><sub><var>i</var></sub> to be in the range [0, <a class="xref" href="p260.html#bib-1">1</a>], hiding the normalizing factors in the weight</p>
+<p class="runs-on">As an aside, note that as long as the <var>f</var><sub><var>i</var></sub> are finite, we may assume that their range is [0, 1]; that is, <var>f</var><sub><var>i</var></sub>(<var class="cal">𝒮</var>) ⊆ [0, 1].
+If this is not true for a particular feature set, we can always normalize the <var>f</var><sub><var>i</var></sub> to be in the range [0, 1], hiding the normalizing factors in the weight</p>
 
 </main>
 
