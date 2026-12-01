@@ -48,10 +48,11 @@ Why modules need a server: <https://developer.mozilla.org/en-US/docs/Web/JavaScr
 ## Turning pages
 
 Every page has two large chevrons, one each side of the sheet: the left one goes to the
-previous page, the right one to the next. Each sits in a full-height strip beside the page
-and stays invisible until the pointer is over that strip; clicking anywhere in the strip
-turns the page. The cover has only the right one and the last page only the left one.
-On touch screens, which have no hover, both show faintly all the time. The keyboard's
+previous page, the right one to the next. Each sits in a strip beside the page, as tall as
+the page, so the chevron is on the page's vertical centreline and scrolls with it. They are
+always visible and darken when the pointer is over their strip; clicking anywhere in the
+strip turns the page. The cover has only the right one and the last page only the left one.
+The keyboard's
 left and right arrow keys turn pages too, as do Page Up at the top of a page and
 Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrows`) and the
 `.turn` rules in `css/reader.css`.

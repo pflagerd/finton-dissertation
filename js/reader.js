@@ -15,8 +15,8 @@ const PAGE_PX = 11 * 96; // CSS pixels in 11 inches
 
 /* ---------- page-turn arrows ---------- */
 // Two large chevrons, one each side of the sheet: left = previous page,
-// right = next page. They are links, invisible until the pointer is over
-// their strip beside the page (always faintly visible on touch screens).
+// right = next page. They are links filling a strip beside the page, always
+// visible, a little stronger when the pointer is over the strip.
 // The cover has only "next"; the last page has only "previous".
 const CHEVRON = {
   prev: '<path d="M38 6 L10 48 L38 90"/>',
@@ -43,9 +43,12 @@ function arrows() {
   return made;
 }
 
-// Keep each arrow's strip in the space beside the sheet, wherever the sheet sits.
+// Keep each arrow's strip in the space beside the sheet, as tall as the sheet,
+// so the chevron sits on the page's vertical centreline and scrolls with it.
 function placeArrows() {
   const r = sheet.getBoundingClientRect();
+  document.documentElement.style.setProperty('--turn-top', `${r.top + scrollY}px`);
+  document.documentElement.style.setProperty('--turn-h', `${r.height}px`);
   const vw = document.documentElement.clientWidth;
   const strip = (gap) => Math.max(56, Math.min(gap, 120));
   const lw = strip(r.left), rw = strip(vw - r.right);
@@ -200,6 +203,8 @@ collectNotes();
 fit();
 const relayout = () => { fit(); placeMargin(); placeArrows(); checkFit(); };
 placeArrows();
+// Pictures loading or an overfull page change the sheet's height: keep the arrows centred on it.
+if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(sheet);
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
 addEventListener('resize', () => { hidePop(); relayout(); });
 if (location.hash) {

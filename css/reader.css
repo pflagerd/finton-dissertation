@@ -31,25 +31,25 @@ body {
 }
 
 /* Page-turn arrows (built by reader.js so the page files stay clean).
-   Each is a link filling a full-height strip beside the sheet; the chevron in it
-   stays invisible until the pointer is over the strip. reader.js sets the
+   Each is a link filling a strip beside the sheet, exactly as tall as the sheet,
+   so the chevron sits on the page's vertical centreline. reader.js sets the
    strips' --turn-* positions from where the sheet sits. */
 .turn {
-  position: fixed; top: 0; bottom: 0; z-index: 20;
+  position: absolute; z-index: 20;
+  top: var(--turn-top, 20px); height: var(--turn-h, 11in);
   display: flex; align-items: center; justify-content: center;
-  color: var(--bar-ink); opacity: 0; text-decoration: none;
+  color: var(--bar-ink); opacity: 0.45; text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 .turn-prev { left: var(--turn-prev-left, 0); width: var(--turn-prev-w, 72px); }
 .turn-next { left: var(--turn-next-left, calc(100% - 72px)); width: var(--turn-next-w, 72px); }
-.turn svg { width: 48px; height: 96px; fill: none; stroke: currentColor; stroke-width: 7;
-  stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
-.turn:hover, .turn:focus-visible { opacity: 0.55; }
-.turn:hover:active { opacity: 0.85; }
+.turn svg { width: 48px; height: 96px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+.turn:hover, .turn:focus-visible { opacity: 0.8; }
+.turn:hover:active { opacity: 1; }
 .turn:focus-visible { outline: none; }
 .turn:focus-visible svg { outline: 3px solid var(--tab); outline-offset: 6px; border-radius: 8px; }
-/* Touch screens have no hover: keep the chevrons faintly visible there. */
-@media (hover: none) { .turn { opacity: 0.3; } .turn svg { width: 32px; height: 64px; } }
+/* Narrow touch screens: a smaller chevron in the page margin. */
+@media (hover: none) { .turn svg { width: 32px; height: 64px; } }
 .term:focus-visible, [data-note]:focus-visible, .note:focus-visible {
   outline: 3px solid var(--tab); outline-offset: 2px;
 }
