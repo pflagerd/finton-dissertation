@@ -123,10 +123,10 @@ The browser console warns about a mark with no note, or a note with no mark.
 
 ### Trying mark colours
 
-Marked phrases are shaded amber. To try another look, add `?marks=` and one of `teal`, `blue`,
+Marked phrases are shaded teal. To try another look, add `?marks=` and one of `amber`, `blue`,
 `green` or `underline` to a page's address, for example
-`pages/p001.html?marks=teal`. The choice is remembered across pages in that browser, and
-`?marks=amber` goes back. The colours are the `body[data-marks=…]` rules in `css/reader.css`;
+`pages/p001.html?marks=amber`. The choice is remembered across pages in that browser, and
+`?marks=teal` goes back. The colours are the `body[data-marks=…]` rules in `css/reader.css`;
 add or change one there and in `MARK_LOOKS` in `js/reader.js`.
 
 ## Keeping a page to one sheet

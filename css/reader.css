@@ -108,7 +108,7 @@ body.annotations-off .ann-icon:hover, body.annotations-off .ann-icon:focus-visib
 a.term[href]:not([href^="#"]) { cursor: pointer; }
 
 /* Mark colours to try, picked with ?marks=… in a page's address (reader.js).
-   amber is the default; underline leaves the text unshaded. */
+   teal is the default (amber without reader.js); underline leaves the text unshaded. */
 body[data-marks="teal"]  { --mark: rgba(0, 150, 136, 0.24); --mark-on: rgba(0, 150, 136, 0.5); }
 body[data-marks="blue"]  { --mark: rgba(30, 120, 230, 0.2);  --mark-on: rgba(30, 120, 230, 0.42); }
 body[data-marks="green"] { --mark: rgba(70, 175, 60, 0.26);  --mark-on: rgba(70, 175, 60, 0.52); }

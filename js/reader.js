@@ -252,9 +252,9 @@ function savedAnnotations() {
 }
 
 /* ---------- trying out mark colours ---------- */
-// Add ?marks=teal (or amber, blue, green, underline) to a page's address to try a
-// different look for marked phrases; it's remembered across pages in this browser.
-// ?marks=amber goes back to the default. The looks are the body[data-marks] rules
+// Marked phrases are teal. Add ?marks=amber (or blue, green, underline) to a page's
+// address to try a different look; it's remembered across pages in this browser.
+// ?marks=teal goes back to the default. The looks are the body[data-marks] rules
 // in css/reader.css.
 const MARK_KEY = 'finton-marks';
 const MARK_LOOKS = ['amber', 'teal', 'blue', 'green', 'underline'];
@@ -262,7 +262,7 @@ function markLook() {
   const asked = new URLSearchParams(location.search).get('marks');
   if (MARK_LOOKS.includes(asked)) { try { localStorage.setItem(MARK_KEY, asked); } catch { /* not remembered */ } return asked; }
   try { const saved = localStorage.getItem(MARK_KEY); if (MARK_LOOKS.includes(saved)) return saved; } catch { /* storage blocked */ }
-  return 'amber';
+  return 'teal';
 }
 body.dataset.marks = markLook();
 
