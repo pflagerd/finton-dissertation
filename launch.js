@@ -85,60 +85,45 @@ function send(res, status, text) {
 }
 
 // ---- ?pull: bring this folder up to date with git pull ----
-// Adding ?pull to any page's address (http://127.0.0.1:PORT/pages/p100.html?pull) runs
-// `git pull --ff-only` in this folder, shows what git printed, and then reloads the
-// page without ?pull. --ff-only means it only ever moves forward to what's on GitHub; if
-// your copy has commits of its own that GitHub doesn't, git refuses and says so, and
-// nothing changes. It runs git directly (execFile, no shell), one pull at a time, and
-// only for the address typed in this browser or a link on these pages: a request that
-// another web site makes (Sec-Fetch-Site: cross-site, or a Referer from elsewhere) or
-// one that names another host is refused. git uses the same SSH keys and credentials as
-// the terminal that ran ./launch; a passphrase prompt, if any, appears in that terminal.
-// On GitHub Pages there is no server of ours, so ?pull there does nothing.
+// Adding ?pull to any page's address (http://127.0.0.1:PORT/pages/p100.html?pull) opens
+// that page as usual; js/reader.js then asks this server to pull (POST /_pull) and shows
+// what git printed in a pop-up in front of the page. The server runs
+// `git pull --ff-only` in this folder and answers with JSON: { ok, changed, title,
+// output }. --ff-only means it only ever moves forward to what's on GitHub; if your
+// copy has commits of its own that GitHub doesn't, git refuses and says so, and nothing
+// changes. It runs git directly (execFile, no shell), one pull at a time, and only for
+// these pages: the request must be a POST from this site (Sec-Fetch-Site: same-origin,
+// or an Origin of this server) carrying the header X-Finton-Pull, which another web
+// site can't send without asking first, and must name this server as its Host. git
+// uses the same SSH keys and credentials as the terminal that ran ./launch; a
+// passphrase prompt, if any, appears in that terminal. On GitHub Pages there is no
+// server of ours, so ?pull there does nothing.
 const PULL_TIMEOUT = 120000;   // ms: give up on a pull that hangs (for example on a prompt)
 let pulling = false;
-
-function escapeHtml(t) {
-  return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
 
 function sameSite(req) {
   const port = server.address().port;
   const ours = [`${HOST}:${port}`, `localhost:${port}`];
   if (!ours.includes(req.headers.host)) return false;            // DNS rebinding and the like
   const site = req.headers['sec-fetch-site'];
-  if (site) return site === 'none' || site === 'same-origin';    // typed, or from our own pages
+  if (site && site !== 'same-origin') return false;              // another site, or typed
   const from = req.headers.origin || req.headers.referer;
-  if (!from) return true;                                        // curl and other plain clients
-  try { return ours.includes(new URL(from).host); } catch { return false; }
+  if (from) { try { if (!ours.includes(new URL(from).host)) return false; } catch { return false; } }
+  return true;
 }
 
-function pullPage(res, url, { ok, title, output }) {
-  url.searchParams.delete('pull');
-  const back = url.pathname + url.search + url.hash;   // same page, on this server only
-  const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-${ok ? `<meta http-equiv="refresh" content="3;url=${escapeHtml(back)}">` : ''}
-<title>git pull</title>
-<style>
-  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 52rem; padding: 0 1rem; color: #1d2026; background: #f6f4ef; }
-  h1 { font-size: 1.2rem; } pre { background: #fff; border: 1px solid #bfbab0; border-radius: 6px; padding: 0.8rem 1rem; overflow: auto; font: 13px/1.45 ui-monospace, "DejaVu Sans Mono", monospace; }
-  .bad { color: #a11; } a { color: #0b57a4; }
-</style></head><body>
-<h1 class="${ok ? '' : 'bad'}">${escapeHtml(title)}</h1>
-<pre>$ git pull --ff-only\n${escapeHtml(output || '(git printed nothing)')}</pre>
-<p>${ok ? 'Going back to the page in 3 seconds, or ' : ''}<a href="${escapeHtml(back)}">${ok ? 'go now' : 'Back to the page'}</a>.</p>
-</body></html>
-`;
-  res.writeHead(ok ? 200 : 500, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-  res.end(html);
+function sendJson(res, status, obj) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(obj));
 }
 
-function pull(req, res, url) {
-  if (req.method !== 'GET' || !sameSite(req)) return send(res, 403, 'Refused: ?pull works only from this computer\'s own pages or address bar.\n');
-  if (pulling) return pullPage(res, url, { ok: false, title: 'A pull is already running. Try again in a moment.' });
+function pull(req, res) {
+  if (req.method !== 'POST' || req.headers['x-finton-pull'] !== '1' || !sameSite(req)) {
+    return sendJson(res, 403, { ok: false, title: "Refused: only this site's own pages can ask for a pull.", output: '' });
+  }
+  if (pulling) return sendJson(res, 409, { ok: false, title: 'A pull is already running. Try again in a moment.', output: '' });
   pulling = true;
+  const before = gitRev().sha;
   console.log('git pull --ff-only …');
   execFile('git', ['pull', '--ff-only'], {
     cwd: ROOT, timeout: PULL_TIMEOUT, maxBuffer: 1024 * 1024,
@@ -147,20 +132,19 @@ function pull(req, res, url) {
     pulling = false;
     const output = (stdout + stderr).trim();
     console.log(output || '(git printed nothing)');
-    let title = 'Pulled from GitHub.';
+    const changed = !err && gitRev().sha !== before;
+    let title = changed ? 'Pulled from GitHub: this copy is up to date now.' : 'Already up to date with GitHub.';
     if (err) {
       title = err.code === 'ENOENT' ? "Couldn't run git: it isn't installed or isn't on the PATH."
         : err.killed ? `git pull didn't finish in ${PULL_TIMEOUT / 1000} seconds and was stopped.`
-        : /not possible to fast-forward|diverg/i.test(output) ? 'Not pulled: your copy and GitHub have both changed, so git won\'t fast-forward. Nothing was changed.'
+        : /not possible to fast-forward|diverg/i.test(output) ? "Not pulled: your copy and GitHub have both changed, so git won't fast-forward. Nothing was changed."
         : `git pull failed (exit code ${err.code}). Nothing was changed.`;
     }
-    pullPage(res, url, { ok: !err, title, output });
+    sendJson(res, err ? 500 : 200, { ok: !err, changed, title, output });
   });
 }
 
 const server = http.createServer((req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed\n');
-
   let url, urlPath;
   try {
     url = new URL(req.url, `http://${HOST}`);
@@ -169,7 +153,8 @@ const server = http.createServer((req, res) => {
     return send(res, 400, 'Bad request\n');
   }
   if (urlPath.includes('\0')) return send(res, 400, 'Bad request\n');
-  if (url.searchParams.has('pull')) return pull(req, res, url);
+  if (urlPath === '/_pull') return pull(req, res);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed\n');
 
   if (urlPath === '/_rev.json') {
     const body = JSON.stringify(gitRev());

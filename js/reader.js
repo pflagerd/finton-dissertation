@@ -80,7 +80,7 @@ function placeArrows() {
 function go(dir) { const href = turnHref(dir); if (href) location.assign(new URL(href, location.href).href); }
 
 document.addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable], .pop')) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable], .pop, dialog')) {
     if (e.key === 'Escape') hidePop();
     return;
   }
@@ -108,7 +108,7 @@ try { // just arrived by the wheel: the rest of that flick turns nothing here
 } catch { /* storage blocked */ }
 addEventListener('wheel', (e) => {
   if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // zoom or sideways
-  if (e.target.closest?.('.pop, .ctxmenu, input, textarea, select, [contenteditable]')) return;
+  if (e.target.closest?.('.pop, .ctxmenu, dialog, input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
   const now = Date.now();
   const dir = e.deltaY > 0 ? 'next' : 'prev';
   if (now - wheelLast > WHEEL_PAUSE || !flick || flick.dir !== dir) {
@@ -251,13 +251,20 @@ async function commentaryStart(file) {
   }
   throw new Error(`${file} is not in js/pages.js`);
 }
+// Each page's foot carries its number at the right (C1, C2, ...) and, centred on the
+// same line, the title of the write-up it belongs to (its <h1>).
 function numberParts() {
+  const h1 = sheet.querySelector('h1');
+  const article = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '';
   commentaryStart(fileName).then((start) => {
     parts.forEach((p, i) => {
       const folio = document.createElement('div');
       folio.className = 'folio';
       folio.textContent = `C${start + i}`;
-      p.prepend(folio);
+      const running = document.createElement('div');
+      running.className = 'runfoot';
+      running.textContent = article;
+      p.prepend(running, folio);
     });
   }).catch((e) => console.warn(`Couldn't number the Commentary's pages: ${e.message}`));
 }
@@ -644,6 +651,50 @@ async function showRevision(label) {
   } catch { /* offline or rate-limited: branch alone */ }
 }
 
+/* ---------- ?pull: git pull, shown in a pop-up ---------- */
+// With ./launch running, adding ?pull to a page's address asks the server to run
+// git pull --ff-only (POST /_pull in launch.js) and shows what git printed in a pop-up
+// in front of the page. ?pull comes off the address at once, so reloading doesn't pull
+// again. Closing the pop-up (its button, Esc, or a click outside it) reloads the page if
+// the pull brought anything new, and otherwise just closes it. On GitHub Pages there is
+// no server to run git, so ?pull is left alone and nothing happens.
+function pullFromAddress() {
+  const asked = new URLSearchParams(location.search);
+  if (!asked.has('pull') || location.hostname.endsWith('.github.io')) return;
+  asked.delete('pull');
+  const q = asked.toString();
+  history.replaceState(history.state, '', location.pathname + (q ? `?${q}` : '') + location.hash);
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'pull-dialog';
+  dlg.innerHTML = '<h2></h2><pre></pre><div class="pull-buttons"><button type="button" autofocus>Close</button></div>';
+  const [title, out, button] = [dlg.querySelector('h2'), dlg.querySelector('pre'), dlg.querySelector('button')];
+  title.textContent = 'Pulling from GitHub…';
+  out.textContent = '$ git pull --ff-only';
+  let changed = false;
+  button.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // outside the box
+  dlg.addEventListener('close', () => { dlg.remove(); if (changed) location.reload(); });
+  body.append(dlg);
+  hidePop();
+  if (dlg.showModal) dlg.showModal(); else dlg.open = true;
+
+  fetch('../_pull', { method: 'POST', headers: { 'X-Finton-Pull': '1' }, cache: 'no-store' })
+    .then((r) => r.json().catch(() => { throw new Error(r.status === 404 || r.status === 405
+      ? 'This server can\'t run git. ?pull works only with ./launch.' : `The server answered ${r.status}.`); }))
+    .then((res) => {
+      changed = Boolean(res.changed);
+      title.textContent = res.title || (res.ok ? 'Done.' : 'git pull failed.');
+      dlg.classList.toggle('bad', !res.ok);
+      out.textContent = `$ git pull --ff-only\n${res.output || '(git printed nothing)'}`;
+      button.textContent = changed ? 'Close and reload' : 'Close';
+    })
+    .catch((e) => {
+      title.textContent = e.message.startsWith('This server') ? e.message : `Couldn't reach the server: ${e.message}`;
+      dlg.classList.add('bad');
+    });
+}
+
 /* ---------- annotations highlighted or not ---------- */
 // On: every marked phrase is shown in blue, and underlined when the pointer is on it;
 // cross-references have their dotted underline. Off (body.annotations-off): marked
@@ -731,6 +782,7 @@ prefetchNext();
 footLine();
 body.append(pop, menu);
 setAnnotations(savedAnnotations(), false);
+pullFromAddress();
 collectMarks();
 fit();
 const relayout = () => { fit(); placeArrows(); checkFit(); };

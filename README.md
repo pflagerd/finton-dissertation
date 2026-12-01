@@ -68,32 +68,41 @@ pages, so serve the folder over HTTP. Any of these works:
   `xdg-open`: <https://portland.freedesktop.org/doc/xdg-open.html>
   **`?pull`: update from GitHub without leaving the browser.** With `./launch` running,
   add `?pull` to any page's address, for example
-  `http://127.0.0.1:PORT/pages/p100.html?pull`. The server runs
+  `http://127.0.0.1:PORT/pages/p100.html?pull`. The page opens as usual, and a pop-up in
+  front of it shows the server running
 
   ```bash
   git pull --ff-only
   ```
 
-  in this folder, shows what git printed, and after 3 seconds goes back to the same page
-  without `?pull`, so you see the new version.
+  in this folder, then what git printed. `?pull` comes off the address straight away, so
+  reloading doesn't pull again. Close the pop-up with its button, Esc, or a click outside
+  it: if the pull brought anything new, the page reloads to show it (the button then reads
+  **Close and reload**); otherwise it just closes.
 
   - `git pull` fetches the newest commits from GitHub (`origin`) and brings this copy up
     to date. Docs: <https://git-scm.com/docs/git-pull>
   - `--ff-only` only ever moves this copy forward to what GitHub has. If this copy has
     commits of its own that GitHub doesn't, git refuses instead of making a merge commit,
-    the page says "Not pulled", and nothing changes. Docs:
+    the pop-up says "Not pulled", and nothing changes. Docs:
     <https://git-scm.com/docs/git-pull#Documentation/git-pull.txt---ff-only>
-  - git runs directly (Node's `execFile`, no shell), in this folder, one pull at a time,
-    and is stopped if it hasn't finished in 2 minutes (`PULL_TIMEOUT` in `launch.js`). It
-    uses the same SSH keys and credentials as the terminal that ran `./launch`; if your
-    key needs a passphrase, the prompt appears in that terminal. Docs:
+  - The page asks for the pull with `POST /_pull` (`pullFromAddress` in `js/reader.js`);
+    the server (`pull` in `launch.js`) runs git directly (Node's `execFile`, no shell), in
+    this folder, one pull at a time, stops it if it hasn't finished in 2 minutes
+    (`PULL_TIMEOUT`), and answers with git's output as JSON. git uses the same SSH keys
+    and credentials as the terminal that ran `./launch`; if your key needs a passphrase,
+    the prompt appears in that terminal. Docs:
     <https://nodejs.org/api/child_process.html#child_processexecfilefile-args-options-callback>
-  - Only this computer can ask: the server answers only on `127.0.0.1`, and it refuses a
-    `?pull` that another web site sends (the browser marks those `Sec-Fetch-Site:
-    cross-site`) or that names another host. Docs:
-    <https://www.w3.org/TR/fetch-metadata/#sec-fetch-site-header>
-  - On GitHub Pages, and with WebStorm's or Python's server, there is nothing to run git,
-    so `?pull` does nothing there.
+  - Only these pages can ask: the server answers only on `127.0.0.1`, and `/_pull` takes
+    only a POST from this same site (`Sec-Fetch-Site: same-origin`, or an `Origin` of this
+    server) with the header `X-Finton-Pull: 1`, which another web site can't add without
+    the server's leave, naming this server as its `Host`. Docs:
+    <https://www.w3.org/TR/fetch-metadata/#sec-fetch-site-header>,
+    <https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request>
+  - The pop-up is an HTML `<dialog>` (`.pull-dialog` in `css/reader.css`). Docs:
+    <https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element>
+  - On GitHub Pages `?pull` does nothing. With WebStorm's or Python's server, there's
+    nothing to run git, so the pop-up says `?pull` works only with `./launch`.
 - **WebStorm**: right-click `index.html` → *Open in Browser*. WebStorm's built-in server
   serves the project (http://localhost:63342/…). Docs:
   <https://www.jetbrains.com/help/webstorm/configuring-browsers.html>
@@ -225,8 +234,10 @@ Everything after the dissertation's last page (`p265.html`, printed page 252) is
 Commentary, in this order: a blank page (`commentary-blank.html`), the title page
 `commentary.html` (COMMENTARY, set like the dissertation's title page), its contents
 (`commentary-contents.html`), then the write-ups. Those three pages carry no page number.
-The write-ups' pages are numbered C1, C2, C3 … straight through all of them, in the
-dissertation's page-number position. Because a write-up's pages are made when it opens,
+The write-ups' pages are numbered C1, C2, C3 … straight through all of them. Each page's
+number sits at the lower right, with the write-up's title (its `<h1>`) centred on the same
+line, on every page of a write-up, not just its first (`numberParts` in `js/reader.js`;
+`.folio` and `.runfoot` in `css/dissertation.css`). Because a write-up's pages are made when it opens,
 `js/reader.js` works out where each one starts by making the earlier write-ups' pages out of
 sight and counting them; it fills in the numbers on the contents page the same way. So
 editing a write-up renumbers everything after it by itself.

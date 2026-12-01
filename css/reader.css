@@ -128,6 +128,17 @@ body[data-marks="green"] { --mark-ink: #2e7d32; --mark-ink-on: #1b5e20; }
    pointer is on it (the rule above). Pop-ups work either way. */
 body:not(.annotations-off) .term { color: var(--mark-ink); }
 
+/* ?pull (js/reader.js): what git printed, in a pop-up in front of the page. */
+.pull-dialog { width: min(640px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px 18px; background: var(--card); color: var(--ink); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3); font: 14.5px/1.45 var(--ui); }
+.pull-dialog::backdrop { background: rgba(0, 0, 0, 0.25); }
+.pull-dialog h2 { margin: 0 0 10px; font-size: 16px; }
+.pull-dialog.bad h2 { color: light-dark(#a11, #ff8a80); }
+.pull-dialog pre { margin: 0; max-height: 50vh; overflow: auto; padding: 10px 12px; background: light-dark(#f6f4ef, #15171c); border: 1px solid var(--edge); border-radius: 6px; font: 13px/1.45 ui-monospace, "DejaVu Sans Mono", "Liberation Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pull-dialog .pull-buttons { display: flex; justify-content: flex-end; margin-top: 12px; }
+.pull-dialog button { font: inherit; padding: 5px 14px; border: 1px solid var(--edge); border-radius: 6px; background: var(--bar); color: var(--ink); cursor: pointer; }
+.pull-dialog button:hover { border-color: var(--tab); }
+.pull-dialog button:focus-visible { outline: 3px solid var(--tab); outline-offset: 1px; }
+
 /* Short notes (<aside class="note">) are kept in the page only as pop-up text,
    never shown on the page. */
 .notes { display: none; }

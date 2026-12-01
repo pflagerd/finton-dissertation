@@ -159,4 +159,8 @@ body.annotations-off .sheet a.xref { border-bottom: 0; }
 .sheet.writeup .wpage[hidden] { display: none; }
 .sheet.writeup.paging > * { visibility: hidden; }  /* until the pages are made */
 @media print { .sheet.writeup .wpage[hidden] { display: flow-root; } }
+/* The Commentary's page numbers (C1, C2, ...) sit at the lower right, and the title of
+   the write-up the page is in is centred on the same line (reader.js adds both). */
+.sheet.writeup .folio { top: auto; bottom: 36pt; }
+.sheet.writeup .runfoot { position: absolute; bottom: 36pt; left: 90pt; right: 81pt; text-align: center; font-style: italic; line-height: var(--line); pointer-events: none; }
 .sheet.writeup .unverified { background: #fff3c4; padding: 0 2pt; border-radius: 2pt; }
