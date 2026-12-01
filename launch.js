@@ -36,6 +36,48 @@ const TYPES = {
   '.md': 'text/plain; charset=utf-8',
 };
 
+// ---- the current Git revision, read straight from .git on every request ----
+// Answers /_rev.json with {"branch": "master", "sha": "d88375c..."} for whatever is
+// checked out right now, so the line under each page stays current after a
+// commit, a switch or a checkout, with no restart. Reads the files Git keeps
+// (HEAD, refs/heads/..., packed-refs); git itself isn't needed. A detached HEAD
+// gives branch null. Anything unreadable gives {} and the page shows js/branch.js.
+function readText(p) { try { return fs.readFileSync(p, 'utf8'); } catch { return null; } }
+
+function gitDirs() {
+  let dir = path.join(ROOT, '.git');
+  const asFile = readText(dir);                     // a worktree's .git is a file: "gitdir: <path>"
+  if (asFile !== null && asFile.startsWith('gitdir:')) dir = path.resolve(ROOT, asFile.slice(7).trim());
+  const common = readText(path.join(dir, 'commondir'));
+  return { dir, common: common ? path.resolve(dir, common.trim()) : dir };
+}
+
+function resolveRef(ref, { dir, common }) {
+  for (let hops = 0; hops < 10; hops++) {           // a ref can point at another ref
+    const loose = readText(path.join(dir, ref)) ?? readText(path.join(common, ref));
+    let value = loose && loose.trim();
+    if (!value) {
+      const packed = readText(path.join(common, 'packed-refs')) || '';
+      const line = packed.split('\n').find((l) => l.endsWith(' ' + ref) && /^[0-9a-f]{40,64} /.test(l));
+      value = line && line.split(' ')[0];
+    }
+    if (!value) return null;
+    if (!value.startsWith('ref:')) return /^[0-9a-f]{40,64}$/.test(value) ? value : null;
+    ref = value.slice(4).trim();
+  }
+  return null;
+}
+
+function gitRev() {
+  const dirs = gitDirs();
+  const head = (readText(path.join(dirs.dir, 'HEAD')) || '').trim();
+  if (/^[0-9a-f]{40,64}$/.test(head)) return { branch: null, sha: head };   // detached HEAD
+  if (!head.startsWith('ref:')) return {};
+  const ref = head.slice(4).trim();
+  const sha = resolveRef(ref, dirs);                // null on a new branch with no commits yet
+  return { branch: ref.replace(/^refs\/heads\//, ''), sha };
+}
+
 function send(res, status, text) {
   res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end(text);
@@ -51,6 +93,12 @@ const server = http.createServer((req, res) => {
     return send(res, 400, 'Bad request\n');
   }
   if (urlPath.includes('\0')) return send(res, 400, 'Bad request\n');
+
+  if (urlPath === '/_rev.json') {
+    const body = JSON.stringify(gitRev());
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(req.method === 'HEAD' ? undefined : body);
+  }
 
   // Resolve inside ROOT only; anything that climbs out (../) is refused.
   let file = path.resolve(ROOT, '.' + urlPath);

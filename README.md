@@ -18,7 +18,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | `css/dissertation.css` | The printed page: letter-size sheet, margins, Computer Modern type, headings, maths, tables. |
 | `css/reader.css` | The desk around the page: page-turn arrows, marked phrases, pop-ups and their tabs, right-click menu, the line under the page. |
 | `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, marked phrases and their pop-ups, the right-click menu and annotations switch, the line under the page, fit-to-screen, overfull-page warning. |
-| `js/branch.js` | One line: the name of the Git branch, shown under every page. Change it on each branch. |
+| `js/branch.js` | One line: the name of the Git branch, shown under every page when the live lookup isn't available. Change it on each branch. |
 | `js/pages.js` | ES module: the page list and section headings. Generated; see below. |
 | `fonts/` | CMU Serif and CMU Sans Serif (WOFF2), SIL Open Font License (`fonts/OFL.txt`). |
 | `tools/convert.py` | Turns PDF pages into page files. Made every page except Chapter 1. |
@@ -96,9 +96,19 @@ Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrow
 
 ## The line under each page
 
-- **Left:** the Git branch these pages are from, such as `branch: master`. A web page can't
-  ask Git its branch, so the name lives in one line of `js/branch.js`. On a new branch
-  (say, one with only your own notes), change that line once and commit it there.
+- **Left:** the Git branch and the first seven characters of its commit's SHA-1, such as
+  `branch: master (d88375c)`.
+  - **Run with `./launch`:** the server reads `.git` on every request (`/_rev.json` in
+    `launch.js`), so the line shows whatever is checked out right now, branch included,
+    with no restart. A detached HEAD shows as `detached HEAD (3a9ddba)`.
+  - **On GitHub Pages:** there's no `.git`, so the page asks GitHub's API for the newest
+    commit on the branch ([Get a commit](https://docs.github.com/en/rest/commits/commits#get-a-commit),
+    with the `application/vnd.github.sha` media type) and keeps the answer for five minutes
+    in that browser tab. Just after a push it can name the new commit a minute or so before
+    Pages has finished publishing it.
+  - **Anywhere else** (WebStorm's built-in server, say), or if either lookup fails, it
+    shows the branch alone, from the one line in `js/branch.js`. On a new branch, change
+    that line once and commit it there.
 - **Middle:** the page's own file name (`pages/p001.html` and so on), so you know which
   file to open in WebStorm.
 - **Right:** the annotations icon, a small note card. It's amber while annotations are on

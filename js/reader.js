@@ -330,12 +330,51 @@ function footLine() {
   foot = document.createElement('div');
   foot.className = 'pagefoot';
   const b = document.createElement('span'); b.className = 'branch'; b.textContent = `branch: ${branch}`;
+  showRevision(b);
   const f = document.createElement('span'); f.className = 'pagefile'; f.textContent = `pages/${name}`;
   annButton = document.createElement('button');
   annButton.type = 'button'; annButton.className = 'ann-icon'; annButton.innerHTML = NOTE_ICON;
   annButton.addEventListener('click', () => setAnnotations(!annotationsOn()));
   foot.append(b, f, annButton);
   sheet.after(foot);
+}
+
+// The short commit hash after the branch, as in "branch: master (d88375c)".
+// Run by ./launch, the server reads .git on each request (/_rev.json), so this is
+// whatever is checked out right now, branch included. On GitHub Pages there is no
+// .git, so it asks GitHub for the newest commit on the branch (kept for 5 minutes
+// in this tab). Anywhere else, or if either fails, the line shows the branch alone.
+async function showRevision(label) {
+  const shown = (name, sha) => {
+    const who = name === null ? 'detached HEAD' : `branch: ${name || branch}`;
+    label.textContent = sha ? `${who} (${sha.slice(0, 7)})` : who;
+  };
+  if (!location.hostname.endsWith('.github.io')) {
+    try {
+      const r = await fetch('../_rev.json', { cache: 'no-store' });
+      if (r.ok) {
+        const rev = await r.json();
+        if (rev && rev.sha) shown(rev.branch, rev.sha);
+      }
+    } catch { /* not served by ./launch */ }
+    return;
+  }
+  const owner = location.hostname.split('.')[0];
+  const repo = location.pathname.split('/')[1];
+  if (!repo) return;
+  const key = `finton-rev:${repo}:${branch}`;
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (kept && Date.now() - kept.at < 5 * 60 * 1000) return shown(branch, kept.sha);
+  } catch { /* storage blocked */ }
+  try {
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits/${encodeURIComponent(branch)}`,
+      { headers: { Accept: 'application/vnd.github.sha' } });
+    const sha = r.ok ? (await r.text()).trim() : '';
+    if (!/^[0-9a-f]{40,64}$/.test(sha)) return;
+    try { sessionStorage.setItem(key, JSON.stringify({ sha, at: Date.now() })); } catch { /* storage blocked */ }
+    shown(branch, sha);
+  } catch { /* offline or rate-limited: branch alone */ }
 }
 
 /* ---------- annotations on and off ---------- */
