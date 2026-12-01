@@ -118,9 +118,9 @@
 /* cross-references: links that read like the printed text */
 .sheet a.xref { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
 .sheet a.xref:hover { background: rgba(0, 90, 200, .08); }
-/* With annotations off (reader.js) a cross-reference looks like the printed text; it still works as a link. */
+/* With annotations not highlighted (reader.js) a cross-reference looks like the printed
+   text until the pointer is on it; it still works as a link. */
 body.annotations-off .sheet a.xref { border-bottom: 0; }
-body.annotations-off .sheet a.xref:hover { background: none; }
 /* Afterword, Bibliography: the title sits where "Chapter N" would */
 .sheet h1.unnumbered { margin-top: 4pt; }
 /* title and copyright pages: lines placed where the PDF has them */

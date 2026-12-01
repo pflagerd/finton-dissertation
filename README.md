@@ -18,7 +18,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
 | `css/dissertation.css` | The printed page: letter-size sheet, margins, Computer Modern type, headings, maths, tables. |
 | `css/reader.css` | The desk around the page: page-turn arrows, marked phrases, pop-ups and their tabs, right-click menu, the line under the page. |
-| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, marked phrases and their pop-ups, the right-click menu and annotations switch, the line under the page, fit-to-screen, overfull-page warning. |
+| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, marked phrases and their pop-ups, the right-click menu and the annotations highlight switch, the line under the page, fit-to-screen, overfull-page warning. |
 | `js/branch.js` | One line: the name of the Git branch, shown under every page when the live lookup isn't available. Change it on each branch. |
 | `js/pages.js` | ES module: the page list and section headings. Generated; see below. |
 | `fonts/` | CMU Serif and CMU Sans Serif (WOFF2), SIL Open Font License (`fonts/OFL.txt`). |
@@ -123,23 +123,27 @@ Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrow
     `commentary.html`. Its target is `COMMENTARY_PAGE` in `js/reader.js`.
   - **Go to the end** (the mirror image) opens the very last page of the site, the last
     Commentary page. Its target is `LAST_PAGE` in `js/reader.js`.
-  - **Annotations**, a small note card. It's amber while annotations are on and dimmed
-    grey while they're off; clicking it switches them.
+  - **Annotations**, a small note card. It's amber while annotations are highlighted and
+    dimmed grey while they're not; clicking it switches them (see below).
 
 The branch and file name are plain text, not links, and appear when the pointer is over the
 line. The code is `footLine` in `js/reader.js` and `.pagefoot` in `css/reader.css`.
 
-## Showing and hiding annotations
+## Highlighting annotations
 
-Right-click anywhere on a page for a menu with one entry, **Show annotations**, ticked while
-they're on. Clicking it, clicking the icon under the page, or pressing **A** switches them.
-"Annotations" means everything added on top of the printed page: coloured terms, outlined
-figures, their pop-ups, and the dotted underline on cross-reference links (the links
-still work). The markup stays in the page either way; off just sets `class="annotations-off"`
-on `<body>`. They start on, and the choice is remembered across pages in that browser
-(`localStorage`). Shift+right-click gives the browser's own menu. The code is under
-"annotations on and off" and "right-click menu" in `js/reader.js`, and `.ctxmenu` in
-`css/reader.css`.
+The note-card icon under the page, the **A** key, or the right-click menu's one entry,
+**Highlight annotations** (ticked while on), switches how marked phrases look:
+
+- **On:** every marked phrase is in the bright link blue, and underlined while the pointer
+  is on it. Cross-references have their dotted underline.
+- **Off:** marked phrases look like the printed text until the pointer is on one; then it
+  turns blue and underlined. Cross-references look printed too.
+
+Pop-ups and links work either way. Off sets `class="annotations-off"` on `<body>`; the
+markup stays in the page. It starts off, and the choice is remembered across pages in that
+browser (`localStorage`, key `finton-highlight`). Shift+right-click gives the browser's own
+menu. The code is under "annotations highlighted or not" and "right-click menu" in
+`js/reader.js`; the looks are the `.term` rules in `css/reader.css`.
 
 ## Marking a phrase
 

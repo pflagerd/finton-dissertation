@@ -123,10 +123,10 @@ body[data-marks="amber"]  { --mark-ink: #a15c00; --mark-ink-on: #6d3d00; }
 body[data-marks="teal"]   { --mark-ink: #00796b; --mark-ink-on: #004d40; }
 body[data-marks="site"]   { --mark-ink: #0b57a4; --mark-ink-on: #063a70; }
 body[data-marks="green"] { --mark-ink: #2e7d32; --mark-ink-on: #1b5e20; }
-/* Annotations off (right-click menu, the A key, or the icon): marks and pop-ups go. */
-body.annotations-off .term { color: inherit; cursor: auto; text-decoration: none !important; }
-body.annotations-off [data-note] { outline: none; cursor: auto; }
-body.annotations-off .pop { display: none !important; }
+/* Annotations highlighted (the icon, the right-click menu or the A key): every marked
+   phrase is blue. Off (body.annotations-off), a phrase turns blue only while the
+   pointer is on it (the rule above). Pop-ups work either way. */
+body:not(.annotations-off) .term { color: var(--mark-ink); }
 
 /* Short notes (<aside class="note">) are kept in the page only as pop-up text,
    never shown on the page. */
@@ -179,7 +179,7 @@ body.annotations-off .pop { display: none !important; }
 @media print {
   body { display: block; background: none; padding: 0; }
   .turn, .notes, .pop, .pagefoot, .ctxmenu { display: none !important; }
-  .term { color: inherit; }
+  .term, body:not(.annotations-off) .term { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: no-preference) { .term { transition: color 0.15s; } }
 

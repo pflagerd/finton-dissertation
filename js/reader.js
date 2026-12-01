@@ -3,7 +3,8 @@
 // It adds the page-turn arrows, turns pages with the arrow keys, scales the sheet to fit
 // small screens, and shows a pop-up on each marked phrase (tabbed, from its write-up
 // page, or from an <aside class="note">). Right-clicking opens a small menu
-// whose "Show annotations" switches all of that on and off.
+// whose "Highlight annotations" shows every marked phrase in blue, or only the one
+// the pointer is on.
 
 import { pages } from './pages.js';
 import { branch } from './branch.js';
@@ -314,7 +315,6 @@ function collectMarks() {
     a.addEventListener('blur', hideSoon);
     const goes = rec.kind === 'writeup';
     a.addEventListener('click', (e) => {
-      if (!annotationsOn()) { e.preventDefault(); return; }
       const open = pop.dataset.for === key && !pop.hidden;
       if (goes) {
         if (matchMedia('(hover: hover)').matches || open) return; // follow the link
@@ -384,7 +384,6 @@ function showSoon(key, a) { clearTimeout(hideTimer); clearTimeout(showTimer); sh
 function hideSoon() { clearTimeout(showTimer); clearTimeout(hideTimer); hideTimer = setTimeout(hidePop, 250); }
 
 function showPop(key, a) {
-  if (!annotationsOn()) return;
   clearTimeout(hideTimer);
   const rec = marks.get(key);
   if (!rec) return;
@@ -528,8 +527,8 @@ function checkFit() {
 // Left: the Git branch these pages are from (js/branch.js). Middle: the page's file
 // name, such as "pages/p001.html". Both are read-only and appear when the pointer
 // is over the line. Right: icons that go to the beginning, the Contents, the
-// Commentary and the end, then a small note icon, amber while annotations are on and
-// dimmed grey while they're off; clicking it switches them.
+// Commentary and the end, then a small note icon, amber while annotations are
+// highlighted and dimmed grey while they're not; clicking it switches them.
 const NOTE_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h12a1 1 0 0 1 1 1v8.5l-4.5 4.5H4a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1z"/><path d="M17 13h-3.5a1 1 0 0 0-1 1v3.5"/><path d="M6.5 7.5h7M6.5 10.5h4.5"/></svg>';
 // Where the icons beside it go. To have the contents icon open the Commentary's
 // contents instead, change CONTENTS_PAGE to 'commentary-contents.html'. FIRST_PAGE is
@@ -612,26 +611,29 @@ async function showRevision(label) {
   } catch { /* offline or rate-limited: branch alone */ }
 }
 
-/* ---------- annotations on and off ---------- */
-// "Annotations" are everything added on top of the printed page: coloured terms,
-// outlined figures, their pop-ups, and the dotted underline on
-// cross-reference links (the links still work). Off = body.annotations-off; the
-// markup stays in the page. The choice is remembered across pages in this browser.
-const ANN_KEY = 'finton-annotations';
+/* ---------- annotations highlighted or not ---------- */
+// On: every marked phrase is shown in blue, and underlined when the pointer is on it;
+// cross-references have their dotted underline. Off (body.annotations-off): marked
+// phrases look like the printed text until the pointer is on one, and then it turns
+// blue and underlined; cross-references look printed too. Pop-ups work either way.
+// It starts off, and the choice is remembered across pages in this browser.
+// (The key is new: under the old key, "on" meant marks shown only when pointed at.)
+const ANN_KEY = 'finton-highlight';
 const annotationsOn = () => !body.classList.contains('annotations-off');
 function setAnnotations(on, remember = true) {
   body.classList.toggle('annotations-off', !on);
   menuItem.setAttribute('aria-checked', String(on));
   if (annButton) {
     annButton.setAttribute('aria-pressed', String(on));
-    annButton.setAttribute('aria-label', 'Show annotations');
-    annButton.title = on ? 'Annotations are on: click (or press A) to hide them' : 'Annotations are off: click (or press A) to show them';
+    annButton.setAttribute('aria-label', 'Highlight annotations');
+    annButton.title = on
+      ? 'Annotations are highlighted: click (or press A) to show them only when pointed at'
+      : 'Annotations show when pointed at: click (or press A) to highlight them all';
   }
-  if (!on) hidePop();
   if (remember) try { localStorage.setItem(ANN_KEY, on ? 'on' : 'off'); } catch { /* storage blocked: just not remembered */ }
 }
 function savedAnnotations() {
-  try { return localStorage.getItem(ANN_KEY) !== 'off'; } catch { return true; }
+  try { return localStorage.getItem(ANN_KEY) === 'on'; } catch { return false; }
 }
 
 /* ---------- trying out mark colours ---------- */
@@ -651,11 +653,11 @@ function markLook() {
 body.dataset.marks = markLook();
 
 /* ---------- right-click menu ---------- */
-// Replaces the browser's own menu with one entry, "Show annotations" (a tick
+// Replaces the browser's own menu with one entry, "Highlight annotations" (a tick
 // when on). Shift+right-click still gives the browser's own menu.
 const menu = document.createElement('div');
 menu.className = 'ctxmenu'; menu.hidden = true; menu.setAttribute('role', 'menu');
-menu.innerHTML = '<button type="button" class="ctxitem" role="menuitemcheckbox" aria-checked="true"><span class="tick" aria-hidden="true"></span><span>Show annotations</span><kbd>A</kbd></button>';
+menu.innerHTML = '<button type="button" class="ctxitem" role="menuitemcheckbox" aria-checked="true"><span class="tick" aria-hidden="true"></span><span>Highlight annotations</span><kbd>A</kbd></button>';
 const menuItem = menu.querySelector('.ctxitem');
 menuItem.addEventListener('click', () => { setAnnotations(!annotationsOn()); closeMenu(); });
 menu.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); closeMenu(); } });
@@ -721,7 +723,7 @@ fontsIn.then(() => {
 addEventListener('resize', () => { hidePop(); closeMenu(); relayout(); });
 if (location.hash) {
   const id = location.hash.slice(1);
-  if (marks.has(id) && annotationsOn()) requestAnimationFrame(() => showPop(id, marks.get(id).anchors[0]));
+  if (marks.has(id)) requestAnimationFrame(() => showPop(id, marks.get(id).anchors[0]));
 }
 
 /* ---------- quoted sentences ---------- */
