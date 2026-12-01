@@ -196,8 +196,19 @@ function checkFit() {
   if (over) console.warn(`This page runs ${Math.round((tall - PAGE_PX) * 0.75)} pt past the bottom of the sheet (red line).`);
 }
 
+/* ---------- the page file's name, under the sheet ---------- */
+// A read-only label such as "pages/p001.html", invisible until hovered.
+function fileLabel() {
+  const name = (pages[index] && pages[index].file) || location.pathname.split('/').pop();
+  const p = document.createElement('p');
+  p.className = 'pagefile';
+  p.textContent = `pages/${name}`;
+  sheet.after(p);
+}
+
 /* ---------- start ---------- */
 arrows();
+fileLabel();
 body.append(pop);
 collectNotes();
 fit();

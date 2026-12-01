@@ -57,6 +57,10 @@ left and right arrow keys turn pages too, as do Page Up at the top of a page and
 Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrows`) and the
 `.turn` rules in `css/reader.css`.
 
+Under each page, the page's own file name (`pages/p001.html` and so on) appears when you
+hover just below the sheet, so you know which file to open in WebStorm. It's plain text, not a
+link (`fileLabel` in `js/reader.js`, `.pagefile` in `css/reader.css`).
+
 ## Adding a note
 
 In a page file, wrap the phrase:
