@@ -173,3 +173,15 @@ body.annotations-off .pop { display: none !important; }
   .term { color: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) { .term { transition: color 0.15s; } }
+
+/* A quoted sentence reached by a link to its id (p038.html#q-cognitive-economy): a
+   yellow highlighter, shown whether annotations are on or off, and kept in print. */
+.quote-target:target {
+  background: #fff176; box-shadow: 0 0 0 2px #fff176; border-radius: 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote-target:target { animation: quote-in 1.2s ease-out; }
+  @keyframes quote-in { from { background: #ffd600; box-shadow: 0 0 0 4px #ffd600; } }
+}

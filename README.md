@@ -144,6 +144,16 @@ of the site's links, `#0b57a4`), `teal`, `green` or `amber` to a page's address,
 `body[data-marks=…]` rules in `css/reader.css`; add or change one there and in `MARK_LOOKS`
 in `js/reader.js`.
 
+
+### Linking to a quoted sentence
+
+To have a page reference open its page with the quoted sentence highlighted, wrap the
+sentence on that page in `<span class="quote-target" id="q-…">…</span>` and add the id to
+the link, for example `<a href="p038.html#q-cognitive-economy">p. 25</a>`. The sentence is
+highlighted yellow (`.quote-target:target` in `css/reader.css`) and scrolled into view, from
+a pop-up tab or a write-up page alike. Ids start with `q-` so they don't clash with the
+headings' ids.
+
 ## Keeping a page to one sheet
 
 Text reflows, so a long note *inside the text* or an edit can push words past the bottom.

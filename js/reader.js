@@ -433,3 +433,16 @@ if (location.hash) {
   const id = location.hash.slice(1);
   if (marks.has(id) && annotationsOn()) requestAnimationFrame(() => showPop(id, marks.get(id).anchors[0]));
 }
+
+/* ---------- quoted sentences ---------- */
+// A link such as p038.html#q-cognitive-economy opens that page with the sentence
+// <span class="quote-target" id="q-cognitive-economy"> highlighted (CSS :target).
+// The page is resized to fit after it loads, so scroll the sentence into view again
+// once that's done, and whenever the address's #part changes.
+function showQuote() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if (el && el.classList.contains('quote-target')) el.scrollIntoView({ block: 'center' });
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(showQuote));
+addEventListener('hashchange', showQuote);
