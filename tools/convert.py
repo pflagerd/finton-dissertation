@@ -1,4 +1,4 @@
-"""Convert pages of the Finton dissertation PDF into hand-editable HTML pages.
+"""Convert pages of Dr. Finton's dissertation PDF into hand-editable HTML pages.
 
 One HTML file per PDF page. Running text becomes plain semantic HTML
 (paragraphs, headings, lists, italics, <var> maths). Anything that plain HTML

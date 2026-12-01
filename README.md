@@ -1,4 +1,4 @@
-# Finton dissertation as hand-editable web pages
+# Dr. Finton's dissertation as hand-editable web pages
 
 David J. Finton, *Cognitive Economy and the Role of Representation in On-Line Learning*,
 PhD dissertation, University of Wisconsin–Madison, 2002.
@@ -104,8 +104,8 @@ section's `<h2>`; the first section is the **Summary** tab, which ends with a li
 write-up. Clicking the phrase opens the write-up page. On a touch screen the first tap shows the
 pop-up and a second tap follows the link. A tab name too long for its tab ends in "…";
 pointing at it shows the whole name over the tab. A section with `data-tab="no"` on its `<section>` stays on
-the write-up page but gets no tab (in `w01`, Short definition, How Finton's dissertation uses
-the term, and Source list).
+the write-up page but gets no tab (in `w01`, Short definition, How Dr. Finton's dissertation
+uses the term, and Source list).
 
 A write-up page has `<body data-writeup="N">` and `<main class="sheet writeup">`, then an
 `<h1>`, and one `<section>` per tab, each starting with its `<h2>`. Copy
