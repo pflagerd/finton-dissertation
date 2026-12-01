@@ -12,6 +12,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 |---|---|
 | `index.html` | The way in: sends the browser straight to the cover, `pages/p001.html`. The printed Contents is `pages/p005.html`. |
 | `launch`, `launch.js`, `package.json` | The launcher (`./launch`): serves the folder on a free port and opens it in your browser (see "Running it"). |
+| `pages/commentary-blank.html`, `commentary.html`, `commentary-contents.html` | The Commentary, after the dissertation's last page: a blank page, its title page and its contents (see "The Commentary"). |
 | `pages/w01-cognitive-economy.html` … | Write-up pages, after the last page: one full write-up each, for a phrase marked in the text (see "Marking a phrase"). |
 | `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
@@ -170,6 +171,21 @@ a page. The name under the sheet says which page you're on, such as
 and `#page-last` the last (the left arrow from the next write-up uses it); any other `#id`,
 such as `#ce-summary` or a context section's id, opens the page that holds it, so links into a
 write-up need no page numbers. Printing a write-up prints all of it.
+
+### The Commentary
+
+Everything after the dissertation's last page (`p265.html`, printed page 252) is the
+Commentary, in this order: a blank page (`commentary-blank.html`), the title page
+`commentary.html` (COMMENTARY, set like the dissertation's title page), its contents
+(`commentary-contents.html`), then the write-ups. Those three pages carry no page number.
+The write-ups' pages are numbered C1, C2, C3 … straight through all of them, in the
+dissertation's page-number position. Because a write-up's pages are made when it opens,
+`js/reader.js` works out where each one starts by making the earlier write-ups' pages out of
+sight and counting them; it fills in the numbers on the contents page the same way. So
+editing a write-up renumbers everything after it by itself.
+
+To add a write-up: make the file (see above), copy a line in `commentary-contents.html` and
+change its file name and title, then run `python3 tools/make_pages_list.py`.
 
 ### A tab for a different sense (context tabs)
 

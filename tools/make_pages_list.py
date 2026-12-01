@@ -2,7 +2,9 @@
 
 Run it after adding or removing page files:  python3 tools/make_pages_list.py
 It reads each page's data-pdf-page / data-printed-page and its section headings, then
-adds the write-up pages (pages/w*.html, marked <body data-writeup="N">) after the last page.
+adds, after the last page, the Commentary's blank, title and contents pages
+(pages/commentary*.html, marked <body data-commentary="...">) and the write-up pages
+(pages/w*.html, marked <body data-writeup="N">), whose pages are numbered C1, C2, ...
 """
 import html, json, pathlib, re
 
@@ -25,6 +27,12 @@ def headings(s):
         text = html.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
         heads.append({'level': int(level), 'id': hid, 'text': re.sub(r'\s+', ' ', text)})
     return heads
+
+for kind, name in [('blank', 'commentary-blank.html'), ('title', 'commentary.html'), ('contents', 'commentary-contents.html')]:
+    f = root / 'pages' / name
+    if not f.exists():
+        print('missing:', name); continue
+    entries.append({'file': name, 'pdf': None, 'printed': None, 'commentary': kind, 'heads': headings(f.read_text(encoding='utf-8'))})
 
 for f in sorted((root / 'pages').glob('w*.html')):
     s = f.read_text(encoding='utf-8')

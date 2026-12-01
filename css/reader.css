@@ -59,6 +59,7 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 24px rgba(0, 0, 0, 0.12);
   zoom: var(--fit, 1);
 }
+.sheet.measure { position: absolute; left: -10000px; top: 0; visibility: hidden; zoom: 1; } /* write-up pages counted out of sight */
 .sheet.overfull { background-image: linear-gradient(to bottom, transparent calc(11in - 1px), #d33 calc(11in - 1px), #d33 11in, transparent 11in); }
 
 /* The line under the sheet, as wide as the sheet: the Git branch at the left and the

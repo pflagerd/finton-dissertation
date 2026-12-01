@@ -101,7 +101,7 @@ const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollH
 const isWriteup = sheet.classList.contains('writeup');
 let parts = [], part = 0, fileLabel = null;
 
-function paginate() {
+function paginate(sheet) {
   const cs = getComputedStyle(sheet);
   const room = PAGE_PX - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
   // The blocks in reading order, each with the containers it sits in (a section, a list).
@@ -178,7 +178,61 @@ function paginate() {
     carry.forEach(put);
     put(u);
   }
-  parts = [...sheet.querySelectorAll(':scope > .wpage')];
+  return [...sheet.querySelectorAll(':scope > .wpage')];
+}
+
+/* ---------- the Commentary's page numbers ---------- */
+// After the dissertation come a blank page, the Commentary's title page, its contents
+// and the write-ups, whose pages are numbered C1, C2, ... straight through all of them.
+// A write-up's pages are made when it opens, so the number its first page gets depends
+// on how many pages the write-ups before it make. To find out, reader.js makes those
+// pages too, out of sight, and counts them.
+const commentaryFiles = pages.filter((p) => p.writeup).map((p) => p.file);
+const counted = new Map(); // file -> Promise<number of pages>
+function countPages(file) {
+  if (!counted.has(file)) {
+    counted.set(file, fetch(file).then((r) => {
+      if (!r.ok) throw new Error(`${file}: ${r.status}`);
+      return r.text();
+    }).then((text) => {
+      const src = new DOMParser().parseFromString(text, 'text/html').querySelector('main.sheet.writeup');
+      const box = document.createElement('main');
+      box.className = 'sheet writeup measure';
+      box.setAttribute('aria-hidden', 'true');
+      box.append(...[...src.childNodes].map((n) => document.importNode(n, true)));
+      body.append(box);
+      const n = paginate(box).length;
+      box.remove();
+      return n;
+    }));
+  }
+  return counted.get(file);
+}
+// The C-number of a write-up's first page.
+async function commentaryStart(file) {
+  let n = 1;
+  for (const f of commentaryFiles) {
+    if (f === file) return n;
+    n += f === fileName && parts.length ? parts.length : await countPages(f);
+  }
+  throw new Error(`${file} is not in js/pages.js`);
+}
+function numberParts() {
+  commentaryStart(fileName).then((start) => {
+    parts.forEach((p, i) => {
+      const folio = document.createElement('div');
+      folio.className = 'folio';
+      folio.textContent = `C${start + i}`;
+      p.prepend(folio);
+    });
+  }).catch((e) => console.warn(`Couldn't number the Commentary's pages: ${e.message}`));
+}
+// On the Commentary's contents: <span class="toc-page" data-cstart="w01-....html">.
+function fillContents() {
+  for (const el of sheet.querySelectorAll('[data-cstart]')) {
+    commentaryStart(el.dataset.cstart).then((n) => { el.textContent = `C${n}`; })
+      .catch((e) => console.warn(`Couldn't find the first page of ${el.dataset.cstart}: ${e.message}`));
+  }
 }
 
 function showPart(n, scroll) {
@@ -622,11 +676,13 @@ if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
   if (isWriteup) { // measure at full size, then show the page the address asks for
     sheet.style.setProperty('--fit', '1');
-    paginate();
+    parts = paginate(sheet);
     showPart(partFromHash(), Boolean(location.hash));
     sheet.classList.remove('paging');
+    numberParts();
   }
   relayout();
+  if (sheet.querySelector('[data-cstart]')) fillContents();
 });
 addEventListener('resize', () => { hidePop(); closeMenu(); relayout(); });
 if (location.hash) {
