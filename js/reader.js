@@ -673,7 +673,12 @@ const relayout = () => { fit(); placeArrows(); checkFit(); };
 placeArrows();
 // Pictures loading or an overfull page change the sheet's height: keep the arrows centred on it.
 if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(sheet);
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+// Pages are made only once the page's fonts are in, since their size sets where each
+// page ends. document.fonts.ready alone can come before the fonts are even asked for.
+const fontsIn = document.fonts
+  ? Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))).then(() => document.fonts.ready)
+  : Promise.resolve();
+fontsIn.then(() => {
   if (isWriteup) { // measure at full size, then show the page the address asks for
     sheet.style.setProperty('--fit', '1');
     parts = paginate(sheet);
