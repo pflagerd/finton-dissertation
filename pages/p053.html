@@ -19,12 +19,12 @@ It is difficult to characterize convergence speed to near-optimal behavior in a 
 This standard is based on the assumption that not all the information given to the agent is important for enabling it to make the decisions it needs to make in order to perform optimally.
 By generalizing over similar states, the agent may learn an optimal behavior more efficiently, although this may mean approximating the true values of states and actions at times.</li>
   <li class="cont">Wisdom is in knowing what details are important, knowing where we must act optimally, and where we can get by with an approximation to the true values of states or actions.
-This dissertation attempts to demonstrate principled methods of making such judgments, and show that the resulting cognitive economy contributes to faster, more reliable learning.</li>
+This dissertation attempts to demonstrate principled methods of making such judgments, and show that the resulting <a class="term" href="w01-cognitive-economy.html">cognitive economy</a> contributes to faster, more reliable learning.</li>
 </ol>
 
 <h2 id="sec-2-2"><span class="secno">2.2</span> Q-Learning</h2>
 
-<p class="runs-on noindent">To understand reinforcement learning, we need to see how the agent’s representation and its action choices affect the rewards it experiences in the task.
+<p class="runs-on noindent">To understand reinforcement learning, we need to see how the agent’s <a class="term" href="w02-representation.html">representation</a> and its action choices affect the rewards it experiences in the task.
 To do this, we need to define the values of states and actions in terms of the expectation of future reward.
 This section develops the basic results for <em>Q-learning.</em>
 In order to develop the theory, it assumes that the state space, <var class="cal">𝒮</var>, is finite, since the theoretical results are based on</p>

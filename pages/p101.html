@@ -20,17 +20,17 @@
 
 <div class="math" id="eq-18" style="margin: 8.6pt 0 4.0pt 109.3pt"><img src="../figures/p101-eq-18.svg" style="width: 334.0pt" alt="∆wik(t) = α(rt+1 + γ maxa wja(t) − wik(t)). (18)"></div>
 
-<p>How does the model generalize to the case where the representation is not discrete?
-If the <var>f</var><sub><var>i</var></sub> are binary detectors which do not overlap, the model takes the form of a partition, in which the state-space is divided into a set of non-overlapping “boxes” (as in the inverted pendulum experiments of Michie and Chambers, 1968, for example).
-<a class="xref" href="p110.html#figure-13">Figure 13</a>a shows a partition representation for the gridworld.
+<p>How does the model generalize to the case where the <a class="term" href="w02-representation.html">representation</a> is not discrete?
+<span class="quote-target" id="q-rep-partition">If the <var>f</var><sub><var>i</var></sub> are binary detectors which do not overlap, the model takes the form of a partition, in which the state-space is divided into a set of non-overlapping “boxes” (as in the inverted pendulum experiments of Michie and Chambers, 1968, for example).</span>
+<a class="xref" href="p110.html#figure-13">Figure 13</a>a shows a partition <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> for the gridworld.
 Decision trees may also be regarded as partitions, since exactly one leaf or category is active at any given time.
-As in the case of discrete representations, with a partition there will always be one detector with the value 1 and the rest will all have the value 0.
+As in the case of discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representations</a>, with a partition there will always be one detector with the value 1 and the rest will all have the value 0.
 Therefore we again store the value of action <var>a</var><sub><var>k</var></sub> for state <var>s</var><sub><var>t</var></sub> in a single weight: <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>) = <var>w</var><sub><var>ik</var></sub>(<var>t</var>), and the update equation is the same as that of the discrete case, given by <a class="xref" href="#eq-18">Equation 18</a>.
 This is the standard Q-learning update, except that now we are dealing with action values for <em>regions,</em> rather than for distinct states.
 So the weight <var>w</var><sub><var>ik</var></sub>(<var>t</var>) not only stores the value of action <var>a</var><sub><var>k</var></sub> for state <var>s</var><sub><var>t</var></sub>, but for other states as well.
 In effect, the partition regions take the role of <em>generalized states.</em></p>
 
-<p class="runs-on">Finally, we can implement a coarse-coded representation (Hinton, 1984; Albus, 1981) by choosing detectors whose recognition sets overlap; that is, more than one detector will be active for some states.
+<p class="runs-on"><span class="quote-target" id="q-rep-coarse">Finally, we can implement a coarse-coded <a class="term" href="w02-representation.html#rep-ctx-overlap">representation</a> (Hinton, 1984; Albus, 1981) by choosing detectors whose recognition sets overlap; that is, more than one detector will be active for some states.</span>
 If the detectors are binary, we have an overlapping <em>tiling</em> of the space, as illustrated by <a class="xref" href="p110.html#figure-13">Figure 13</a>b.
 In this case the action values are</p>
 

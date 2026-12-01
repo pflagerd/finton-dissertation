@@ -15,12 +15,12 @@
 <p class="cont">where (<var>s</var> − <var>c</var><sub><var>i</var></sub>)<sup>2</sup> gives the square of the distance between the current state, <var>s</var>, and the center of detector <var>i</var>.
 Here <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> = <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> = <var class="cal">𝒮</var>.
 Even though both detectors have mixed recognition sets, <var>f</var><sub>1</sub> responds more strongly to cells in the top row, while <var>f</var><sub>2</sub> responds more strongly to cells in the right column.
-Hence this representation allows the agent to distinguish cells in which it should move <span class="sf">up</span> from cells in which it must move <span class="sf">right</span>.
+Hence this <a class="term" href="w02-representation.html">representation</a> allows the agent to distinguish cells in which it should move <span class="sf">up</span> from cells in which it must move <span class="sf">right</span>.
 This allows the agent to learn the task.</p>
 
 <h2 id="sec-3-4"><span class="secno">3.4</span> Relevant Features</h2>
 
-<p class="noindent">If the agent is to construct a representation which focuses on relevant features, it must have some criterion for assessing their importance.
+<p class="noindent">If the agent is to construct a <a class="term" href="w02-representation.html">representation</a> which focuses on relevant features, it must have some criterion for assessing their importance.
 Moore (1991) considered the small section of state-space experienced by the agent in practice runs as important, with the unvisited areas of the space unimportant.
 Hu and Fellman (1996) considered states close to the initial state to be most important, because those states were the most critical for controlling their task (the inverted pendulum).
 In both cases, the definition of importance had something to do with states which “made a difference” for completing the task.

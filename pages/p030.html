@@ -13,10 +13,10 @@
 <div class="folio">17</div>
 
 <p class="cont">which it covers, but sometimes it will be more convenient to give a rule which describes which states are included.
-I will call such a rule or function a feature, even though it might not be given explicitly in the representation.
+I will call such a rule or function a feature, even though it might not be given explicitly in the <a class="term" href="w02-representation.html">representation</a>.
 For example, we can define a function which outputs the value 1 for states in the top row, and otherwise outputs the value 0.
 This function and the description “top row of the grid” are equivalent rules for the feature “top-row.”
-Although the agent may or may not have a particular <em>feature detector</em> which outputs a 1 for states in the top row, we can still analyze the representation in terms of this feature, even though it is not explicitly realized in the agent.
+Although the agent may or may not have a particular <em>feature detector</em> which outputs a 1 for states in the top row, we can still analyze the <a class="term" href="w02-representation.html">representation</a> in terms of this feature, even though it is not explicitly realized in the agent.
 Therefore, generalized states and features are both ways of describing the state generalization: generalized states do so in terms of the actual sets of states, and features do so by means of rules describing those sets.</p>
 
 <p>Hence a generalized state is associated with a feature describing its members.
@@ -24,9 +24,9 @@ Conversely, each feature defines a corresponding generalized state, which is the
 Given a set of binary, non-overlapping features, these generalized states are partition regions.
 If the features are allowed to have continuous values and overlap, we can still talk about the recognition set for a feature as a generalized state, but with the realization that these sets will then be fuzzy sets which may overlap. The point is that the action values associated with a particular feature are shared by, or generalized over, the states in the corresponding generalized state.</p>
 
-<p class="runs-on">In the case of the discrete representation (for example, Figure 1 and Table 2), we can think of a set of features which each correspond to a particular cell in the grid.
-Therefore, a discrete representation of the 5 × 4 gridworld has a set of 20 features.
-The discrete representation is fine for this task, but the method does not scale to complex tasks and is simply infeasible for continuous state-spaces.
+<p class="runs-on">In the case of the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> (for example, Figure 1 and Table 2), we can think of a set of features which each correspond to a particular cell in the grid.
+Therefore, a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> of the 5 × 4 gridworld has a set of 20 features.
+The discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> is fine for this task, but the method does not scale to complex tasks and is simply infeasible for continuous state-spaces.
 State generalization</p>
 
 </main>

@@ -12,7 +12,7 @@
 <main class="sheet">
 <div class="folio">144</div>
 
-<p class="cont">to be invalid for this representation.
+<p class="cont">to be invalid for this <a class="term" href="w02-representation.html">representation</a>.
 The reason is that neither detector can distinguish the top row from the left edge, since the detectors’ centers lie on the diagonal which separates the bottom-left from the top-right halves of the grid.
 The random policy has another advantage: by allowing us to sample all states, it gives us a comprehensive picture of the action values in this task.</p>
 
@@ -29,7 +29,7 @@ Given the detector func-</p>
 
 <p class="noindent">tions and the state probabilities, we first calculate the conditional probabilities Pr{<var>s</var>|<var>S</var><sub><var>i</var></sub>} according to <a class="xref" href="p150.html#eq-31">Equation 31</a>.
 Then Equations <a class="xref" href="p149.html#eq-30">30</a> and <a class="xref" href="p150.html#eq-33">33</a> allow us to write a system of equations expressing the relationships between the action values for the regions (<var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var>)) and for the individual states (<var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var>)).
-Solving this system for the generalized action values (<var>ŵ</var><sub><var>ij</var></sub> = <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var><sub><var>j</var></sub>) here) gives the values which correspond to the state clusters; plugging these values into our system model <var>Q</var>(<var>s, a</var><sub><var>k</var></sub>) =<b>ŵ</b><sub><var>k</var></sub><b>f</b> then allows us to see how the action values have changed from the true values (which are seen under a discrete representation).</p>
+Solving this system for the generalized action values (<var>ŵ</var><sub><var>ij</var></sub> = <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var><sub><var>j</var></sub>) here) gives the values which correspond to the state clusters; plugging these values into our system model <var>Q</var>(<var>s, a</var><sub><var>k</var></sub>) =<b>ŵ</b><sub><var>k</var></sub><b>f</b> then allows us to see how the action values have changed from the true values (which are seen under a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>).</p>
 
 <p>The generalized action values are given by <a class="xref" href="p158.html#table-10">Table 10</a>; <a class="xref" href="p158.html#figure-23">Figure 23</a> shows the resulting function <var>Q</var>(<var>s</var>, <span class="sf">right</span>) and <a class="xref" href="p159.html#figure-24">Figure 24</a> shows the decision surface <var>Q</var>(<var>s</var>, <span class="sf">right</span>) − <var>Q</var>(<var>s</var>, <span class="sf">up</span>).
 The function <var>Q</var>(<var>s</var>, <span class="sf">up</span>) (not shown) is the mirror image of <var>Q</var>(<var>s</var>, <span class="sf">right</span>), reflected in the</p>

@@ -12,20 +12,20 @@
 <main class="sheet">
 <div class="folio">195</div>
 
-<p class="cont">curve plotting the performance of a test system using that representation; the performance is plotted as a function of training time for learning the action values.
-Learning curves are especially useful for evaluating representations, since a single measurement of either learning speed or performance is likely to favor either small representations, which tend to learn quickly, or larger representations, which often allow a higher standard of performance to be learned.
-In addition, learning curves show whether a representation reliably supports good performance, or only results in occasional successes.
+<p class="cont">curve plotting the performance of a test system using that <a class="term" href="w02-representation.html">representation</a>; the performance is plotted as a function of training time for learning the action values.
+Learning curves are especially useful for evaluating <a class="term" href="w02-representation.html">representations</a>, since a single measurement of either learning speed or performance is likely to favor either small <a class="term" href="w02-representation.html">representations</a>, which tend to learn quickly, or larger <a class="term" href="w02-representation.html">representations</a>, which often allow a higher standard of performance to be learned.
+In addition, learning curves show whether a <a class="term" href="w02-representation.html">representation</a> reliably supports good performance, or only results in occasional successes.
 If a learning curve is produced, it should be averaged from multiple experimental runs, in order to minimize system initialization effects.</p>
 
-<p>The experiments reported here consisted of two stages: a representation generation stage and a representation testing stage.
-In the generation stage, a learning system applies an algorithm based on cognitive economy to construct a representation for the task it is learning.
-The output of this stage is the specification of a new state-space representation for the task.
-If the algorithm is successful, it will not only learn to perform well in the task, but it will produce a representation which captures the important features of the problem, in a form reusable by agents that do not learn the representation.</p>
+<p>The experiments reported here consisted of two stages: a <a class="term" href="w02-representation.html">representation</a> generation stage and a <a class="term" href="w02-representation.html">representation</a> testing stage.
+In the generation stage, a learning system applies an algorithm based on <a class="term" href="w01-cognitive-economy.html">cognitive economy</a> to construct a <a class="term" href="w02-representation.html">representation</a> for the task it is learning.
+The output of this stage is the specification of a new state-space <a class="term" href="w02-representation.html">representation</a> for the task.
+If the algorithm is successful, it will not only learn to perform well in the task, but it will produce a <a class="term" href="w02-representation.html">representation</a> which captures the important features of the problem, in a form reusable by agents that do not learn the <a class="term" href="w02-representation.html">representation</a>.</p>
 
-<p>In the testing stage, we take a reinforcement learning system with a fixed representation, and replace that representation with the new one produced by the system in stage one.
-We keep that representation frozen and run a battery of tests on this system to measure its performance.
-Since the tester is separate from the agent which produced the representation, it is able to evaluate different representations fairly.
-Although the tester does not modify the representation it tests, it must still learn the action values for the task, which is why it improves with training.</p>
+<p>In the testing stage, we take a reinforcement learning system with a fixed <a class="term" href="w02-representation.html">representation</a>, and replace that <a class="term" href="w02-representation.html">representation</a> with the new one produced by the system in stage one.
+We keep that <a class="term" href="w02-representation.html">representation</a> frozen and run a battery of tests on this system to measure its performance.
+Since the tester is separate from the agent which produced the <a class="term" href="w02-representation.html">representation</a>, it is able to evaluate different <a class="term" href="w02-representation.html">representations</a> fairly.
+Although the tester does not modify the <a class="term" href="w02-representation.html">representation</a> it tests, it must still learn the action values for the task, which is why it improves with training.</p>
 
 </main>
 

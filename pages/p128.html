@@ -12,15 +12,15 @@
 <main class="sheet">
 <div class="folio">115</div>
 
-<p class="cont">its actions on the basis of a one-step look-ahead; it does not have access to the true action values for its actions, but instead it sees <em>generalized action values</em> for the states immediately ahead, filtered by the representation.
+<p class="cont">its actions on the basis of a one-step look-ahead; it does not have access to the true action values for its actions, but instead it sees <em>generalized action values</em> for the states immediately ahead, filtered by the <a class="term" href="w02-representation.html">representation</a>.
 Basing the adequacy criterion on such a small window into the state-space—a single step—does mean that we ignore certain other considerations.
 For example, if a task contains cycles or repeated states, it is possible that the incremental regret of repeated states may affect the total regret more than the incremental regrets at other states; but the single-step criterion does not allow detection of cycles.
 Furthermore, the criterion is recursive, in the sense that the agent needs the criterion to hold for its future states before the agent can use it effectively in its current state.
-This is not a concern for a static representation, since we simply say that it meets the <var>ϵ</var>-adequacy criterion at all states.
-But if we are using the criterion to construct such a representation through on-line learning, the agent needs the representation to be adequate for the remainder of the episode in order for the agent to make correct value distinctions at its current state.</p>
+This is not a concern for a static <a class="term" href="w02-representation.html">representation</a>, since we simply say that it meets the <var>ϵ</var>-adequacy criterion at all states.
+But if we are using the criterion to construct such a <a class="term" href="w02-representation.html">representation</a> through <a class="term" href="w03-on-line-learning.html">on-line learning</a>, the agent needs the <a class="term" href="w02-representation.html">representation</a> to be adequate for the remainder of the episode in order for the agent to make correct value distinctions at its current state.</p>
 
 <p>Such limitations are common to most algorithms for reinforcement learning, since the values of earlier states cannot be determined until the values of the later states stabilize.
-The effect is that of a “frontier,” beyond which the action values and representation are completely learned, while the values of states in front of the frontier are still in flux.
+The effect is that of a “frontier,” beyond which the action values and <a class="term" href="w02-representation.html">representation</a> are completely learned, while the values of states in front of the frontier are still in flux.
 Initially, the frontier is at the final states of the task episodes.
 As the agent learns, and correct information percolates backwards from the ends of episodes to the beginning states, this frontier moves backwards toward the start of the episode, arriving at the initial state as the task is learned.
 The <var>ϵ</var>-adequacy criterion allows the agent to consider each decision separately, but is only informative at the frontier of learning—as are the other mechanisms for reinforcement learning, such as Q-learning.</p>

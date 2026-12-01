@@ -14,7 +14,7 @@
 
 <h4 id="some-illustrations-of-features-detectors-pure-and-mixed-sets">Some illustrations of features, detectors, pure and mixed sets</h4>
 
-<p class="noindent"><a class="xref" href="#figure-13">Figure 13</a> shows several different representations for the four-by-four gridworld demonstration presented in <a class="xref" href="p046.html#chapter-2">Chapter 2</a>.
+<p class="noindent"><a class="xref" href="#figure-13">Figure 13</a> shows several different <a class="term" href="w02-representation.html">representations</a> for the four-by-four gridworld demonstration presented in <a class="xref" href="p046.html#chapter-2">Chapter 2</a>.
 Assume that the start state is the cell (1, 1), the goal state is (4, 4), and let <var class="cal">𝒮</var> represent the set of states, which are the the 16 cells (<var>x, y</var>) in the grid.
 As in the previous examples, the action set is {<span class="sf">up</span>, <span class="sf">right</span>}.
 In part (a) the</p>
@@ -23,10 +23,10 @@ In part (a) the</p>
 
 <figure class="pdf figure" id="figure-13" style="margin: 17.3pt 0 19.3pt">
 <img src="../figures/p110-figure-13.svg" style="width: 447.3pt; margin-left: -2.0pt" alt="Drawing for Figure 13: labels a. An effective b. The task cannot be c. The task is learnable learned with this representation with this representation, representation although the recognition sets are mixed sets">
-<figcaption style="margin-top: 6.6pt">Figure 13: Several different representations of the gridworld</figcaption>
+<figcaption style="margin-top: 6.6pt">Figure 13: Several different <a class="term" href="w02-representation.html">representations</a> of the gridworld</figcaption>
 </figure>
 
-<p class="noindent">representation is a <em>partition;</em> the three detectors are disjoint and collectively cover all of <var class="cal">𝒮</var>.
+<p class="noindent"><a class="term" href="w02-representation.html">representation</a> is a <em>partition;</em> the three detectors are disjoint and collectively cover all of <var class="cal">𝒮</var>.
 (That is, except for the goal state.
 We may safely ignore the goal state because the episode ends when we enter the goal state; hence, the agent is never called upon to choose an action from this state.
 Therefore we could extend either <var>f</var><sub>1</sub> or <var>f</var><sub>3</sub> to cover the cell (4, 4) without changing any of the action values or policies).

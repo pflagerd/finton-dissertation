@@ -19,7 +19,7 @@ This would also remove the episodic task limitation, since the agent could condu
 This approach has much in common with Moore and Atkeson’s (1993) Prioritized Sweeping algorithm, which uses a priority queue to select states for re-examination: states whose values have significantly changed, as well as states which are predicted to lead to them.
 The replacing-stack performs a similar function by giving priority to states which are surprising, in order of recency.
 The states leading to those states are often the next states to be considered surprising, leading them to be investigated as well—unless the change in values did not make a value or policy distinction.
-The other difference, of course, is that Moore and Atkeson’s system assumed a fixed representation, while this projected system would perform feature extraction.</p>
+The other difference, of course, is that Moore and Atkeson’s system assumed a fixed <a class="term" href="w02-representation.html">representation</a>, while this projected system would perform feature extraction.</p>
 
 <p class="runs-on">One of my design goals in developing the active system was to provide accurate action values to the feature extraction routines.
 The active algorithm allows the system to focus on the frontier of states whose values are being changed because of the agent’s current interaction with the world, or because they lead to states whose values are changing.

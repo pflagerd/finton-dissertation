@@ -18,11 +18,11 @@
 
 <p class="noindent">Assume that the task permits state generalization and is learnable.
 Therefore, some of the task information may be ignored by the agent; otherwise, there would be no point in attempting to apply state generalization to the task, since any attempt to generalize over states would lose information vital for performing the task.
-This dissertation is concerned with tasks in which the important attributes of the state-space may be represented by a simplified model, which will allow the agent to learn the task with less effort—tasks for which the principle of cognitive economy is valid.</p>
+This dissertation is concerned with tasks in which the important attributes of the state-space may be represented by a simplified model, which will allow the agent to learn the task with less effort—tasks for which the principle of <a class="term" href="w01-cognitive-economy.html">cognitive economy</a> is valid.</p>
 
 <h4 id="bounded-cognitive-resources">Bounded cognitive resources</h4>
 
-<p class="noindent">If the agent had unlimited memory capacity and processing time, representation would be easy; the agent could solve the task by brute force, dividing its state-space into arbitrarily fine divisions.
+<p class="noindent">If the agent had unlimited memory capacity and processing time, <a class="term" href="w02-representation.html">representation</a> would be easy; the agent could solve the task by brute force, dividing its state-space into arbitrarily fine divisions.
 It would regard every configuration of features or sensor data as a unique state.
 The convergence result for Q-learning with a discrete state space guarantees that the agent will <em>eventually</em> find an optimal policy for the task, given sufficient computational effort.
 Of course, this brute force approach is simply infeasible for most interesting tasks, because real agents have limited memory capacity and processing power.</p>

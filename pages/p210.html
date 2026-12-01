@@ -12,18 +12,18 @@
 <main class="sheet">
 <div class="folio">197</div>
 
-<p class="cont">representations in a separate system appears to be unique.
-This method allows different representations to be compared separately from other aspects of the reinforcement learning problem.</p>
+<p class="cont"><a class="term" href="w02-representation.html">representations</a> in a separate system appears to be unique.
+This method allows different <a class="term" href="w02-representation.html">representations</a> to be compared separately from other aspects of the reinforcement learning problem.</p>
 
 <p>The random starting states were chosen as follows.
 For each task, an earlier series of experiments yielded a set of extreme values for the state-space coordinates; the tester’s training trials were initialized with values from the central third of this observed state-space, and its test trials were initialized to points from a slightly smaller zone—the central quarter of the space.
-Initializing trials to random states ensures that the representation is tested over a significant portion of the space, providing a more meaningful indication of the quality of the representation.</p>
+Initializing trials to random states ensures that the <a class="term" href="w02-representation.html">representation</a> is tested over a significant portion of the space, providing a more meaningful indication of the quality of the <a class="term" href="w02-representation.html">representation</a>.</p>
 
 <h2 id="sec-6-2"><span class="secno">6.2</span> An Algorithm for On-Line Feature Extraction</h2>
 
 <p class="noindent">This section describes the learning system used in the first phase of the experiments.
-The system is built upon a nearest-neighbor representation of the state-space, which divides the space into a series of partition regions.
-These regions are built out of the Voronoi regions (set of points closest to a particular point in the space) about each of a series of prototype states given to the representation.
+The system is built upon a nearest-neighbor <a class="term" href="w02-representation.html">representation</a> of the state-space, which divides the space into a series of partition regions.
+These regions are built out of the Voronoi regions (set of points closest to a particular point in the space) about each of a series of prototype states given to the <a class="term" href="w02-representation.html">representation</a>.
 Some regions consist of a single prototype and its Voronoi region, while others are compound regions consisting of a set of merged Voronoi regions.
 The compound regions are represented by a primary prototype state; this state is taken as the representative state for any of the states which fall in that region, even though some other state may be their nearest-neighbor prototype.
 If the state to be classified lies within a simple, un-merged region, its primary prototype will be the nearest-neighbor.</p>

@@ -16,7 +16,7 @@
 For example, the last state of the trajectory is the only important one in the gridworld task we have just been considering.
 VRDP would concentrate on an entire path from <var>s</var><sub>0</sub> to <var>G</var>, even though the only important areas of the grid are the top and right edges.
 VRDP also requires the agent to make a good initial guess at a valid trajectory, which prevents the technique from being useful for the general reinforcement learning problem, in which the agent has no way of knowing whether there is a “goal” state, or where it might be.
-VRDP creates a representation with varying levels of resolution—an important strategy for creating representations with high cognitive economy.
+VRDP creates a <a class="term" href="w02-representation.html">representation</a> with varying levels of resolution—an important strategy for creating <a class="term" href="w02-representation.html">representations</a> with high <a class="term" href="w01-cognitive-economy.html">cognitive economy</a>.
 For control tasks, the disadvantage of VRDP is that it is blind to the reinforcements, so that it is bound to create many distinctions that are irrelevant to choosing the correct action.</p>
 
 <h4 id="parti-game">Parti-game</h4>
@@ -27,7 +27,7 @@ The state space is partitioned into coarse boxes, and the agent’s action at ea
 Parti-game assumes that all paths through state space are continuous, so that an action will never take the agent farther than a neighboring box.
 Therefore, if the agent gets stuck, the agent’s clustering must be too coarse to allow the agent to see and navigate around an obstacle at its current position.
 So it splits the offending box and continues learning.
-Eventually, the representation has fine enough resolution about the obstacles for the agent to successfully navigate its way to the goal.</p>
+Eventually, the <a class="term" href="w02-representation.html">representation</a> has fine enough resolution about the obstacles for the agent to successfully navigate its way to the goal.</p>
 
 </main>
 

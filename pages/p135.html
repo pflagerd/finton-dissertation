@@ -17,14 +17,14 @@ The generalized action values enable us to see how the state generalization give
 
 <h3 id="sec-4-1-1"><span class="secno">4.1.1</span> Action values depend on the agent’s representation</h3>
 
-<p class="noindent">If the agent has a discrete representation of its world, it distinguishes each combination of details as a unique state, and maintains separate action values for each of these states.
-If, instead, the agent’s representation of the world generalizes over states, its action values may be different from the action values for the individual states.
+<p class="noindent">If the agent has a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> of its world, it distinguishes each combination of details as a unique state, and maintains separate action values for each of these states.
+If, instead, the agent’s <a class="term" href="w02-representation.html">representation</a> of the world generalizes over states, its action values may be different from the action values for the individual states.
 Thus the agent’s perceived world may be one in which its action values and its optimal policy differ from that of the real world.
 To understand how this happens, we must understand how state generalization affects the agent’s action values.</p>
 
 <p>A simple gridworld task will motivate our discussion of state generalization.
-First, we will derive the usual state-action values for a discrete representation of the grid.
-Then we will extend the analysis to include region-action values for a partition representation of the grid.
+First, we will derive the usual state-action values for a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> of the grid.
+Then we will extend the analysis to include region-action values for a partition <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> of the grid.
 In order to further extend the analysis to representational schemes with overlapping features, we will need to make some additional assumptions.
 We will examine two approaches to extending the analysis in order to produce a definition of generalized action values which covers all these representational schemes.</p>
 

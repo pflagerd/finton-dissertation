@@ -91,6 +91,10 @@ function fit() {
 //    write-up pages after the dissertation. Its pop-up has tabs: one per <section> of
 //    the write-up, named by the section's <h2>, Summary first. Clicking the phrase
 //    opens the write-up page.
+//    A context tab: href="w01-name.html#ce-ctx-name" adds one more tab after the usual
+//    ones, from the write-up's <section id="ce-ctx-name" data-tab="context">, and
+//    opens the pop-up on it. Such sections are never one of the usual tabs, so the
+//    phrase elsewhere keeps the usual tabs only.
 //  - <a class="term" href="#n-name"> or data-note="n-name" on a figure: a short note
 //    kept in an <aside class="note" id="n-name"> in the page's notes section, which is
 //    never shown on the page itself, only in the pop-up.
@@ -110,8 +114,9 @@ function collectMarks() {
       }
       rec = marks.get(key) || { kind: 'note', aside, anchors: [] };
     } else {
-      key = new URL(href, location.href).href.split('#')[0];
-      rec = marks.get(key) || { kind: 'writeup', url: key, anchors: [] };
+      const [url, ctx] = new URL(href, location.href).href.split('#');
+      key = ctx ? `${url}#${ctx}` : url;
+      rec = marks.get(key) || { kind: 'writeup', url, ctx: ctx ? decodeURIComponent(ctx) : '', anchors: [] };
     }
     marks.set(key, rec);
     rec.anchors.push(a);
@@ -142,13 +147,17 @@ function collectMarks() {
   }
 }
 
+// Lights the mark whose pop-up is open. A phrase (class="term") lights only where the
+// pop-up was opened, so one hover doesn't turn every "representation" on the page
+// blue; a marked figure lights wherever it is marked.
+let popAnchor = null;
 function light(key, on) {
   const rec = marks.get(key);
-  if (rec) rec.anchors.forEach((a) => a.classList.toggle('on', on));
+  if (rec) rec.anchors.forEach((a) => a.classList.toggle('on', on && (!a.classList.contains('term') || a === popAnchor)));
 }
 
 // A write-up's tabs, read once per page from the write-up page itself.
-const writeups = new Map(); // url -> Promise<[{ name, nodes[] }]>
+const writeups = new Map(); // url -> Promise<{ tabs: [{ name, nodes[] }], contexts: Map(id -> tab) }>
 function loadWriteup(url) {
   if (!writeups.has(url)) {
     writeups.set(url, fetch(url).then((r) => {
@@ -157,7 +166,7 @@ function loadWriteup(url) {
     }).then((text) => {
       const doc = new DOMParser().parseFromString(text, 'text/html');
       const base = new URL(url);
-      return [...doc.querySelectorAll('.writeup > section:not([data-tab="no"])')].map((sec) => {
+      const asTab = (sec) => {
         const h = sec.querySelector('h2');
         const nodes = [...sec.childNodes].filter((n) => n !== h).map((n) => document.importNode(n, true));
         // Keep the write-up's own relative links pointing where they did there.
@@ -167,7 +176,10 @@ function loadWriteup(url) {
           if (!/^[a-z]+:|^#/i.test(raw)) l.setAttribute('href', new URL(raw, base).href);
         }
         return { name: (h ? h.textContent : 'Section').replace(/\s+/g, ' ').trim(), nodes: [...holder.childNodes] };
-      });
+      };
+      const tabs = [...doc.querySelectorAll('.writeup > section:not([data-tab="no"]):not([data-tab="context"])')].map(asTab);
+      const contexts = new Map([...doc.querySelectorAll('.writeup > section[data-tab="context"][id]')].map((sec) => [sec.id, asTab(sec)]));
+      return { tabs, contexts };
     }));
   }
   return writeups.get(url);
@@ -190,7 +202,11 @@ function showPop(key, a) {
   clearTimeout(hideTimer);
   const rec = marks.get(key);
   if (!rec) return;
-  if (pop.dataset.for === key && !pop.hidden) return;
+  if (pop.dataset.for === key && !pop.hidden) {
+    if (a !== popAnchor) { popAnchor = a; light(key, true); placePop(a); }
+    return;
+  }
+  popAnchor = a;
   for (const other of marks.keys()) if (other !== key) light(other, false);
   pop.dataset.for = key;
   pop.hidden = false;
@@ -207,9 +223,11 @@ function showPop(key, a) {
   pop.setAttribute('aria-label', a.textContent.trim());
   pop.replaceChildren(Object.assign(document.createElement('p'), { className: 'pop-wait', textContent: 'Loading…' }));
   placePop(a);
-  loadWriteup(rec.url).then((tabs) => {
+  loadWriteup(rec.url).then(({ tabs, contexts }) => {
     if (ticket !== showing || pop.hidden) return;
-    buildTabs(tabs, rec.url);
+    const here = rec.ctx && contexts.get(rec.ctx);
+    if (rec.ctx && !here) console.warn(`The write-up ${rec.url} has no <section id="${rec.ctx}" data-tab="context">.`);
+    buildTabs(here ? [...tabs, here] : tabs, rec.url, here ? tabs.length : 0);
     placePop(a);
   }).catch((err) => {
     if (ticket !== showing || pop.hidden) return;
@@ -233,10 +251,11 @@ function placePop(a) {
   pop.style.top = `${top}px`;
 }
 
-// Tabs: Summary first, then one per section. A name too long for its tab ends in
+// Tabs: Summary first, then one per section, then a context tab if the phrase has
+// one (and the pop-up opens on it). A name too long for its tab ends in
 // "…"; pointing at it (or keyboard focus) lays the whole name over the tab, as wide
 // as it needs. The Summary tab ends with a link to the write-up page.
-function buildTabs(tabs, url) {
+function buildTabs(tabs, url, first = 0) {
   const list = document.createElement('div');
   list.className = 'tabs'; list.setAttribute('role', 'tablist');
   const panel = document.createElement('div');
@@ -295,12 +314,13 @@ function buildTabs(tabs, url) {
     full.style.height = `${br.height}px`;
   }
   pop.replaceChildren(list, panel, full);
-  select(0);
+  select(first);
 }
 
 function hidePop() {
   if (pop.hidden) return;
   light(pop.dataset.for, false);
+  popAnchor = null;
   pop.hidden = true;
   delete pop.dataset.for;
 }

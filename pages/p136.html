@@ -15,18 +15,18 @@
 <h2 id="sec-4-2"><span class="secno">4.2</span> Example: State-Action Values for a Discrete Representation</h2>
 
 <p class="noindent">Consider again the two-action gridworld task, where the grid has four cells on a side, the starting state is in the lower left corner at (1, 1), the goal state is in the upper right corner at (4, 4), and the allowable actions are <span class="sf">up</span> and <span class="sf">right</span>.
-<a class="xref" href="#figure-21">Figure 21</a>a shows this gridworld with a discrete representation of the states.
+<a class="xref" href="#figure-21">Figure 21</a>a shows this gridworld with a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> of the states.
 Since we cannot move down or</p>
 
 <div class="math" style="margin: 4.0pt 0 21.3pt -0.7pt"><img src="../figures/p136-1.svg" style="width: 445.3pt" alt="f G G G 1 f 1 f f f 2 3 2 s s s"></div>
 
 <figure class="pdf figure" id="figure-21" style="margin: 21.3pt 0 20.6pt">
 <img src="../figures/p136-figure-21.svg" style="width: 446.0pt; margin-left: -2.0pt" alt="Drawing for Figure 21: labels (c) Coarse-coded (a) Discrete (b) Partition representation representation representation">
-<figcaption style="margin-top: 6.0pt">Figure 21: Three representations of the 4 × 4 gridworld</figcaption>
+<figcaption style="margin-top: 6.0pt">Figure 21: Three <a class="term" href="w02-representation.html">representations</a> of the 4 × 4 gridworld</figcaption>
 </figure>
 
 <p class="runs-on noindent">to the left, we cannot back-track or cycle between states.
-This makes the action values easy to calculate in the case of a discrete representation.
+This makes the action values easy to calculate in the case of a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>.
 The following discussion will use the notation <var>Q</var>(<var>s, a</var>) for the action values, without an index for the time; the reason is that we are determining the final, stable set of action values.
 We can calculate the action values for an optimal policy as follows.
 First, we observe that moving <span class="sf">up</span> from the top row or <span class="sf">right</span> from the right edge results in a reward of −1, indicating failure.

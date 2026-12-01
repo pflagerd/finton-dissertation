@@ -14,12 +14,12 @@
 
 <p class="cont">With state generalization, changing the policy, <var>π</var>, changes the conditional probabilities Pr{<var>s</var>|<var>S</var><sub><var>i</var></sub>}, and thus changes <var>υ</var><sup><var>π</var></sup>(<var>S</var><sub><var>i</var></sub><var>, a</var>) (<a class="xref" href="p138.html#eq-23">Equation 23</a>).</p>
 
-<p>Normally we will want to know the action values for an optimal policy—the optimal action values—but we must bear in mind that the best values under a particular representation could be worse than the optimal action values under a discrete representation.
+<p>Normally we will want to know the action values for an optimal policy—the optimal action values—but we must bear in mind that the best values under a particular <a class="term" href="w02-representation.html">representation</a> could be worse than the optimal action values under a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>.
 One reason is that when we group states together into regions, we end up averaging their action values, possibly “watering down” the optimal values.
-A second reason is that the policy which is optimal under the discrete representation may be invalid for the particular representation under investigation.
-In that case the best policy which our representation can support may lead to smaller rewards than we could achieve with a discrete representation.</p>
+A second reason is that the policy which is optimal under the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> may be invalid for the particular <a class="term" href="w02-representation.html">representation</a> under investigation.
+In that case the best policy which our <a class="term" href="w02-representation.html">representation</a> can support may lead to smaller rewards than we could achieve with a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>.</p>
 
-<p>Let <var>π</var><sup>∗</sup> denote an optimal policy for our current representation, and let <var>υ</var><sup>∗</sup> denote the expected reward function under <var>π</var><sup>∗</sup>.
+<p>Let <var>π</var><sup>∗</sup> denote an optimal policy for our current <a class="term" href="w02-representation.html">representation</a>, and let <var>υ</var><sup>∗</sup> denote the expected reward function under <var>π</var><sup>∗</sup>.
 Because <var>π</var><sup>∗</sup> is optimal, it only takes non-zero values for actions <var>a</var><sup>0</sup> which maximize <var>υ</var><sup>∗</sup>(<var>S</var><sub><var>i</var></sub><var>, a</var><sup>0</sup>).
 Therefore, we may simplify <a class="xref" href="p139.html#eq-26">Equation 26</a> for the one-step values:</p>
 

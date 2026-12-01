@@ -19,17 +19,17 @@ Setting the discount factor <var>γ</var> = 0.9, the values for the action <span
 
 <figure class="pdf table" id="table-3" style="margin: 2.6pt 0 19.3pt">
 <img src="../figures/p137-table-3.svg" style="width: 161.3pt; margin-left: 139.3pt" alt="−1 −1 −1 — 0.729 0.810 0.900 1 0.656 0.729 0.810 0.900 0.590 0.656 0.729 0.810">
-<figcaption style="margin-top: 0.6pt">Table 3: Action values for <span class="sf">up</span>—discrete state representation</figcaption>
+<figcaption style="margin-top: 0.6pt">Table 3: Action values for <span class="sf">up</span>—discrete state <a class="term" href="w02-representation.html">representation</a></figcaption>
 </figure>
 
 <figure class="pdf table" id="table-4" style="margin: 16.6pt 0 20.6pt">
 <img src="../figures/p137-table-4.svg" style="width: 149.3pt; margin-left: 146.0pt" alt="0.810 0.900 1 — 0.729 0.810 0.900 −1 0.656 0.729 0.810 −1 0.590 0.656 0.729 −1">
-<figcaption style="margin-top: 0.6pt">Table 4: Action values for <span class="sf">right</span>—discrete state representation</figcaption>
+<figcaption style="margin-top: 0.6pt">Table 4: Action values for <span class="sf">right</span>—discrete state <a class="term" href="w02-representation.html">representation</a></figcaption>
 </figure>
 
 <p class="runs-on">So we have computed the action values, which represent the expectation of reward for individual states.
 Next, we will consider a coarse partitioning of the state-space and see how this changes the action values.
-Instead of considering the values <var>Q</var>(<var>s, a</var>) for individual states <var>s</var>, we will calculate the expected reward for <em>regions</em> of states, since our new representation will not allow us to store distinct action values for the states within a partitioned region.
+Instead of considering the values <var>Q</var>(<var>s, a</var>) for individual states <var>s</var>, we will calculate the expected reward for <em>regions</em> of states, since our new <a class="term" href="w02-representation.html">representation</a> will not allow us to store distinct action values for the states within a partitioned region.
 We will find that the expected reward depends on our definition of the observed values, <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt; </var>.
 To avoid confusion, we will write <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var>) for the</p>
 

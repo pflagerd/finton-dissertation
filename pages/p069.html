@@ -12,7 +12,7 @@
 <main class="sheet">
 <div class="folio">56</div>
 
-<p>By grouping certain states together, the agent’s representation causes the action values to be generalized over those states.
+<p>By grouping certain states together, the agent’s <a class="term" href="w02-representation.html">representation</a> causes the action values to be generalized over those states.
 So we adjust the values <var>Q</var>(<var>S</var><sub><var>i</var></sub><var>, a</var>) according to information from any of the separate states covered by the state region <var>S</var><sub><var>i</var></sub>.
 Thus, the apparent value of taking action <var>a</var> in state <var>x</var> will also be affected by the action value updates for the other states in <var>S</var><sub>4</sub>, such as <var>y</var>.
 All these states share the same action value for <var>a, Q</var>(<var>S</var><sub>4</sub><var>, a</var>).
@@ -25,7 +25,7 @@ But notice that if our task is to reach the corner state <span class="sf">G</spa
 Thus appropriate state generalization depends on the reinforcement expected <em>under a particular task.</em></p>
 
 <p class="runs-on">Watkins (1989) noted that Q-learning may not converge correctly if the action values employ state generalization.
-Another way of looking at this situation is to realize that, to the agent, a state region <var>S</var><sub><var>i</var></sub> may be regarded as a single state whose action values are very noisy, if individual states in <var>S</var><sub><var>i</var></sub> have different action values under the discrete state representation.
+Another way of looking at this situation is to realize that, to the agent, a state region <var>S</var><sub><var>i</var></sub> may be regarded as a single state whose action values are very noisy, if individual states in <var>S</var><sub><var>i</var></sub> have different action values under the discrete state <a class="term" href="w02-representation.html">representation</a>.
 If the learning rate, <var>α</var>, decays appropriately, the action values may, in fact, converge, although not necessarily to values which correspond to an optimal action policy.
 For example, in the extreme case where we lump all the states into a single state region, the action values will converge—to the expected value of a random</p>
 

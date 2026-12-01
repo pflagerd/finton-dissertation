@@ -15,14 +15,14 @@
 <h3 id="sec-6-2-4"><span class="secno">6.2.4</span> Adding and Merging State-Space Regions</h3>
 
 <p class="noindent">When the system performs investigations on its stack of surprising states, it only performs feature extraction at certain intervals, when the trial number is a multiple of the preset value <code>FE INTERVAL</code>.
-This allows the action values time to settle between changes in the representation.
+This allows the action values time to settle between changes in the <a class="term" href="w02-representation.html">representation</a>.
 <a class="xref" href="p218.html#figure-34">Figure 34</a> has already shown the basic strategy for the case when feature extraction is not done.
 When feature extraction is done, the system begins by finding the nearest-neighbor prototype for the current state.
 If the nearest-neighbor is not the primary prototype for the region, the system may need to test the current state’s compatibility with both the primary prototype and the nearest-neighbor prototype.
 When necessary, the system creates new regions by adding new prototypes, each one defining a new Voronoi region of the state-space.
 Regions may be merged, resulting in a compound region whose primary prototype is the prototype with lowest index.</p>
 
-<p>If the current information is not reliable or the current state is compatible with its primary prototype, the representation is left alone and the system updates the current region’s values normally, according to the new profiles for the state and its primary prototype.</p>
+<p>If the current information is not reliable or the current state is compatible with its primary prototype, the <a class="term" href="w02-representation.html">representation</a> is left alone and the system updates the current region’s values normally, according to the new profiles for the state and its primary prototype.</p>
 
 <p>If reliable information says that the current state is not compatible with its primary prototype, the system needs to find a new category for the current state.
 This usually leads to a decision to add the current state as a new prototype.

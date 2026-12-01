@@ -23,7 +23,7 @@
 To do this, VRDP partitions the state space into boxes, indexed by a tree data structure.
 It learns a model of the environment, which it uses to conduct “mental practice” runs.
 States visited during mental practice are considered important, and their boxes receive the finest level of partitioning.
-The result is a representation with a fine resolution along trajectories through state space that correspond to the mental practice.
+The result is a <a class="term" href="w02-representation.html">representation</a> with a fine resolution along trajectories through state space that correspond to the mental practice.
 This strategy provides increased resolution for situations the agent must learn to handle, while making broad generalizations over parts of the state-space that the agent never visits.</p>
 
 <p class="runs-on">VRDP makes the assumption that all states along the trajectory are of equal importance, and ought to be represented at the highest resolution.

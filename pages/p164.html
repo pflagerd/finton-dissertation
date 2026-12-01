@@ -26,13 +26,13 @@ If CGP holds, then<var>ŵ</var><sub><var>ij</var></sub> should be a convex comb
 (The appendix to <a class="xref" href="p171.html#chapter-5">Chapter 5</a> discusses properties of convex combinations in more detail).
 But the following counter-example shows that<var>ŵ</var><sub><var>ij</var></sub> can be outside the range of the <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>s, a</var><sub><var>k</var></sub>), if we take the global error minimization approach.</p>
 
-<p>In this example, the representation is made up of three Gaussian-kernel detectors: one broad detector, centered in the grid, and two narrow detectors placed in the middle of the top row and in the middle of the right column.
+<p>In this example, the <a class="term" href="w02-representation.html">representation</a> is made up of three Gaussian-kernel detectors: one broad detector, centered in the grid, and two narrow detectors placed in the middle of the top row and in the middle of the right column.
 <a class="xref" href="p165.html#figure-27">Figure 27</a> shows a superposition of the three detectors.
 In this demonstration we also change the reward function so that falling off the top or right edge of the grid is now given a small, positive reward of 0.1.
 Entering state (4, 4) results in a reward of 1.0, as before.
 We calculate the action values by the global error minimization method; the decision surface <var>Q</var>(<var>s</var>, <span class="sf">right</span>)− <var>Q</var>(<var>s</var>, <span class="sf">up</span>) is shown in <a class="xref" href="p166.html#figure-28">Figure 28</a>.
 Although it is hard to see, the value for ((1, 4), <span class="sf">right</span>) − ((1, 4), <span class="sf">up</span>) = 0.000000006, so that the preferred policy in (1, 4) is to move <span class="sf">right</span>.
-Thus the representation “works” for solving the task; but the generalized action values are outside the range occupied by the action values for the individual states, as shown by</p>
+Thus the <a class="term" href="w02-representation.html">representation</a> “works” for solving the task; but the generalized action values are outside the range occupied by the action values for the individual states, as shown by</p>
 
 </main>
 

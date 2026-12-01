@@ -17,16 +17,16 @@ Kaelbling, Littman, and Moore (1996, p. 258) comment:</p>
 
 <blockquote><p>In many cases, what we would like to do is partition the environment into regions of states that can be considered the same for the purposes of learning and generating actions.</p></blockquote>
 
-<p class="noindent">For most tasks, some areas of the space will require more careful differentiation than others; if the representation allowed for the same level of resolution throughout the state-space, it would be needlessly complex in areas of the space where the task requires less care.
-Therefore, the smallest representation which makes the distinctions necessary for the task is one which employs a <em>variable resolution,</em> focusing its attention and resources on the distinctions which are important to the agent.
-This is the idea behind Moore’s (1991) Variable Resolution Dynamic Programming algorithm, which was designed as a means of increasing the resolution of the representation in “important regions of space.”
+<p class="noindent">For most tasks, some areas of the space will require more careful differentiation than others; if the <a class="term" href="w02-representation.html">representation</a> allowed for the same level of resolution throughout the state-space, it would be needlessly complex in areas of the space where the task requires less care.
+Therefore, the smallest <a class="term" href="w02-representation.html">representation</a> which makes the distinctions necessary for the task is one which employs a <em>variable resolution,</em> focusing its attention and resources on the distinctions which are important to the agent.
+This is the idea behind Moore’s (1991) Variable Resolution Dynamic Programming algorithm, which was designed as a means of increasing the resolution of the <a class="term" href="w02-representation.html">representation</a> in “important regions of space.”
 Along the same lines, Hu and Fellman (1996) write: “The algorithm we propose distinguishes important or sensitive sections of a trajectory.”</p>
 
 <p>The dissertation builds on these ideas by developing principled criteria for detecting important features and deciding when states are “the same” with respect to the agent’s task.</p>
 
 <h3 id="sec-3-2-2"><span class="secno">3.2.2</span> Three aspects of cognitive economy</h3>
 
-<p class="noindent">This dissertation identifies three aspects of cognitive economy that are especially relevant to reinforcement learning: the size of the feature set, the relevance of features to the task, and the preservation of necessary distinctions for success in the task.</p>
+<p class="noindent">This dissertation identifies three aspects of <a class="term" href="w01-cognitive-economy.html">cognitive economy</a> that are especially relevant to reinforcement learning: the size of the feature set, the relevance of features to the task, and the preservation of necessary distinctions for success in the task.</p>
 
 <p class="runs-on">If we describe the state of the world in terms of a set of features, we may reduce the size of the feature set by choosing features which generalize over large numbers of states.</p>
 

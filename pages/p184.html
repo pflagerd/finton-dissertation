@@ -25,11 +25,11 @@ Besides making the proof easier, in practice, the normalization assumption tends
 
 <ol>
   <li class="cont">where <var>π</var> is a policy which results from selecting actions from pref<sub><var>δ</var></sub>(<var>s</var>) for the remainder of the episode.</li>
-  <li class="cont">In <a class="xref" href="p134.html#chapter-4">Chapter 4</a> we saw that we have several candidates for the “true” action values for a particular representation.
+  <li class="cont">In <a class="xref" href="p134.html#chapter-4">Chapter 4</a> we saw that we have several candidates for the “true” action values for a particular <a class="term" href="w02-representation.html">representation</a>.
 The <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var><sub><var>j</var></sub>) represent the expected sum of the reward for taking action <var>a</var><sub><var>j</var></sub> from <var>s</var> and the discounted value of the resulting state.
 This is a traditional one-step look-ahead.
 In contrast, the <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>1</sub></span>(<var>s, a</var><sub><var>j</var></sub>) represent the reward under the “whole-path” assumption—a Monte Carlo return for the rest of the episode.
-In <a class="xref" href="p134.html#chapter-4">Chapter 4</a>, the whole-path returns had the advantage of allowing us to see <em>exactly</em> how the representation affected the action values and policy for the task; but in this chapter, the one-step assumption is more appropriate, since we want to validate a set of criteria which may be used in feature extraction algorithms which can only see the next step ahead in the episode.
+In <a class="xref" href="p134.html#chapter-4">Chapter 4</a>, the whole-path returns had the advantage of allowing us to see <em>exactly</em> how the <a class="term" href="w02-representation.html">representation</a> affected the action values and policy for the task; but in this chapter, the one-step assumption is more appropriate, since we want to validate a set of criteria which may be used in feature extraction algorithms which can only see the next step ahead in the episode.
 Therefore, in the lemmas and theorem to follow, we will take <var>υ</var><sup><var>π</var></sup>(<var>s, a</var><sub><var>j</var></sub>) to mean <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var><sub><var>j</var></sub>).</li>
   <li class="runs-on cont">This assumption allows us to ignore the rest of the episode and focus on the incremental regret at the current state.
 The theorem will show that, according</li>

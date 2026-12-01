@@ -23,10 +23,10 @@ For example, consider the value of moving <span class="sf">up</span> from cell (
 After moving <span class="sf">up</span>, the agent remains in (4, 4), which has a maximum return of <var>γ</var>.
 Therefore, <var>Q</var>((4, 4), <span class="sf">up</span>) = −1 + <var>γ</var>(<var>γ</var>) = <var>γ</var><sup>2</sup> − 1.
 Table 2 lists the complete set of action values for this task.
-Although this table does not organize the values according to their placement in the grid, it exemplifies the idea of <em>discrete representation.</em>
-A discrete representation has no high-level features or state-generalization; instead, each state’s values are stored separately, with no connection to the values of other states.
-In the literature, discrete representations are often referred to as tabular (Sutton and Barto, 1998, p. 80) or look-up table representations (Watkins and Dayan, 1992); however, note that we could also have a table look-up representation where the rows of the table refer to groups of states instead of discrete states.
-For this reason, I will use the term discrete representation.</p>
+Although this table does not organize the values according to their placement in the grid, it exemplifies the idea of <em>discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>.</em>
+A discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> has no high-level features or state-generalization; instead, each state’s values are stored separately, with no connection to the values of other states.
+In the literature, discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representations</a> are often referred to as tabular (Sutton and Barto, 1998, p. 80) or look-up table <a class="term" href="w02-representation.html">representations</a> (Watkins and Dayan, 1992); however, note that we could also have a table look-up <a class="term" href="w02-representation.html">representation</a> where the rows of the table refer to groups of states instead of discrete states.
+For this reason, I will use the term discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>.</p>
 
 <p>This example illustrates several important facts about value iteration.
 First, each action value collapses the entire set of future rewards into the sum of the immediate reward for taking a particular action and the discounted value of the next state.

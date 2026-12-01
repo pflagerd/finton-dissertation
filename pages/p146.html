@@ -24,7 +24,7 @@
 When we calculate the one-step look-ahead, we will need to know which actions yield the maximum values for <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> and <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub>.
 We have already seen that the best action for the top row is <span class="sf">right</span>.
 We will find that the best action for <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> is <span class="sf">up</span>, by the following reasoning.
-The representation groups the states in the top row into a single generalized state.
+The <a class="term" href="w02-representation.html">representation</a> groups the states in the top row into a single generalized state.
 If we move <span class="sf">right</span> from a cell on the left edge of the grid and then resume our policy, we incur an additional discount factor for that step, and we enter the top row at a point which is one cell closer to the goal.
 But the look-ahead value for the top row is the same, no matter what our</p>
 

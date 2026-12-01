@@ -19,8 +19,8 @@
 
 <h4 id="is-the-markov-property-really-the-key">Is the Markov property really the key?</h4>
 
-<p class="runs-on noindent">These methods assume that the representation is a partition and that the expected rewards for partition regions should obey the Markov property.
-Although the task itself is Markov, it might no longer appear Markov to the agent if the representation generalizes over groups of states, as illustrated by <a class="xref" href="#figure-9">Figure 9</a>.
+<p class="runs-on noindent">These methods assume that the <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> is a partition and that the expected rewards for partition regions should obey the Markov property.
+Although the task itself is Markov, it might no longer appear Markov to the agent if the <a class="term" href="w02-representation.html">representation</a> generalizes over groups of states, as illustrated by <a class="xref" href="#figure-9">Figure 9</a>.
 Although the Markov property ensures that we may accurately predict future rewards if we know the current state—no matter how we may have arrived in this state—state generalization may prevent the agent from distinguishing individual states in a region.
 This is the <em>hidden state</em> problem, also known as <em>perceptual aliasing.</em>
 One way of detecting the problem is to maintain separate sets of statistics for a region, according to the agent’s actions before entering that region.

@@ -15,18 +15,18 @@
 <p class="cont">state-space with the highest resolution at states visited during experimental trials.
 Away from these experimental trajectories, resolution falls off gradually according to a constraint on neighboring regions.
 In Moore’s work, the experimental trials were “mental practice sessions” conducted according to an internal model being learned by the agent.
-For the studies reported here, the representation was constructed from two trials using the puck task environment: an initial trial in which the agent always pushed to the right, and a successful trial in which the agent succeeded in keeping the puck in the center of the hill for over 100,000 steps.
+For the studies reported here, the <a class="term" href="w02-representation.html">representation</a> was constructed from two trials using the puck task environment: an initial trial in which the agent always pushed to the right, and a successful trial in which the agent succeeded in keeping the puck in the center of the hill for over 100,000 steps.
 (The successful trial was taken from a system with the uniform 10 × 10 partitioning of the space).
-Because VRDP initializes the representation to a single box, the initial trial consisted of selecting the same action repeatedly (since the policy for all states is the policy of that single box).
-When the representation was fine enough to allow good performance, mental practice sessions would focus on the states seen in the successful trial.
-Therefore, VRDP would be likely to visit the same points in mental practice sessions which were visited in the two experimental trials—and most likely, additional points as the representation was being learned and performance was still improving.
-Therefore, this representation is probably an idealized version of the application of VRDP to the puck task.
+Because VRDP initializes the <a class="term" href="w02-representation.html">representation</a> to a single box, the initial trial consisted of selecting the same action repeatedly (since the policy for all states is the policy of that single box).
+When the <a class="term" href="w02-representation.html">representation</a> was fine enough to allow good performance, mental practice sessions would focus on the states seen in the successful trial.
+Therefore, VRDP would be likely to visit the same points in mental practice sessions which were visited in the two experimental trials—and most likely, additional points as the <a class="term" href="w02-representation.html">representation</a> was being learned and performance was still improving.
+Therefore, this <a class="term" href="w02-representation.html">representation</a> is probably an idealized version of the application of VRDP to the puck task.
 As in (Moore, 1991), the highest resolution of each state-space coordinate was found by performing six binary splits of that coordinate.
 Taking the state-space dimensions to be [−2.4, 2.4] × [−5.5,5.5], this resulted in the smallest distinctions being ∆<var>x</var> = 4.8<var>/</var>64 = 0.075 and ∆<var>v</var> = 11.0<var>/</var>64 = 0.171875.
-<a class="xref" href="p236.html#figure-42">Figure 42</a> illustrates the resulting representation.</p>
+<a class="xref" href="p236.html#figure-42">Figure 42</a> illustrates the resulting <a class="term" href="w02-representation.html">representation</a>.</p>
 
-<p>Unfortunately, this representation performed poorly, attaining a maximum averaged performance score of 2215 steps.
-(Both the diagonal-split representation and the generated representation achieved averaged scores of 5,000,000 steps).
+<p>Unfortunately, this <a class="term" href="w02-representation.html">representation</a> performed poorly, attaining a maximum averaged performance score of 2215 steps.
+(Both the diagonal-split <a class="term" href="w02-representation.html">representation</a> and the generated <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> achieved averaged scores of 5,000,000 steps).
 One reason for</p>
 
 </main>

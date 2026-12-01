@@ -13,17 +13,17 @@
 <div class="folio">22</div>
 
 <p class="cont">on its feature set, since the features are isomorphic to the generalized states.
-Future chapters will base the analysis of representation and action value in terms of features which describe the generalized states.</p>
+Future chapters will base the analysis of <a class="term" href="w02-representation.html">representation</a> and action value in terms of features which describe the generalized states.</p>
 
 <p>If the agent is unable to recognize features that distinguish states requiring different actions, the agent will not be able to perform the task.
 But if the features separate states which count as “the same kind of thing” in the task, the features represent irrelevant distinctions, and the agent is presented with needless complexity.
-Ideally, the representation should filter out irrelevant detail, while avoiding over-generalization.
+Ideally, the <a class="term" href="w02-representation.html">representation</a> should filter out irrelevant detail, while avoiding over-generalization.
 Furthermore, when states must be distinguished, some features may do a better job than others at making those distinctions clear; therefore, some features may appear to be more <em>important</em> than others.</p>
 
 <p>How can the agent find good features as it learns the task?
 If we limit ourselves to small tasks which we already understand, we can design a set of feature detectors for the agent.
 One disadvantage to this approach is that it can involve significant human effort, which may prevent reinforcement learning from scaling up to large tasks or learning tasks which humans have not yet solved.
-From a research perspective, using hand-designed representations is unsatisfying because it removes the need to understand some of the most important aspects of learning.</p>
+<span class="quote-target" id="q-rep-hand-designed">From a research perspective, using hand-designed <a class="term" href="w02-representation.html#rep-ctx-designed">representations</a> is unsatisfying because it removes the need to understand some of the most important aspects of learning.</span></p>
 
 <p class="runs-on">The alternative is to automate the process of feature extraction.
 We want the agent to find important features on its own, grounding its decisions in the actual effects of its actions in the task.

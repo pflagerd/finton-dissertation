@@ -31,7 +31,7 @@ Before considering an actual example, let us first work out the theory.</p>
 <p class="noindent">This means that the action value for the region <var>S</var><sub><var>i</var></sub> is the expected value of the observations for states <var>s</var><sub><var>t</var></sub> ∈ <var>S</var><sub><var>i</var></sub>, assuming the sampling policy <var>π</var>.
 Although algorithms like Q-learning may learn through <em>off-policy</em> learning, in which the sampling policy can be different from the policy we are evaluating, we will defer consideration of off-policy learning to the next section.</p>
 
-<p>Since the representation cannot distinguish values for individual states in <var>S</var><sub><var>i</var></sub>, we express the expected return in terms of the conditional probabilities of the states <var>s</var> ∈ <var>S</var><sub><var>i</var></sub> :</p>
+<p>Since the <a class="term" href="w02-representation.html">representation</a> cannot distinguish values for individual states in <var>S</var><sub><var>i</var></sub>, we express the expected return in terms of the conditional probabilities of the states <var>s</var> ∈ <var>S</var><sub><var>i</var></sub> :</p>
 
 <div class="math" id="eq-23" style="margin: 12.6pt 0 0.0pt 138.7pt"><img src="../figures/p138-eq-23.svg" style="width: 304.7pt" alt="Xπ υπ(Si, a) = Pr{s|Si}υ (s, a) (23) s"></div>
 

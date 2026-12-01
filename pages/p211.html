@@ -15,9 +15,9 @@
 <p>The system learns action values by a combination of Q-learning and an active strategy by which it examines “surprising” states at the ends of its trials.
 When the system’s current action leads to unexpected results, it pushes the current state on a replacing-stack data structure.
 At the ends of trials, the system conducts mini-trials from the states on its stack.
-These investigations produce action-value profiles which the system uses to update its action values, and also to determine whether the representation adequately represents these surprising states.
+These investigations produce action-value profiles which the system uses to update its action values, and also to determine whether the <a class="term" href="w02-representation.html">representation</a> adequately represents these surprising states.
 If these states are not compatible with their current classifications, the system splits the state-space region by creating a new region for the surprising state.
-The compatibility test compares the action-value profile for the surprising state with the profile for its primary prototype state in the representation.
+The compatibility test compares the action-value profile for the surprising state with the profile for its primary prototype state in the <a class="term" href="w02-representation.html">representation</a>.
 Region splitting is accomplished by simply adding the surprising state as a new prototype; it then becomes the primary prototype of a new Voronoi region in the space.</p>
 
 <h3 id="sec-6-2-1"><span class="secno">6.2.1</span> Top Level of the Algorithm</h3>

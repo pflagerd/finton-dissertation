@@ -15,17 +15,17 @@
 <p class="cont">responses; the agent is ignoring too much information.
 A simple example would be a gridworld task with a single, large state region for the entire grid.
 At the opposite end of the continuum, the agent regards every distinct pattern of sensory information as unique; learning is very slow because the agent has to learn the same behavior over and over again for all the different states which might have been grouped together.
-For example, a discrete representation for a 1000 × 1000 cell gridworld would result in 1,000,000 cells and very slow learning of the task.</p>
+For example, a discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> for a 1000 × 1000 cell gridworld would result in 1,000,000 cells and very slow learning of the task.</p>
 
-<p><span class="quote-target" id="q-rep-fine-grained">The agent can make its work easier by constructing a representation of the world which is only as fine-grained as it has to be.</span>
-So the agent should adjust the granularity of the representation in order to make important distinctions where necessary, but otherwise rely on broad general categories.
-This may mean that the representation makes finer discriminations between states in some areas of the state space than in other areas; therefore, its resolution may vary in granularity.
-In addition, the representation should be tailored to the task at hand, grounded in the actual rewards that the agent experiences as a result of its actions in that task.
+<p><span class="quote-target" id="q-rep-fine-grained">The agent can make its work easier by constructing a <a class="term" href="w02-representation.html">representation</a> of the world which is only as fine-grained as it has to be.</span>
+So the agent should adjust the granularity of the <a class="term" href="w02-representation.html">representation</a> in order to make important distinctions where necessary, but otherwise rely on broad general categories.
+This may mean that the <a class="term" href="w02-representation.html">representation</a> makes finer discriminations between states in some areas of the state space than in other areas; therefore, its resolution may vary in granularity.
+In addition, the <a class="term" href="w02-representation.html">representation</a> should be tailored to the task at hand, grounded in the actual rewards that the agent experiences as a result of its actions in that task.
 The efficiency gained by this kind of <em>goal-oriented categorization</em> may be critical for scaling up reinforcement learning to large tasks.</p>
 
 <h3 id="sec-1-3-2"><span class="secno">1.3.2</span> Feature extraction</h3>
 
-<p class="runs-on noindent"><em>Feature extraction</em> is the process by which the agent modifies its representation to detect features which are relevant to its task.
+<p class="runs-on noindent"><em>Feature extraction</em> is the process by which the agent modifies its <a class="term" href="w02-representation.html">representation</a> to detect features which are relevant to its task.
 Since any generalized state corresponds to a feature (which we can think of as a membership function for the states covered by that generalized state), state generalization and feature extraction are merely different ways of looking at the same problem.
 Therefore, the agent’s performance depends critically</p>
 

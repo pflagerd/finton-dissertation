@@ -24,11 +24,11 @@ I would like to see this requirement relaxed in future work, and the analysis ca
 In the present version, each of the detectors which is active for <var>s</var> ends up being compatible with <var>s</var>—and therefore, with the other detectors for <var>s</var>.
 In this scenario, we could just use a single detector for this group of states.</p>
 
-<p>If feature detectors are allowed to generalize (to some extent) over incompatible states, the representation may reap some of the advantages of <em>coarse coding</em> (Hinton, 1984), whereby a small number of detectors can represent a large number of different objects with great robustness.
+<p>If feature detectors are allowed to generalize (to some extent) over incompatible states, the <a class="term" href="w02-representation.html">representation</a> may reap some of the advantages of <em>coarse coding</em> (Hinton, 1984), whereby a small number of detectors can represent a large number of different objects with great robustness.
 The values for a particular state will be a weighted sum of the contributions from different detectors, and the errors in these contributions will often cancel out.
 Coarse-coding thus trades detector importance for robustness to representational error by the detectors.</p>
 
-<p class="runs-on">One way to manage this trade-off is to begin with a coarse-coded representation, and to tune the detectors so that their recognition sets become more pure as the agent learns.
+<p class="runs-on">One way to manage this trade-off is to begin with a coarse-coded <a class="term" href="w02-representation.html#rep-ctx-overlap">representation</a>, and to tune the detectors so that their recognition sets become more pure as the agent learns.
 After sufficient experience, each detector would respond to a class of states</p>
 
 </main>

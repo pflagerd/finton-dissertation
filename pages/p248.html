@@ -15,19 +15,19 @@
 <h3 id="sec-6-5-2"><span class="secno">6.5.2</span> Results</h3>
 
 <p class="noindent">The pole task appears to be much more difficult than the puck task, and the ideal state generalization is not obvious.
-The objectives of this study were to verify that feature extraction based on cognitive economy could solve more complex tasks than the puck task.
-The specific goals were to generate the representation automatically, achieving a high standard of performance and a small number of feature detectors.</p>
+The objectives of this study were to verify that feature extraction based on <a class="term" href="w01-cognitive-economy.html">cognitive economy</a> could solve more complex tasks than the puck task.
+The specific goals were to generate the <a class="term" href="w02-representation.html">representation</a> automatically, achieving a high standard of performance and a small number of feature detectors.</p>
 
-<p>The learning system generated its representation from scratch, producing a set of 26 feature detectors which allowed it to balance the pole for over 100 million steps, after 6000 trials.
+<p>The learning system generated its <a class="term" href="w02-representation.html">representation</a> from scratch, producing a set of 26 feature detectors which allowed it to balance the pole for over 100 million steps, after 6000 trials.
 The majority of the detector regions included a single nearest-neighbor prototype, although some regions held as many as 13 prototype points which had been merged.</p>
 
-<p class="runs-on">This representation was then compared with the 162-box representation used in Barto, Sutton, and Anderson (1983) and other studies.
-<span class="quote-target" id="q-ol-hand-designed">The 162-box representation was not learned on-line, but was hand-designed for studies of the effectiveness of various algorithms for learning action values.</span>
+<p class="runs-on">This <a class="term" href="w02-representation.html">representation</a> was then compared with the 162-box <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> used in Barto, Sutton, and Anderson (1983) and other studies.
+<span class="quote-target" id="q-ol-hand-designed">The 162-box <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> was not learned <a class="term" href="w03-on-line-learning.html">on-line</a>, but was hand-designed for studies of the effectiveness of various algorithms for learning action values.</span>
 It appears to be the result of thoughtful consideration of the task dynamics; for example, it devotes particular attention to small changes in the pole angle about the equilibrium point.
-Both the 162-box representation and the generated representation were inserted into a test system which then learned the task in a series of experiments.
+Both the 162-box <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> and the generated <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> were inserted into a test system which then learned the task in a series of experiments.
 Each experiment consisted of 20,000 trials, with the length of the best trial recorded as a performance score.
-Ten such experiments were run for each of the two representations; the average of the ten performance scores was taken as the resulting performance measurement for that representation.
-The averaged score for the generated representation was 3,054,117 steps, and the score for the 162-box representation was 4,224,068 steps.
+Ten such experiments were run for each of the two <a class="term" href="w02-representation.html">representations</a>; the average of the ten performance scores was taken as the resulting performance measurement for that <a class="term" href="w02-representation.html">representation</a>.
+The averaged score for the generated <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> was 3,054,117 steps, and the score for the 162-box <a class="term" href="w02-representation.html#rep-ctx-designed">representation</a> was 4,224,068 steps.
 The test system employed the enhanced Q-learning</p>
 
 </main>

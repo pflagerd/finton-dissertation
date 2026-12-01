@@ -101,8 +101,8 @@ body.annotations-off .ann-icon:hover, body.annotations-off .ann-icon:focus-visib
 /* Marked phrases: coloured text (the page is always white, so these are fixed
    colours). A colour change never moves line breaks. */
 :root { --mark-ink: #0000ee; --mark-ink-on: #00009e; } /* the browsers' own link blue; underlined on hover */
-.term { color: var(--mark-ink); text-decoration: none; cursor: help; }
-.term:hover, .term.on { color: var(--mark-ink-on); text-decoration: underline 1.5px; text-underline-offset: 0.16em; }
+.term { color: inherit; text-decoration: none; cursor: help; }
+.term:hover, .term:focus-visible, .term.on { color: var(--mark-ink); text-decoration: underline 1.5px; text-underline-offset: 0.16em; }
 [data-note]:not(.term) { cursor: help; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 4px; }
 [data-note]:not(.term):hover, [data-note]:not(.term).on { outline-color: var(--tab); }
 /* A marked phrase that also opens a write-up page: a pointer, not a question mark. */

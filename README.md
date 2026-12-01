@@ -24,6 +24,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | `tools/convert.py` | Turns PDF pages into page files. Made every page except Chapter 1. |
 | `tools/link_xrefs.py` | Turns "Figure 12", "Table 3", "Equation 44", "Section 5.2", "Chapter 6" and "[27]" into links. |
 | `tools/make_pages_list.py` | Rebuilds `js/pages.js` after you add or remove page files. |
+| `tools/mark_terms.py` | Marks the three title terms throughout the running text, with their context tabs. Safe to re-run. |
 
 ## Running it
 
@@ -131,8 +132,9 @@ on `<body>`. They start on, and the choice is remembered across pages in that br
 
 ## Marking a phrase
 
-Nothing is ever added to the look of a dissertation page except the marked phrase's colour.
-What a mark says shows only in a pop-up, on hover, tap or keyboard focus.
+Nothing is ever added to the look of a dissertation page: a marked phrase reads as plain
+text until the pointer is over it, then turns bright blue (`#0000ee`) and underlined. What a
+mark says shows only in a pop-up, on hover, tap or keyboard focus.
 
 ### With a full write-up (tabbed pop-up)
 
@@ -158,6 +160,28 @@ A write-up page has `<body data-writeup="N">` and `<main class="sheet writeup">`
 so the arrows include it. The pop-up reads the write-up page when it opens, so this needs
 the site served over HTTP, as the pages already do.
 
+### A tab for a different sense (context tabs)
+
+Where a term means something specifically different, add a hash naming a context section of
+its write-up:
+
+```html
+<a class="term" href="w01-cognitive-economy.html#ce-ctx-storage">cognitive economy</a>
+```
+
+In the write-up, that section is `<section id="ce-ctx-storage" data-tab="context">` with its
+own `<h2>` ("Here: storage in memory"). It's never one of the usual tabs: only a phrase whose
+link names it gets it, as one more tab after the usual ones, and the pop-up opens on it.
+Clicking the phrase opens the write-up at that section.
+
+### The title terms throughout
+
+`python3 tools/mark_terms.py` marks every "cognitive economy", "representation(s)" and
+"on-line" (with "learning" when it follows) in the running text, and gives the context hashes
+listed in its `CONTEXTS` table. It skips text already in a link, headings, the contents and
+lists, the bibliography, the title and copyright pages and the hidden notes, and doesn't mark
+"representational". Running it again changes nothing; `--dry-run` only counts.
+
 ### With a short note
 
 For a few words only, wrap the phrase:
@@ -181,8 +205,8 @@ The browser console warns about a mark with no note, or a note with no mark.
 
 ### Trying mark colours
 
-Marked phrases are blue text, the browsers' own link blue (`#0000ee`), underlined while the
-pointer is over them. To try another colour, add `?marks=` and one of `site` (the darker blue
+Marked phrases turn the browsers' own link blue (`#0000ee`), underlined, while the pointer
+is over them. To try another colour, add `?marks=` and one of `site` (the darker blue
 of the site's links, `#0b57a4`), `teal`, `green` or `amber` to a page's address, for example
 `pages/p001.html?marks=site`. The choice is remembered across pages in that browser, and
 `?marks=bright` goes back. The colours are the

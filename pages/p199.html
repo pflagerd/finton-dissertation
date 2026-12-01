@@ -13,17 +13,17 @@
 <div class="folio">186</div>
 
 <p class="cont">which are all compatible.
-In this way, the agent may be less sensitive to errors in its original representation, but may come to find features which each describe a set of states which are “similar” with respect to the task.
+In this way, the agent may be less sensitive to errors in its original <a class="term" href="w02-representation.html">representation</a>, but may come to find features which each describe a set of states which are “similar” with respect to the task.
 It may still be true that a given class of states will come to be represented by a group of compatible detectors.
-This result could look like a partitioned representation, although one in which each partition region is represented by a set of compatible detectors—like having a single active detector <var>f</var><sub><var>i</var></sub>, where <var>f</var><sub><var>i</var></sub> is composed of several different parts.
+This result could look like a partitioned <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a>, although one in which each partition region is represented by a set of compatible detectors—like having a single active detector <var>f</var><sub><var>i</var></sub>, where <var>f</var><sub><var>i</var></sub> is composed of several different parts.
 But there would again be a strict separation between detectors which represent incompatible states.</p>
 
-<p>Note that, in principle, there is always an adequate partition representation for the task, since the discrete representation is always <var>ϵ</var>-adequate.
-If there are any irrelevant distinctions in the discrete representation, removing them results in a reduced partition representation which is still <var>ϵ</var>-adequate, but with improved cognitive economy.
-Therefore, we know that there exists an <var>ϵ</var>-adequate partition representation somewhere between the extremes of the discrete representation and the representation which makes no distinctions at all.
-We may conjecture that one of the purposes of feature extraction by intelligent agents is to provide a re-coding of the raw features given to the agent, in order to produce a representation with more cognitive economy.
-Most often this re-coding will result in a more localist representation for the particular task at hand.
-After all, if the representation contained a single feature detector which was uniquely active for each required action of the task, the task would be trivial!</p>
+<p><span class="quote-target" id="q-rep-discrete-adequate">Note that, in principle, there is always an adequate partition <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> for the task, since the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> is always <var>ϵ</var>-adequate.</span>
+If there are any irrelevant distinctions in the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>, removing them results in a reduced partition <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> which is still <var>ϵ</var>-adequate, but with improved <a class="term" href="w01-cognitive-economy.html#ce-ctx-amount">cognitive economy</a>.
+Therefore, we know that there exists an <var>ϵ</var>-adequate partition <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> somewhere between the extremes of the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> and the <a class="term" href="w02-representation.html">representation</a> which makes no distinctions at all.
+We may conjecture that one of the purposes of feature extraction by intelligent agents is to provide a re-coding of the raw features given to the agent, in order to produce a <a class="term" href="w02-representation.html">representation</a> with more <a class="term" href="w01-cognitive-economy.html">cognitive economy</a>.
+<span class="quote-target" id="q-rep-localist">Most often this re-coding will result in a more localist <a class="term" href="w02-representation.html#rep-ctx-overlap">representation</a> for the particular task at hand.</span>
+After all, if the <a class="term" href="w02-representation.html">representation</a> contained a single feature detector which was uniquely active for each required action of the task, the task would be trivial!</p>
 
 <p class="runs-on">The state compatibility criteria allow us to restrict the sharing of action values to states which are compatible, in order to avoid the harmful effects of state generalization over incompatible states.
 These low-level criteria provide a domain-independent way of determining <em>relevant</em> classifications, distinctions and features, according to the agent’s</p>

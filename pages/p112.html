@@ -15,18 +15,18 @@
 <p class="cont">or (3, 3).
 And since the payoff for entering <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> is the same as that for <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, moving <span class="sf">right, right, right</span> to <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> appears worse than the prospect of immediately entering <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>.
 By this reasoning, we see that the action <span class="sf">up</span> looks most promising in all the states to the left of the rising diagonal; the action <span class="sf">right</span> appears to have higher value for that part of <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> to the right of the diagonal.
-Thus the way in which the representation groups future states distorts the agent’s perception of its current options, and the interior states now differ in their preferred action.
-Even so, this representation is preferable to the discrete representation, because the reduced representation will usually allow the agent to learn the task in a smaller number of training episodes.</p>
+Thus the way in which the <a class="term" href="w02-representation.html">representation</a> groups future states distorts the agent’s perception of its current options, and the interior states now differ in their preferred action.
+Even so, this <a class="term" href="w02-representation.html">representation</a> is preferable to the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a>, because the reduced <a class="term" href="w02-representation.html">representation</a> will usually allow the agent to learn the task in a smaller number of training episodes.</p>
 
-<p>In part (b) of the figure, the detectors are again binary (meaning that their value is either 0 or 1), but the representation is not a partition, because the detectors overlap. Here the detector <var>f</var><sub>1</sub> recognizes all cells in the top two rows, so the recognition set <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> is {(<var>x, y</var>) : <var>y &gt;</var> 2}.
+<p>In part (b) of the figure, the detectors are again binary (meaning that their value is either 0 or 1), but the <a class="term" href="w02-representation.html#rep-ctx-overlap">representation</a> is not a partition, because the detectors overlap. Here the detector <var>f</var><sub>1</sub> recognizes all cells in the top two rows, so the recognition set <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> is {(<var>x, y</var>) : <var>y &gt;</var> 2}.
 The detector <var>f</var><sub>3</sub> detects all cells in the right-most two columns; hence <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> = {(<var>x, y</var>) : <var>x &gt;</var> 2}.
 Detector <var>f</var><sub>2</sub> recognizes every cell in the grid, so <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> = <var class="cal">𝒮</var>.
 Although cells in the lower left quadrant of the grid will only be detected by <var>f</var><sub>2</sub>, the cells in the top right quadrant activate all three detectors.
 Unfortunately, none of the detectors can distinguish (3, 4), in which the agent’s preferred action should be <span class="sf">right</span>, from (4, 3), in which the preferred action should be <span class="sf">up</span>. Therefore, all three detectors have mixed recognition sets.
-Since this representation can only remember a single policy for the right quadrant, it will always make mistakes on either (3, 4) or (4, 3), which have no overlap in their preference sets.
+Since this <a class="term" href="w02-representation.html">representation</a> can only remember a single policy for the right quadrant, it will always make mistakes on either (3, 4) or (4, 3), which have no overlap in their preference sets.
 As a result, the agent will be unable to completely learn the task, no matter how much training it receives.</p>
 
-<p>The representation in part (c) is made up of two Gaussian-kernel detectors:</p>
+<p>The <a class="term" href="w02-representation.html">representation</a> in part (c) is made up of two Gaussian-kernel detectors:</p>
 
 <div class="math" style="margin: 5.3pt 0 0.0pt 130.7pt"><img src="../figures/p112-1.svg" style="width: 179.3pt" alt="e(s−−ci)2/2σ2 fi(s) = e(s−−c1)2/2σ2 + e(s−−c2)2/2σ2"></div>
 

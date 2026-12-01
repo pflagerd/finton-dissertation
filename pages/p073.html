@@ -15,7 +15,7 @@
 <p class="cont">where <var>β</var> is a learning rate, 0 <var>&lt; β &lt;</var> 1.
 The reason that we do not eliminate all the error at once (by setting <var>β</var> = 1) is that usually there is no single value function which will eliminate all the error for all the states in the region.
 Therefore, we try to find the best balance by iteratively taking a small step in the direction which will reduce the error most quickly for the current state.
-As we might expect, the increased cognitive economy of state generalization often comes at the cost of some compromise in the accuracy of the action-value function.</p>
+As we might expect, the increased <a class="term" href="w01-cognitive-economy.html#ce-ctx-amount">cognitive economy</a> of state generalization often comes at the cost of some compromise in the accuracy of the action-value function.</p>
 
 <p>The objective of gradient-descent training is to reduce the mean-squared error (MSE) over some distribution, <var class="cal">𝒫</var>, of states and actions:</p>
 

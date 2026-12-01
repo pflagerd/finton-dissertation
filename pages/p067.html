@@ -27,7 +27,7 @@ For non-deterministic tasks, the following is an example of a rule for <var>α</
 
 <p class="runs-on noindent">To develop the theory behind Q-learning, we have assumed that the action values may be represented discretely, for example, as a look-up table having separate rows for each state <var>s</var>, with separate column entries <var>Q</var>(<var>s, a</var>) for each action <var>a</var>.
 Unfortunately, the complexity of Q-learning is on the order of the square of the number of states (Kaelbling, Littman and Moore, 1996, p. 248).
-For all but the smallest tasks, the discrete representation makes the task infeasible.
+For all but the smallest tasks, the discrete <a class="term" href="w02-representation.html#rep-ctx-discrete">representation</a> makes the task infeasible.
 In particular, if the state-space is continuous, the number of states is infinite, and the agent may never see exactly the same state twice.
 In order to learn the action values for such tasks, the agent must employ the same strategy which humans use to reduce their information-processing burden: generalize over similar states.
 But placing the region boundaries correctly is critical if the agent is to solve the task.

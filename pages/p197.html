@@ -21,13 +21,13 @@ These immediate rewards could possibly cancel the differences in expected value 
 What this means is that, in the worst case, we cannot verify that the distinction between <var>x</var> and <var>y</var> is <em>necessary</em> without knowing the rewards for all the paths leading to <var>x</var> and <var>y</var>.
 This is why McCallum’s criteria require the rewards to be monitored separately for each path leading to the region which includes <var>x</var> and <var>y</var>.
 In the case of our general system model, this information is not available, because the states are only seen as patterns of activation across a group of feature detectors, and we have no way of storing separate reward values for these paths.
-Even if the representation is a partition, so that there is only a single active detector, we have no way of even knowing when we have seen all possible paths leading to the region containing <var>x</var> and <var>y</var>.
+Even if the <a class="term" href="w02-representation.html#rep-ctx-partition">representation</a> is a partition, so that there is only a single active detector, we have no way of even knowing when we have seen all possible paths leading to the region containing <var>x</var> and <var>y</var>.
 Therefore, we are unable to determine whether the value distinction is necessary in the general case.
 For now, we will be content to simply make value distinctions between states without worrying about whether they are really necessary.
 This may cause the agent to make a few extra distinctions, but will not cause it to lose any reward.
 The number of extra distinctions is minimized by the fact that the value of a state does not depend on <em>all</em> the action values (as the Markov property does), but only on the expected returns for the <em>preferred</em> actions from that state.</p>
 
-<p>In this chapter, we proved that our low-level state compatibility criteria are <em>sufficient</em> conditions for meeting the <var>ϵ</var>-adequate representation criterion, which is our definition of what it means to have learned the task.</p>
+<p>In this chapter, we proved that our low-level state compatibility criteria are <em>sufficient</em> conditions for meeting the <var>ϵ</var>-adequate <a class="term" href="w02-representation.html">representation</a> criterion, which is our definition of what it means to have learned the task.</p>
 
 </main>
 
