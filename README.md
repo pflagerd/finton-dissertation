@@ -11,7 +11,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | Path | What it is |
 |---|---|
 | `index.html` | The way in: sends the browser straight to the cover, `pages/p001.html`. The printed Contents is `pages/p005.html`. |
-| `launch.js`, `package.json` | The launcher: serves the folder on a free port and opens it in your browser (see "Running it"). |
+| `launch`, `launch.js`, `package.json` | The launcher (`./launch`): serves the folder on a free port and opens it in your browser (see "Running it"). |
 | `pages/w01-cognitive-economy.html` … | Write-up pages, after the last page: one full write-up each, for a phrase marked in the text (see "Marking a phrase"). |
 | `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
@@ -33,8 +33,22 @@ pages, so serve the folder over HTTP. Any of these works:
 - **The launcher**, from this folder:
 
   ```bash
-  node launch.js
+  ./launch
   ```
+
+  `launch` is a small bash script that runs `node launch.js` for you, so it works from
+  any directory (`~/path/to/finton-dissertation/launch`) or through a symlink on your
+  `PATH`. `node launch.js` does exactly the same thing.
+
+  - `#!/usr/bin/env bash` (the first line) lets the file run as a program: `env` finds
+    `bash` on your `PATH`. Docs: <https://www.gnu.org/software/coreutils/manual/html_node/env-invocation.html>
+  - `readlink -f "${BASH_SOURCE[0]}"` gives the script's own full path, following
+    symlinks, so it can find `launch.js` beside it. Docs:
+    <https://www.gnu.org/software/coreutils/manual/html_node/readlink-invocation.html>,
+    <https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html>
+  - `exec node … "$@"` replaces the shell with Node and passes along any arguments you gave
+    (such as `--no-open`), so Ctrl+C goes straight to the server. Docs:
+    <https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html>
 
   - `node` runs the script with Node.js; `launch.js` uses only Node's built-in modules,
     so there's nothing to install.

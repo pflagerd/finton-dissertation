@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Start the site: serves this folder on a free port and opens it in your browser.
+# Works from any directory, and through a symlink:  ./launch   (add --no-open to skip the browser)
+# exec replaces this shell with node, so Ctrl+C goes straight to the server.
+here="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+exec node "$here/launch.js" "$@"
