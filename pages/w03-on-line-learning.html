@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-line learning · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<!-- A write-up page, after the dissertation's last page. Phrases marked with
+     <a class="term" href="w03-on-line-learning.html"> show this page's sections as
+     tabs in their pop-up: each <section> is one tab, named by its <h2>, except
+     sections marked data-tab="no", which show only here. The first section is the
+     Summary tab. Page references are printed page numbers; the PDF page (the file
+     name) is 13 higher from Chapter 1 on. Links with #q-… open the page with the
+     quoted sentence highlighted. -->
+<body data-writeup="3">
+<main class="sheet writeup">
+<h1 id="ol-title">On-line learning, as Dr. Finton uses it</h1>
+<p class="byline">A write-up on the dissertation's title term · 1 December 2026 · Marked on <a href="p001.html">the title page</a></p>
+
+<section id="ol-summary">
+<h2 id="ol-summary-h">Summary</h2>
+<p>For Dr. Finton, on-line learning is what the agent does while it acts: it works out its action values and its representation together, from the rewards that its own actions bring. "Learning the representation on-line requires the agent to learn the action values for its categories while it is reorganizing those categories to better describe its world" (<a href="p132.html#q-ol-both">p. 119</a>). He sets this against representations designed by hand ahead of time: the classic pole-balancing representation "was not learned on-line, but was hand-designed" (<a href="p248.html#q-ol-hand-designed">p. 235</a>).</p>
+<p><strong>On-line here does not mean on the internet.</strong> It means learning during the task, from each experience as it happens, "through our interaction with the world" (<a href="p015.html#q-ol-interaction">p. 2</a>), rather than beforehand from a stored set of data or from a designer.</p>
+<p>More broadly, in machine learning "online learning" means learning from examples one at a time, updating after each one, as opposed to batch learning from a whole dataset at once. The everyday word "online", meaning connected to a network such as the internet, is a different sense of the same word. Dr. Finton writes it with a hyphen, "on-line".</p>
+</section>
+
+<section id="ol-finton">
+<h2 id="ol-finton-h">Dr. Finton's use</h2>
+<p>I found no formal definition of "on-line" in the dissertation. The meaning comes from how he uses it, and it is in the title: <i>Cognitive Economy and the Role of Representation in On-Line Learning</i>.</p>
+<ul>
+  <li><b>Who learns: the agent (<a href="p048.html#q-ol-rl">p. 35</a>).</b> "The challenge of reinforcement learning is for the agent to adjust its behavior as a result of its interaction with the environment, in order to achieve this goal."</li>
+  <li><b>Where it starts (§1.1, <a href="p015.html#q-ol-interaction">p. 2</a>).</b> People learn "to identify the important features through our interaction with the world." The next sentence sets the aim: "This dissertation attempts to show what is required for such on-line feature extraction to succeed."</li>
+  <li><b>What is learned: values and representation at once (<a href="p132.html#q-ol-both">p. 119</a>).</b> "Learning the representation on-line requires the agent to learn the action values for its categories while it is reorganizing those categories to better describe its world."</li>
+  <li><b>Why ε-adequacy fits (<a href="p127.html#q-ol-adequacy">p. 114</a>).</b> "The ϵ-adequacy criterion is well-suited to our on-line learning problem because it is based on the regret associated with a single decision." See also <a href="w02-representation.html">the representation write-up</a>.</li>
+  <li><b>The algorithm (Chapter 6, <a href="p204.html">p. 191</a>).</b> The chapter is titled "Case Studies in On-Line Feature Extraction", and <a href="p210.html#sec-6-2">§6.2, "An Algorithm for On-Line Feature Extraction"</a> (p. 197) gives his method.</li>
+  <li><b>The contrast: hand-designed (<a href="p248.html#q-ol-hand-designed">p. 235</a>).</b> "The 162-box representation was not learned on-line, but was hand-designed for studies of the effectiveness of various algorithms for learning action values."</li>
+</ul>
+</section>
+
+<section id="ol-rl">
+<h2 id="ol-rl-h">Reinforcement learning</h2>
+<ul>
+  <li><b>Sutton and Barto.</b> Their textbook opens (§1.1, p. 1 of the 2nd edition, 2018): "Reinforcement learning is learning what to do—how to map situations to actions—so as to maximize a numerical reward signal." Its 1998 first edition is in Dr. Finton's bibliography (<a href="p264.html#bib-53">[53]</a>).</li>
+  <li><b>Learning from interaction.</b> Dr. Finton puts it the same way: the agent adjusts "its behavior as a result of its interaction with the environment" (<a href="p048.html#q-ol-rl">p. 35</a>). Learning while acting is built into reinforcement learning, which is why his learning is on-line.</li>
+  <li><b>What I couldn't check.</b> I could open only chapter 1 of the book, so I don't quote its later discussion of on-line and off-line methods.</li>
+</ul>
+</section>
+
+<section id="ol-machine-learning">
+<h2 id="ol-machine-learning-h">Machine learning</h2>
+<ul>
+  <li><b>Learning in rounds.</b> Shalev-Shwartz (2012) writes: "Online learning is the process of answering a sequence of questions" (p. 108). It "is performed in a sequence of consecutive rounds": at each round the learner is given a question, answers it, and then "the correct answer … is revealed" (p. 108).</li>
+  <li><b>No assumption about where the data comes from.</b> His survey covers "methods which make no statistical assumptions regarding the origin of the sequence of examples" (p. 109). In the batch setting, by contrast, "we assume that the examples are sampled i.i.d. from an unknown probability source" (p. 117).</li>
+  <li><b>Compared with Dr. Finton.</b> As I read it, Dr. Finton's agent learns in rounds in the same way, but it is never told the correct answer. It gets only a reward, so it has to find out for itself which action was best.</li>
+</ul>
+</section>
+
+<section id="ol-not-internet">
+<h2 id="ol-not-internet-h">Not the internet</h2>
+<p>The everyday adjective is a different sense. Merriam-Webster defines "online" as "connected to, served by, or available through a system and especially a computer or telecommunications system (such as the Internet)", with a first known use in 1950.</p>
+<p>In the dissertation, "on-line" says <em>when</em> the learning happens (during the task, as each experience arrives), not <em>where</em> it happens or over what network. Dr. Finton's agents run in simulations, such as the puck on a hill and pole balancing in Chapter 6, with no network involved.</p>
+</section>
+
+<section id="ol-sources" data-tab="no">
+<h2 id="ol-sources-h">Source list</h2>
+<ol>
+  <li>David J. Finton, <i>Cognitive Economy and the Role of Representation in On-Line Learning</i>, PhD dissertation, University of Wisconsin–Madison, 2002. Online: <a href="p001.html">this site</a>.</li>
+  <li>Sutton, R. S. &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i>, 2nd edition. MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html">Authors' page for the book</a>; chapter 1 quoted from a <a href="https://people.engr.tamu.edu/guni/csce421/files/RLbook2018.pdf">course copy</a>. The 1998 first edition is Dr. Finton's reference <a href="p264.html#bib-53">[53]</a>.</li>
+  <li>Shalev-Shwartz, S. (2012). Online learning and online convex optimization. <i>Foundations and Trends in Machine Learning</i>, 4(2), 107–194. DOI <a href="https://doi.org/10.1561/2200000018">10.1561/2200000018</a>. <a href="https://nowpublishers.com/article/Details/MAL-018">Publisher's record</a>; <a href="https://www.cs.huji.ac.il/~shais/papers/OLsurvey.pdf">author's PDF</a> (which prints the year as 2011).</li>
+  <li>Merriam-Webster, "<a href="https://www.merriam-webster.com/dictionary/online">online</a>", adjective.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
