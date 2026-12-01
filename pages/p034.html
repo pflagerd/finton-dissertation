@@ -17,7 +17,7 @@ A simple example would be a gridworld task with a single, large state region for
 At the opposite end of the continuum, the agent regards every distinct pattern of sensory information as unique; learning is very slow because the agent has to learn the same behavior over and over again for all the different states which might have been grouped together.
 For example, a discrete representation for a 1000 × 1000 cell gridworld would result in 1,000,000 cells and very slow learning of the task.</p>
 
-<p>The agent can make its work easier by constructing a representation of the world which is only as fine-grained as it has to be.
+<p><span class="quote-target" id="q-rep-fine-grained">The agent can make its work easier by constructing a representation of the world which is only as fine-grained as it has to be.</span>
 So the agent should adjust the granularity of the representation in order to make important distinctions where necessary, but otherwise rely on broad general categories.
 This may mean that the representation makes finer discriminations between states in some areas of the state space than in other areas; therefore, its resolution may vary in granularity.
 In addition, the representation should be tailored to the task at hand, grounded in the actual rewards that the agent experiences as a result of its actions in that task.

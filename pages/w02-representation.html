@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<!-- A write-up page, after the dissertation's last page. Phrases marked with
+     <a class="term" href="w02-representation.html"> show this page's sections as
+     tabs in their pop-up: each <section> is one tab, named by its <h2>, except
+     sections marked data-tab="no", which show only here. The first section is the
+     Summary tab. Page references are printed page numbers; the PDF page (the file
+     name) is 13 higher from Chapter 1 on. Links with #q-… open the page with the
+     quoted sentence highlighted. -->
+<body data-writeup="2">
+<main class="sheet writeup">
+<h1 id="rep-title">Representation, as Dr. Finton uses it</h1>
+<p class="byline">A write-up on the dissertation's title term · 1 December 2026 · Marked on <a href="p001.html">the title page</a></p>
+
+<section id="rep-summary">
+<h2 id="rep-summary-h">Summary</h2>
+<p>For Dr. Finton, a representation is the way a learning agent groups the states of its world into "generalized states" that share action values: "the representation must map the actual states of the task onto a smaller number of categories" (<a href="p028.html#q-rep-categories">p. 15</a>). To the agent, "the representation <em>is</em> its environment" (<a href="p091.html#q-rep-environment">p. 78</a>), and a good one is "only as fine-grained as it has to be" (<a href="p034.html#q-rep-fine-grained">p. 21</a>).</p>
+<p>More broadly, a representation is something that stands in for something else, so that a system can reason or act about the thing without handling it directly. Cognitive science, philosophy of mind, AI and machine learning all use the word, and they differ on what is represented, who uses it, and how its quality is judged.</p>
+</section>
+
+<section id="rep-finton">
+<h2 id="rep-finton-h">Dr. Finton's use</h2>
+<p>I found no one-line definition of the word itself in the dissertation. He builds the meaning up from a vocabulary of detectors and states, and gives a formal standard for when a representation is good enough.</p>
+<ul>
+  <li><b>The problem (§1.3, <a href="p028.html#q-rep-categories">p. 15</a>).</b> With many or continuous states, an agent can't learn a value for each one, so "the representation must map the actual states of the task onto a smaller number of categories."</li>
+  <li><b>Only as fine as the task needs (<a href="p034.html#q-rep-fine-grained">p. 21</a>).</b> "The agent can make its work easier by constructing a representation of the world which is only as fine-grained as it has to be." Its resolution can vary across the state space, and it should be grounded in the rewards of the task.</li>
+  <li><b>The vocabulary (<a href="p108.html#q-rep-generalized-states">p. 95</a>).</b> A feature detector recognizes a set of states (its recognition set); that set is a generalized state. "By determining the generalized states, the representation determines which action value distinctions will be available to the agent."</li>
+  <li><b>Representation as environment (§3.1, <a href="p091.html#q-rep-environment">p. 78</a>; <a href="p092.html#figure-11">Figure 11</a>, p. 79).</b> "To the agent, the representation <em>is</em> its environment, since the agent hangs its action values on the framework of generalized states given by the representation."</li>
+  <li><b>Tied to cognitive economy (<a href="p090.html#q-rep-economy">p. 77</a>).</b> "The most effective representations exhibit high cognitive economy: they present the information which is most important for performing the task, and otherwise simplify the task in order to minimize the agent's effort." See also <a href="w01-cognitive-economy.html">the cognitive economy write-up</a>.</li>
+  <li><b>The standard: ε-adequacy (Definition 3.4, <a href="p127.html#q-rep-adequate">p. 114</a>).</b> A representation is ε-adequate when its values are within ε of the truth and every action the agent might choose is within ε of the best. "This is our standard for an adequate representation, one which makes the distinctions needed for the task to remain learnable."</li>
+  <li><b>Built while learning (Chapter 6).</b> His system constructs the representation on-line. For the puck on a hill it built 24 categories from scratch (<a href="p233.html">p. 220</a>). For pole balancing it built 26 feature detectors that balanced the pole for over 100 million steps, comparable to the hand-designed 162-box representation (<a href="p248.html">p. 235</a>).</li>
+</ul>
+</section>
+
+<section id="rep-cognitive-science">
+<h2 id="rep-cognitive-science-h">Cognitive science</h2>
+<ul>
+  <li><b>Marr (1982).</b> In <i>Vision</i>, David Marr wrote: "A representation is a formal system for making explicit certain entities or types of information, together with a specification of how the system does this" (p. 20). He calls the result of using a representation to describe something a "description of the entity in that representation."</li>
+  <li><b>Newell and Simon (1976).</b> In their Turing Award lecture they state the physical symbol system hypothesis: "A physical symbol system has the necessary and sufficient means for general intelligent action." Representation rests on designation: "An expression designates an object if, given the expression, the system can either affect the object itself or behave in ways dependent on the object" (p. 116).</li>
+  <li><b>Compared with Dr. Finton.</b> Marr's representations make information explicit for a perceiver; Dr. Finton's are judged only by whether the agent can still choose well, so detail that doesn't change a decision is meant to be left out.</li>
+</ul>
+</section>
+
+<section id="rep-philosophy">
+<h2 id="rep-philosophy-h">Philosophy of mind</h2>
+<p>The Stanford Encyclopedia of Philosophy's entry opens: "The notion of a 'mental representation' is, arguably, in the first instance a theoretical construct of cognitive science." It goes on to call it a basic concept of the Computational Theory of Mind, on which thinking is the occurrence, transformation and storage of information-bearing structures. I quote the Spring 2006 edition, which I read; the entry has been revised since.</p>
+<p>Philosophers ask what makes a representation <em>about</em> something (its content). Dr. Finton's question is narrower and practical: whether a grouping of states loses anything the task needs.</p>
+</section>
+
+<section id="rep-knowledge-representation">
+<h2 id="rep-knowledge-representation-h">Knowledge representation</h2>
+<p>In classical AI, Davis, Shrobe and Szolovits (1993) describe five roles a knowledge representation plays:</p>
+<ol>
+  <li>It is "most fundamentally a surrogate, a substitute for the thing itself."</li>
+  <li>It is "a set of ontological commitments", an answer to "In what terms should I think about the world?"</li>
+  <li>It is "a fragmentary theory of intelligent reasoning."</li>
+  <li>It is "a medium for pragmatically efficient computation."</li>
+  <li>It is "a medium of human expression", a language for saying things about the world.</li>
+</ol>
+<p>Dr. Finton's representations are surrogates and make ontological commitments in this sense (which states count as the same), but they are learned from reward rather than written by a person.</p>
+</section>
+
+<section id="rep-machine-learning">
+<h2 id="rep-machine-learning-h">Machine learning</h2>
+<ul>
+  <li><b>Representation learning.</b> Bengio, Courville and Vincent (2013) open their review: "The success of machine learning algorithms generally depends on data representation". Their subject is "learning representations of the data that make it easier to extract useful information when building classifiers or other predictors."</li>
+  <li><b>Distributed representations.</b> Hinton's 1984 technical report on distributed representations is in Dr. Finton's bibliography (<a href="p261.html#bib-20">[20]</a>).</li>
+  <li><b>State abstraction in reinforcement learning.</b> Li, Walsh and Littman (2006) give a unified treatment of grouping the states of a Markov decision process, which is close to what Dr. Finton calls state generalization.</li>
+  <li><b>Compared with Dr. Finton.</b> As I read it, representation learning usually judges a representation by how well later predictors do overall; Dr. Finton judges it decision by decision, by the loss it allows at each state (ε-adequacy).</li>
+</ul>
+</section>
+
+<section id="rep-sources" data-tab="no">
+<h2 id="rep-sources-h">Source list</h2>
+<ol>
+  <li>David J. Finton, <i>Cognitive Economy and the Role of Representation in On-Line Learning</i>, PhD dissertation, University of Wisconsin–Madison, 2002. Online: <a href="p001.html">this site</a>.</li>
+  <li>Marr, D. (1982). <i>Vision</i>. W. H. Freeman. Chapter 1, <a href="https://www.cnbc.cmu.edu/braingroup/papers/Marr-1982.Chapter%201.pdf">PDF of chapter 1</a> (hosted by CMU's CNBC).</li>
+  <li>Newell, A. &amp; Simon, H. A. (1976). Computer science as empirical inquiry: symbols and search. <i>Communications of the ACM</i>, 19(3), starting p. 113. <a href="https://home.csulb.edu/~cwallis/382/readings/482/Newell&amp;Simonpssh.1976.html">Text of the lecture</a> (course copy). <b class="unverified">Unverified:</b> the full page range.</li>
+  <li>Stanford Encyclopedia of Philosophy, "Mental Representation", <a href="https://plato.stanford.edu/archives/spr2006/entries/mental-representation/">Spring 2006 edition</a> (quoted); <a href="https://plato.stanford.edu/entries/mental-representation/">current edition</a>.</li>
+  <li>Davis, R., Shrobe, H. &amp; Szolovits, P. (1993). What is a knowledge representation? <i>AI Magazine</i>, 14(1), 17–33. <a href="https://ojs.aaai.org//index.php/aimagazine/article/view/1029">AI Magazine</a>; <a href="https://people.csail.mit.edu/psz/ftp/k-rep.html">authors' copy</a>.</li>
+  <li>Bengio, Y., Courville, A. &amp; Vincent, P. Representation learning: a review and new perspectives. <a href="https://arxiv.org/pdf/1206.5538v3.pdf">arXiv:1206.5538</a>. Published in <i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i>, 2013. <b class="unverified">Unverified:</b> the journal's volume and pages.</li>
+  <li>Hinton, G. E. (1984). Distributed representations. Technical Report CMU-CS-84-157, Carnegie-Mellon University. As listed in Dr. Finton's bibliography (<a href="p261.html#bib-20">[20]</a>).</li>
+  <li>Li, L., Walsh, T. J. &amp; Littman, M. L. (2006). Towards a unified theory of state abstraction for MDPs. <a href="https://researchr.org/publication/LiWL06-0">researchr record</a>.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
