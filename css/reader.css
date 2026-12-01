@@ -102,11 +102,24 @@ body.annotations-off .ann-icon:hover, body.annotations-off .ann-icon:focus-visib
 /* Marked phrases. A background highlight doesn't change line breaks. */
 .term { color: inherit; text-decoration: none; background: var(--mark); border-radius: 1.5px; cursor: help; }
 .term:hover, .term.on { background: var(--mark-on); }
-[data-note] { cursor: help; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 4px; }
-[data-note]:hover, [data-note].on { outline-color: var(--tab); }
+[data-note]:not(.term) { cursor: help; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 4px; }
+[data-note]:not(.term):hover, [data-note]:not(.term).on { outline-color: var(--tab); }
+/* A marked phrase that also links to a write-up page: a pointer, not a question mark. */
+a.term[href]:not([href^="#"]) { cursor: pointer; }
+
+/* Mark colours to try, picked with ?marks=… in a page's address (reader.js).
+   amber is the default; underline leaves the text unshaded. */
+body[data-marks="teal"]  { --mark: rgba(0, 150, 136, 0.24); --mark-on: rgba(0, 150, 136, 0.5); }
+body[data-marks="blue"]  { --mark: rgba(30, 120, 230, 0.2);  --mark-on: rgba(30, 120, 230, 0.42); }
+body[data-marks="green"] { --mark: rgba(70, 175, 60, 0.26);  --mark-on: rgba(70, 175, 60, 0.52); }
+body[data-marks="underline"] .term {
+  background: none; text-decoration: underline 2.5px var(--tab); text-underline-offset: 0.18em;
+}
+body[data-marks="underline"] .term:hover, body[data-marks="underline"] .term.on { background: var(--mark); }
 /* Annotations off (right-click menu, or the A key): the marks, notes and pop-ups go. */
 body.annotations-off .term { background: none; cursor: auto; }
 body.annotations-off [data-note] { outline: none; cursor: auto; }
+body.annotations-off .term { text-decoration: none !important; }
 body.annotations-off .notes, body.annotations-off .pop { display: none !important; }
 
 /* Notes: a list under the page, or a margin column beside it on wide screens. */

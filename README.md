@@ -12,6 +12,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 |---|---|
 | `index.html` | The way in: sends the browser straight to the cover, `pages/p001.html`. The printed Contents is `pages/p005.html`. |
 | `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
+| `annotations/` | Longer write-ups that a marked phrase links to, one HTML page each, such as `cognitive-economy.html`. Styled by `css/article.css`. |
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
 | `css/dissertation.css` | The printed page: letter-size sheet, margins, Computer Modern type, headings, maths, tables. |
 | `css/reader.css` | The desk around the page: page-turn arrows, highlight marks, notes, pop-ups, right-click menu, the line under the page. |
@@ -104,10 +105,29 @@ and add the note to the `<section class="notes">` at the bottom of the same file
 </aside>
 ```
 
+To have the phrase also open a longer write-up when clicked, point its `href` at the
+write-up page and name the note with `data-note` (the cover does this for "cognitive economy"):
+
+```html
+<a class="term" href="../annotations/cognitive-economy.html" data-note="n-cognitive-economy">COGNITIVE ECONOMY</a>
+```
+
+Hovering then shows the note and clicking goes to the page. On a touch screen the first tap
+shows the note and a second tap follows the link. Put a link to the write-up in the note too
+(`<p class="see">`), so it's one tap from the pop-up.
+
 For a figure, table or equation, put `data-note="n-name"` on the element instead.
 The reader numbers the notes, shows each as a pop-up on hover, tap or keyboard focus, and
 lines them up in the margin on wide screens (a list under the page on narrow ones).
 The browser console warns about a mark with no note, or a note with no mark.
+
+### Trying mark colours
+
+Marked phrases are shaded amber. To try another look, add `?marks=` and one of `teal`, `blue`,
+`green` or `underline` to a page's address, for example
+`pages/p001.html?marks=teal`. The choice is remembered across pages in that browser, and
+`?marks=amber` goes back. The colours are the `body[data-marks=…]` rules in `css/reader.css`;
+add or change one there and in `MARK_LOOKS` in `js/reader.js`.
 
 ## Keeping a page to one sheet
 

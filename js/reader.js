@@ -87,7 +87,7 @@ function collectNotes() {
   const anchors = [...sheet.querySelectorAll('a.term[href^="#"], [data-note]')];
   let n = 0;
   for (const a of anchors) {
-    const id = a.matches('a.term') ? decodeURIComponent(a.getAttribute('href').slice(1)) : a.dataset.note;
+    const id = a.dataset.note || decodeURIComponent(a.getAttribute('href').slice(1));
     const aside = document.getElementById(id);
     if (!aside || !aside.matches('.note')) {
       console.warn(`Note "${id}" is marked on the page but there is no <aside class="note" id="${id}">.`, a);
@@ -106,9 +106,17 @@ function collectNotes() {
     a.addEventListener('mouseleave', hideSoon);
     a.addEventListener('focus', () => showPop(id, a));
     a.addEventListener('blur', hideSoon);
+    // A term whose href is another page (not "#note") shows its note on hover and
+    // goes to that page on click. On a touch screen the first tap shows the note
+    // and a second tap follows the link.
+    const goes = a.matches('a[href]') && !a.getAttribute('href').startsWith('#');
     a.addEventListener('click', (e) => {
+      if (!annotationsOn()) { e.preventDefault(); return; }
+      if (goes) {
+        if (matchMedia('(hover: hover)').matches || (pop.dataset.for === id && !pop.hidden)) return;
+        e.preventDefault(); showPop(id, a); return;
+      }
       e.preventDefault();
-      if (!annotationsOn()) return;
       // A mouse already opened it on hover or focus; a tap toggles it.
       if (pop.dataset.for === id && !pop.hidden && !matchMedia('(hover: hover)').matches) { hidePop(); return; }
       showPop(id, a);
@@ -242,6 +250,21 @@ function setAnnotations(on, remember = true) {
 function savedAnnotations() {
   try { return localStorage.getItem(ANN_KEY) !== 'off'; } catch { return true; }
 }
+
+/* ---------- trying out mark colours ---------- */
+// Add ?marks=teal (or amber, blue, green, underline) to a page's address to try a
+// different look for marked phrases; it's remembered across pages in this browser.
+// ?marks=amber goes back to the default. The looks are the body[data-marks] rules
+// in css/reader.css.
+const MARK_KEY = 'finton-marks';
+const MARK_LOOKS = ['amber', 'teal', 'blue', 'green', 'underline'];
+function markLook() {
+  const asked = new URLSearchParams(location.search).get('marks');
+  if (MARK_LOOKS.includes(asked)) { try { localStorage.setItem(MARK_KEY, asked); } catch { /* not remembered */ } return asked; }
+  try { const saved = localStorage.getItem(MARK_KEY); if (MARK_LOOKS.includes(saved)) return saved; } catch { /* storage blocked */ }
+  return 'amber';
+}
+body.dataset.marks = markLook();
 
 /* ---------- right-click menu ---------- */
 // Replaces the browser's own menu with one entry, "Show annotations" (a tick
