@@ -157,7 +157,7 @@ function loadWriteup(url) {
     }).then((text) => {
       const doc = new DOMParser().parseFromString(text, 'text/html');
       const base = new URL(url);
-      return [...doc.querySelectorAll('.writeup > section')].map((sec) => {
+      return [...doc.querySelectorAll('.writeup > section:not([data-tab="no"])')].map((sec) => {
         const h = sec.querySelector('h2');
         const nodes = [...sec.childNodes].filter((n) => n !== h).map((n) => document.importNode(n, true));
         // Keep the write-up's own relative links pointing where they did there.
@@ -361,17 +361,18 @@ function savedAnnotations() {
 }
 
 /* ---------- trying out mark colours ---------- */
-// Marked phrases are the site's link blue. Add ?marks=bright (the browsers' own link
-// blue), teal, green or amber to a page's address to try a different colour; it's
-// remembered across pages in this browser. ?marks=blue goes back to the default. The looks are the body[data-marks] rules
+// Marked phrases are the browsers' own link blue (#0000ee). Add ?marks=site (the
+// darker blue of the site's links), teal, green or amber to a page's address to try a
+// different colour; it's remembered across pages in this browser. ?marks=bright goes
+// back to the default. The looks are the body[data-marks] rules
 // in css/reader.css.
 const MARK_KEY = 'finton-marks';
-const MARK_LOOKS = ['blue', 'bright', 'teal', 'green', 'amber'];
+const MARK_LOOKS = ['bright', 'site', 'teal', 'green', 'amber'];
 function markLook() {
   const asked = new URLSearchParams(location.search).get('marks');
   if (MARK_LOOKS.includes(asked)) { try { localStorage.setItem(MARK_KEY, asked); } catch { /* not remembered */ } return asked; }
   try { const saved = localStorage.getItem(MARK_KEY); if (MARK_LOOKS.includes(saved)) return saved; } catch { /* storage blocked */ }
-  return 'blue';
+  return 'bright';
 }
 body.dataset.marks = markLook();
 
