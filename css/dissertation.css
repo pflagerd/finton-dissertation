@@ -142,7 +142,8 @@ body.annotations-off .sheet a.xref:hover { background: none; }
 .sheet figure.pdf .figcaption { text-align: center; margin: 6pt 0; line-height: var(--line); }
 
 /* Write-up pages (pages/w*.html), after the dissertation: the same sheet and type,
-   single spaced and ragged right, and as long as they need to be. */
+   single spaced and ragged right. reader.js deals each write-up onto as many
+   11-inch pages (div.wpage) as it needs and shows one at a time. */
 .sheet.writeup { padding-bottom: 72pt; text-align: left; line-height: 1.45; }
 .sheet.writeup h1 { font-size: 20.74pt; line-height: 1.2; margin: 0 0 8pt; }
 .sheet.writeup .byline { color: #555; font-size: 0.92em; margin: 0 0 18pt; text-indent: 0; }
@@ -152,4 +153,8 @@ body.annotations-off .sheet a.xref:hover { background: none; }
 .sheet.writeup ul, .sheet.writeup ol { margin: 0 0 8pt; padding-left: 20pt; }
 .sheet.writeup li { margin: 0 0 5pt; padding-left: 0; }
 .sheet.writeup a { color: #0b57a4; overflow-wrap: anywhere; }
+.sheet.writeup .wpage { display: flow-root; }
+.sheet.writeup .wpage[hidden] { display: none; }
+.sheet.writeup.paging > * { visibility: hidden; }  /* until the pages are made */
+@media print { .sheet.writeup .wpage[hidden] { display: flow-root; } }
 .sheet.writeup .unverified { background: #fff3c4; padding: 0 2pt; border-radius: 2pt; }

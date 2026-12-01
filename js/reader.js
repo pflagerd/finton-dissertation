@@ -25,25 +25,40 @@ const CHEVRON = {
   prev: '<path d="M38 6 L10 48 L38 90"/>',
   next: '<path d="M10 6 L38 48 L10 90"/>',
 };
+const turns = {};
 function arrows() {
-  const made = [];
-  for (const [dir, p] of [['prev', pages[index - 1]], ['next', pages[index + 1]]]) {
-    if (!p) continue;
-    const a = document.createElement('a');
-    a.className = `turn turn-${dir}`;
-    a.href = p.file;
-    a.setAttribute('aria-label', dir === 'prev' ? 'Previous page' : 'Next page');
-    a.innerHTML = `<svg viewBox="0 0 48 96" width="48" height="96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CHEVRON[dir]}</svg>`;
-    body.append(a);
-    made.push(a);
+  for (const dir of ['prev', 'next']) {
+    const href = turnHref(dir);
+    let a = turns[dir];
+    if (!href) { if (a) { a.remove(); delete turns[dir]; } continue; }
+    if (!a) {
+      a = turns[dir] = document.createElement('a');
+      a.className = `turn turn-${dir}`;
+      a.setAttribute('aria-label', dir === 'prev' ? 'Previous page' : 'Next page');
+      a.innerHTML = `<svg viewBox="0 0 48 96" width="48" height="96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CHEVRON[dir]}</svg>`;
+      if (dir === 'prev' && turns.next) turns.next.before(a); else body.append(a);
+    }
+    a.setAttribute('href', href);
   }
+}
+// Where each arrow goes: the next or previous page of this write-up if there is one,
+// otherwise the next or previous file. Going back into a write-up lands on its last page.
+function turnHref(dir) {
+  if (parts.length) {
+    if (dir === 'prev' && part > 0) return `#page-${part}`;
+    if (dir === 'next' && part < parts.length - 1) return `#page-${part + 2}`;
+  }
+  const p = pages[index + (dir === 'prev' ? -1 : 1)];
+  if (!p) return null;
+  return p.file + (dir === 'prev' && p.writeup ? '#page-last' : '');
+}
+function prefetchNext() {
   const next = pages[index + 1];
   if (next) {
     const link = document.createElement('link');
     link.rel = 'prefetch'; link.href = next.file;
     document.head.append(link);
   }
-  return made;
 }
 
 // Keep each arrow's strip in the space beside the sheet, as tall as the sheet,
@@ -61,20 +76,137 @@ function placeArrows() {
   document.documentElement.style.setProperty('--turn-next-w', `${rw}px`);
 }
 
-function go(p) { if (p) location.href = p.file; }
+function go(dir) { const href = turnHref(dir); if (href) location.assign(new URL(href, location.href).href); }
 
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable], .pop')) {
     if (e.key === 'Escape') hidePop();
     return;
   }
-  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (e.key === 'ArrowLeft' || atTop()) go(pages[index - 1]); }
-  else if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (e.key === 'ArrowRight' || atBottom()) go(pages[index + 1]); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (e.key === 'ArrowLeft' || atTop()) go('prev'); }
+  else if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (e.key === 'ArrowRight' || atBottom()) go('next'); }
   else if (e.key === 'Escape') { hidePop(); closeMenu(); }
   else if ((e.key === 'a' || e.key === 'A') && !e.shiftKey) setAnnotations(!annotationsOn());
 });
 const atTop = () => scrollY <= 0;
 const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+
+/* ---------- write-ups on dissertation-size pages ---------- */
+// A write-up stays one HTML file, so its pop-up tabs and #anchors keep working and it
+// is edited as one page. Once the fonts have loaded, its blocks (headings, paragraphs,
+// list items) are dealt out onto pages the size of the dissertation's sheet, with the
+// same margins, and one page is shown at a time. A section or list that runs over
+// carries on overleaf; a heading never ends a page. #page-2 in the address shows the
+// second page and #page-last the last; any other #id shows the page holding it.
+const isWriteup = sheet.classList.contains('writeup');
+let parts = [], part = 0, fileLabel = null;
+
+function paginate() {
+  const cs = getComputedStyle(sheet);
+  const room = PAGE_PX - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+  // The blocks in reading order, each with the containers it sits in (a section, a list).
+  const units = [];
+  const walk = (el, path) => {
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType === 3 && !n.textContent.trim()) continue;
+      if (n.nodeType === 8) continue;
+      if (n.nodeType === 1 && (n.tagName === 'SECTION' || n.tagName === 'UL' || n.tagName === 'OL')) walk(n, [...path, n]);
+      else units.push({ node: n, path });
+    }
+  };
+  walk(sheet, []);
+  const containers = new Set(units.flatMap((u) => u.path));
+  containers.forEach((c) => c.replaceChildren());
+  sheet.replaceChildren();
+
+  const used = new Set();      // containers already on an earlier page
+  const placed = new Map();    // an ordered list's items placed so far
+  let page, here, onPage;      // here: container -> its copy on this page
+  const newPage = () => {
+    page = document.createElement('div');
+    page.className = 'wpage';
+    sheet.append(page);
+    here = new Map(); onPage = [];
+  };
+  const put = (u) => {
+    let parent = page;
+    for (const c of u.path) {
+      let copy = here.get(c);
+      if (!copy) {
+        if (!used.has(c)) { copy = c; used.add(c); }
+        else {
+          copy = c.cloneNode(false);
+          copy.removeAttribute('id');
+          copy.setAttribute('data-cont', '');
+          if (c.tagName === 'OL') copy.start = (c.start || 1) + (placed.get(c) || 0);
+        }
+        here.set(c, copy);
+        parent.append(copy);
+      }
+      parent = copy;
+    }
+    parent.append(u.node);
+    const list = u.path[u.path.length - 1];
+    if (list && list.tagName === 'OL' && u.node.tagName === 'LI') placed.set(list, (placed.get(list) || 0) + 1);
+    onPage.push(u);
+  };
+  const take = (u) => { // undo put(u), the last block on this page
+    const parent = u.node.parentNode;
+    u.node.remove();
+    const list = u.path[u.path.length - 1];
+    if (list && list.tagName === 'OL' && u.node.tagName === 'LI') placed.set(list, placed.get(list) - 1);
+    for (let el = parent, i = u.path.length - 1; el !== page && !el.hasChildNodes(); i--) {
+      const up = el.parentNode;
+      el.remove();
+      here.delete(u.path[i]);
+      if (el === u.path[i]) used.delete(u.path[i]);
+      el = up;
+    }
+    onPage.pop();
+  };
+  const isHeading = (n) => n.nodeType === 1 && /^H[1-6]$/.test(n.tagName);
+  newPage();
+  for (const u of units) {
+    put(u);
+    if (page.offsetHeight <= room || onPage.length === 1) continue;
+    take(u);
+    const carry = [];
+    while (onPage.length > 1 && isHeading(onPage[onPage.length - 1].node)) {
+      const h = onPage[onPage.length - 1]; take(h); carry.unshift(h);
+    }
+    newPage();
+    carry.forEach(put);
+    put(u);
+  }
+  parts = [...sheet.querySelectorAll(':scope > .wpage')];
+}
+
+function showPart(n, scroll) {
+  part = Math.max(0, Math.min(parts.length - 1, n));
+  parts.forEach((p, i) => { p.hidden = i !== part; });
+  if (fileLabel) fileLabel.textContent = fileLabel.dataset.name + (parts.length > 1 ? ` (${part + 1} of ${parts.length})` : '');
+  arrows();
+  if (scroll) {
+    const el = hashTarget();
+    if (el) el.scrollIntoView({ block: 'start' }); else scrollTo(0, 0);
+  }
+}
+function hashTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  return (id && !/^page-/.test(id) && document.getElementById(id)) || null;
+}
+function partFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const m = /^page-(\d+|last)$/.exec(id);
+  if (m) return m[1] === 'last' ? parts.length - 1 : Number(m[1]) - 1;
+  const el = hashTarget();
+  const i = el ? parts.findIndex((p) => p.contains(el)) : -1;
+  return i < 0 ? (id ? part : 0) : i;
+}
+if (isWriteup) {
+  sheet.classList.add('paging');
+  addEventListener('hashchange', () => { if (parts.length) showPart(partFromHash(), true); });
+}
 
 /* ---------- fit the sheet to small screens ---------- */
 function fit() {
@@ -330,7 +462,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------- warn when an edit has overfilled the page ---------- */
 function checkFit() {
-  if (sheet.classList.contains('writeup')) return; // write-ups run as long as they need
+  if (isWriteup) return; // write-ups are dealt onto as many pages as they need
   const f = Number(sheet.style.getPropertyValue('--fit')) || 1;
   const tall = sheet.getBoundingClientRect().height / f;
   const over = tall > PAGE_PX + 1;
@@ -351,7 +483,7 @@ function footLine() {
   foot.className = 'pagefoot';
   const b = document.createElement('span'); b.className = 'branch'; b.textContent = `branch: ${branch}`;
   showRevision(b);
-  const f = document.createElement('span'); f.className = 'pagefile'; f.textContent = `pages/${name}`;
+  const f = fileLabel = document.createElement('span'); f.className = 'pagefile'; f.dataset.name = f.textContent = `pages/${name}`;
   annButton = document.createElement('button');
   annButton.type = 'button'; annButton.className = 'ann-icon'; annButton.innerHTML = NOTE_ICON;
   annButton.addEventListener('click', () => setAnnotations(!annotationsOn()));
@@ -477,6 +609,7 @@ addEventListener('blur', closeMenu);
 
 /* ---------- start ---------- */
 arrows();
+prefetchNext();
 footLine();
 body.append(pop, menu);
 setAnnotations(savedAnnotations(), false);
@@ -486,7 +619,15 @@ const relayout = () => { fit(); placeArrows(); checkFit(); };
 placeArrows();
 // Pictures loading or an overfull page change the sheet's height: keep the arrows centred on it.
 if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(sheet);
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  if (isWriteup) { // measure at full size, then show the page the address asks for
+    sheet.style.setProperty('--fit', '1');
+    paginate();
+    showPart(partFromHash(), Boolean(location.hash));
+    sheet.classList.remove('paging');
+  }
+  relayout();
+});
 addEventListener('resize', () => { hidePop(); closeMenu(); relayout(); });
 if (location.hash) {
   const id = location.hash.slice(1);

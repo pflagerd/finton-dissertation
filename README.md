@@ -160,6 +160,17 @@ A write-up page has `<body data-writeup="N">` and `<main class="sheet writeup">`
 so the arrows include it. The pop-up reads the write-up page when it opens, so this needs
 the site served over HTTP, as the pages already do.
 
+Each write-up stays one file however long it gets: write it top to bottom and don't break it
+into pages yourself. When it opens, `js/reader.js` deals its headings, paragraphs and list
+items onto pages the size of the dissertation's sheet (8.5 × 11 inches, same margins) and
+shows one at a time, so the arrows, the hover strips and the arrow keys turn through it like
+any other page. A section or list that runs over carries on overleaf, and a heading never ends
+a page. The name under the sheet says which page you're on, such as
+`pages/w01-cognitive-economy.html (2 of 10)`. In the address, `#page-2` opens the second page
+and `#page-last` the last (the left arrow from the next write-up uses it); any other `#id`,
+such as `#ce-summary` or a context section's id, opens the page that holds it, so links into a
+write-up need no page numbers. Printing a write-up prints all of it.
+
 ### A tab for a different sense (context tabs)
 
 Where a term means something specifically different, add a hash naming a context section of
