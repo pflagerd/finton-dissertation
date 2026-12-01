@@ -1,5 +1,6 @@
 /* reader.css: everything around the printed page. The page itself is in
-   dissertation.css; this file is the desk, the page-turn arrows and the notes. */
+   dissertation.css; this file is the desk, the page-turn arrows, the marks and
+   their pop-ups, the right-click menu and the line under the page. */
 
 :root {
   color-scheme: light dark;
@@ -10,8 +11,6 @@
   --edge: light-dark(#bfbab0, #3a3e48);
   --card: light-dark(#ffffff, #1b1e24);
   --ink: light-dark(#1d2026, #e9eaee);
-  --mark: rgba(255, 207, 51, 0.38);     /* highlighter on the page; the page is always white */
-  --mark-on: rgba(255, 207, 51, 0.8);
   --tab: #e8b400;
   --link: light-dark(#0b57a4, #8cc4ff);
   --ui: system-ui, -apple-system, "Segoe UI", "Noto Sans", Ubuntu, sans-serif;
@@ -99,74 +98,77 @@ body.annotations-off .ann-icon:hover, body.annotations-off .ann-icon:focus-visib
 .ctxitem[aria-checked="true"] .tick::before { content: "✓"; }
 .ctxitem kbd { font: 12px var(--ui); color: var(--muted); }
 
-/* Marked phrases. A background highlight doesn't change line breaks. */
-.term { color: inherit; text-decoration: none; background: var(--mark); border-radius: 1.5px; cursor: help; }
-.term:hover, .term.on { background: var(--mark-on); }
+/* Marked phrases: coloured text (the page is always white, so these are fixed
+   colours). A colour change never moves line breaks. */
+:root { --mark-ink: #00796b; --mark-ink-on: #004d40; }
+.term { color: var(--mark-ink); text-decoration: none; cursor: help; }
+.term:hover, .term.on { color: var(--mark-ink-on); text-decoration: underline 1.5px; text-underline-offset: 0.16em; }
 [data-note]:not(.term) { cursor: help; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 4px; }
 [data-note]:not(.term):hover, [data-note]:not(.term).on { outline-color: var(--tab); }
-/* A marked phrase that also links to a write-up page: a pointer, not a question mark. */
+/* A marked phrase that also opens a write-up page: a pointer, not a question mark. */
 a.term[href]:not([href^="#"]) { cursor: pointer; }
 
 /* Mark colours to try, picked with ?marks=… in a page's address (reader.js).
-   teal is the default (amber without reader.js); underline leaves the text unshaded. */
-body[data-marks="teal"]  { --mark: rgba(0, 150, 136, 0.24); --mark-on: rgba(0, 150, 136, 0.5); }
-body[data-marks="blue"]  { --mark: rgba(30, 120, 230, 0.2);  --mark-on: rgba(30, 120, 230, 0.42); }
-body[data-marks="green"] { --mark: rgba(70, 175, 60, 0.26);  --mark-on: rgba(70, 175, 60, 0.52); }
-body[data-marks="underline"] .term {
-  background: none; text-decoration: underline 2.5px var(--tab); text-underline-offset: 0.18em;
-}
-body[data-marks="underline"] .term:hover, body[data-marks="underline"] .term.on { background: var(--mark); }
-/* Annotations off (right-click menu, or the A key): the marks, notes and pop-ups go. */
-body.annotations-off .term { background: none; cursor: auto; }
+   teal is the default. */
+body[data-marks="amber"] { --mark-ink: #a15c00; --mark-ink-on: #6d3d00; }
+body[data-marks="blue"]  { --mark-ink: #0b57a4; --mark-ink-on: #063a70; }
+body[data-marks="green"] { --mark-ink: #2e7d32; --mark-ink-on: #1b5e20; }
+/* Annotations off (right-click menu, the A key, or the icon): marks and pop-ups go. */
+body.annotations-off .term { color: inherit; cursor: auto; text-decoration: none !important; }
 body.annotations-off [data-note] { outline: none; cursor: auto; }
-body.annotations-off .term { text-decoration: none !important; }
-body.annotations-off .notes, body.annotations-off .pop { display: none !important; }
+body.annotations-off .pop { display: none !important; }
 
-/* Notes: a list under the page, or a margin column beside it on wide screens. */
-.notes { width: min(8.5in, calc(100vw - 32px)); }
-.notes:empty, .notes:not(:has(.note)) { display: none; }
-.note {
-  background: var(--card); color: var(--ink); border: 1px solid var(--edge); border-radius: 10px;
-  padding: 12px 14px; margin: 0 0 12px; font-size: 14.5px; line-height: 1.45;
-}
-.note.on { border-color: var(--tab); box-shadow: 0 0 0 2px var(--tab); }
-.note h3 { margin: 0 0 6px; font-size: 15.5px; line-height: 1.25; }
-.note h3 .n {
-  display: inline-block; min-width: 20px; height: 20px; margin-right: 7px; border-radius: 10px;
-  background: var(--tab); color: #1d2026; font-size: 12px; line-height: 20px; text-align: center;
-}
-.note p { margin: 0 0 8px; }
-.note ul { margin: 0 0 8px; padding-left: 18px; }
-.note li { margin: 3px 0; font-size: 13.5px; }
-.note a { color: var(--link); overflow-wrap: anywhere; }
-.note .see { color: var(--muted); font-size: 13.5px; margin: 0; }
-.note var { font-family: "CMU Serif", serif; font-size: 1.1em; }
+/* Short notes (<aside class="note">) are kept in the page only as pop-up text,
+   never shown on the page. */
+.notes { display: none; }
 
-@media (min-width: 1360px) {
-  /* The column gap leaves room for the right-hand arrow between page and notes. */
-  body { grid-template-columns: 8.5in 300px; justify-content: center; align-items: start; column-gap: 120px; }
-  .notes { position: relative; width: 300px; align-self: stretch; grid-column: 2; grid-row: 1 / span 2; }
-  .notes .note { position: absolute; left: 0; right: 0; }
-}
-
-/* Popover shown when hovering or tapping a marked phrase */
+/* Pop-up shown when hovering or tapping a marked phrase */
 .pop {
-  position: absolute; z-index: 40; width: min(340px, calc(100vw - 24px));
+  position: absolute; z-index: 40; width: min(340px, calc(100vw - 24px)); box-sizing: border-box;
   background: var(--card); color: var(--ink); border: 1px solid var(--edge); border-radius: 10px;
   padding: 12px 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); font: 14.5px/1.45 var(--ui);
 }
 .pop[hidden] { display: none; }
 .pop h3 { margin: 0 0 6px; font-size: 15.5px; }
 .pop p { margin: 0 0 8px; }
-.pop ul { margin: 0 0 8px; padding-left: 18px; }
+.pop ul, .pop ol { margin: 0 0 8px; padding-left: 20px; }
 .pop li { margin: 3px 0; font-size: 13.5px; }
 .pop a { color: var(--link); overflow-wrap: anywhere; }
 .pop .see { color: var(--muted); font-size: 13.5px; margin: 0; }
-.pop .n { display: none; }
+.pop .pop-wait { color: var(--muted); margin: 0; }
+.pop .unverified { background: light-dark(#fff3c4, #4a3d10); padding: 0 3px; border-radius: 3px; }
+
+/* Tabbed pop-up for a write-up: one tab per section, names cut short with "…". */
+.pop.tabbed { width: min(640px, calc(100vw - 24px)); padding: 0; }
+.pop .tabs {
+  display: flex; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid var(--edge);
+  background: light-dark(#f1efe9, #15171c); border-radius: 10px 10px 0 0;
+}
+.pop .tab, .pop .tabfull {
+  font: 13px/1.3 var(--ui); padding: 6px 8px; border: 1px solid transparent; border-bottom: 0;
+  border-radius: 6px 6px 0 0; white-space: nowrap; color: var(--muted); background: none;
+}
+.pop .tab {
+  flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: -1px;
+}
+.pop .tab:hover { color: var(--ink); }
+.pop .tab[aria-selected="true"], .pop .tabfull.selected {
+  color: var(--ink); background: var(--card); border-color: var(--edge); font-weight: 600;
+}
+.pop .tab:focus-visible { outline: 2px solid var(--tab); outline-offset: -2px; }
+/* The whole name of a cut-short tab, laid over it while it's pointed at. */
+.pop .tabfull {
+  position: absolute; z-index: 1; box-sizing: border-box; pointer-events: none;
+  background: var(--card); color: var(--ink); border-color: var(--edge);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.pop .tabfull[hidden] { display: none; }
+.pop .tabpanel { padding: 12px 14px; max-height: min(50vh, 420px); overflow: auto; }
+.pop .tabpanel:focus-visible { outline: 2px solid var(--tab); outline-offset: -2px; }
 
 @media print {
   body { display: block; background: none; padding: 0; }
   .turn, .notes, .pop, .pagefoot, .ctxmenu { display: none !important; }
-  .term { background: none; }
+  .term { color: inherit; }
 }
-@media (prefers-reduced-motion: no-preference) { .term, .note { transition: background 0.15s, box-shadow 0.15s; } }
+@media (prefers-reduced-motion: no-preference) { .term { transition: color 0.15s; } }

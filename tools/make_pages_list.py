@@ -1,7 +1,8 @@
 """Rebuild js/pages.js (the page list the reader and contents use) from pages/*.html.
 
 Run it after adding or removing page files:  python3 tools/make_pages_list.py
-It reads each page's data-pdf-page / data-printed-page and its section headings.
+It reads each page's data-pdf-page / data-printed-page and its section headings, then
+adds the write-up pages (pages/w*.html, marked <body data-writeup="N">) after the last page.
 """
 import html, json, pathlib, re
 
@@ -17,6 +18,20 @@ for f in sorted((root / 'pages').glob('p*.html')):
         text = html.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
         heads.append({'level': int(level), 'id': hid, 'text': re.sub(r'\s+', ' ', text)})
     entries.append({'file': f.name, 'pdf': int(m.group(1)), 'printed': m.group(2), 'heads': heads})
+
+def headings(s):
+    heads = []
+    for level, hid, inner in re.findall(r'<h([1-3]) id="([^"]+)"[^>]*>(.*?)</h\1>', s, re.S):
+        text = html.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
+        heads.append({'level': int(level), 'id': hid, 'text': re.sub(r'\s+', ' ', text)})
+    return heads
+
+for f in sorted((root / 'pages').glob('w*.html')):
+    s = f.read_text(encoding='utf-8')
+    m = re.search(r'<body data-writeup="(\d+)"', s)
+    if not m:
+        print('skipped (no data-writeup):', f.name); continue
+    entries.append({'file': f.name, 'pdf': None, 'printed': None, 'writeup': int(m.group(1)), 'heads': headings(s)})
 
 book = {
     'title': 'Cognitive Economy and the Role of Representation in On-Line Learning',

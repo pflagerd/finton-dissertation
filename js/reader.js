@@ -1,8 +1,8 @@
 // reader.js: page navigation and notes for one dissertation page.
 // Loaded by every page as <script type="module" src="../js/reader.js">.
 // It adds the page-turn arrows, turns pages with the arrow keys, scales the sheet to fit
-// small screens, and shows each <aside class="note"> as a pop-up on its marked
-// phrase and as a margin note beside the page. Right-clicking opens a small menu
+// small screens, and shows a pop-up on each marked phrase (tabbed, from its write-up
+// page, or from an <aside class="note">). Right-clicking opens a small menu
 // whose "Show annotations" switches all of that on and off.
 
 import { pages } from './pages.js';
@@ -10,9 +10,10 @@ import { branch } from './branch.js';
 
 const body = document.body;
 const sheet = document.querySelector('.sheet');
-const notesBox = document.querySelector('.notes');
 const here = Number(body.dataset.pdfPage);
-const index = pages.findIndex((p) => p.pdf === here);
+const fileName = decodeURIComponent(location.pathname.split('/').pop() || '');
+let index = pages.findIndex((p) => p.file === fileName);
+if (index < 0) index = pages.findIndex((p) => p.pdf === here);
 const PAGE_PX = 11 * 96; // CSS pixels in 11 inches
 
 /* ---------- page-turn arrows ---------- */
@@ -63,7 +64,10 @@ function placeArrows() {
 function go(p) { if (p) location.href = p.file; }
 
 document.addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable], .pop')) {
+    if (e.key === 'Escape') hidePop();
+    return;
+  }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (e.key === 'ArrowLeft' || atTop()) go(pages[index - 1]); }
   else if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (e.key === 'ArrowRight' || atBottom()) go(pages[index + 1]); }
   else if (e.key === 'Escape') { hidePop(); closeMenu(); }
@@ -81,114 +85,219 @@ function fit() {
   return f;
 }
 
-/* ---------- notes ---------- */
-const noteFor = new Map(); // aside id -> { aside, anchors[] }
-function collectNotes() {
-  const anchors = [...sheet.querySelectorAll('a.term[href^="#"], [data-note]')];
-  let n = 0;
+/* ---------- marked phrases and their pop-ups ---------- */
+// Two kinds of mark, both shown only as a pop-up (nothing is added to the page):
+//  - <a class="term" href="w01-name.html">: a phrase with a full write-up on one of the
+//    write-up pages after the dissertation. Its pop-up has tabs: one per <section> of
+//    the write-up, named by the section's <h2>, Summary first. Clicking the phrase
+//    opens the write-up page.
+//  - <a class="term" href="#n-name"> or data-note="n-name" on a figure: a short note
+//    kept in an <aside class="note" id="n-name"> in the page's notes section, which is
+//    never shown on the page itself, only in the pop-up.
+// On a touch screen the first tap shows the pop-up and a second tap follows the link.
+const marks = new Map(); // key -> { kind: 'writeup' | 'note', url | aside, anchors[] }
+function collectMarks() {
+  const anchors = [...sheet.querySelectorAll('a.term[href], [data-note]')];
   for (const a of anchors) {
-    const id = a.dataset.note || decodeURIComponent(a.getAttribute('href').slice(1));
-    const aside = document.getElementById(id);
-    if (!aside || !aside.matches('.note')) {
-      console.warn(`Note "${id}" is marked on the page but there is no <aside class="note" id="${id}">.`, a);
-      continue;
+    const href = a.getAttribute('href') || '';
+    let key, rec;
+    if (a.dataset.note || href.startsWith('#')) {
+      key = a.dataset.note || decodeURIComponent(href.slice(1));
+      const aside = document.getElementById(key);
+      if (!aside || !aside.matches('.note')) {
+        console.warn(`Note "${key}" is marked on the page but there is no <aside class="note" id="${key}">.`, a);
+        continue;
+      }
+      rec = marks.get(key) || { kind: 'note', aside, anchors: [] };
+    } else {
+      key = new URL(href, location.href).href.split('#')[0];
+      rec = marks.get(key) || { kind: 'writeup', url: key, anchors: [] };
     }
-    if (!noteFor.has(id)) {
-      noteFor.set(id, { aside, anchors: [] });
-      const h = aside.querySelector('h3');
-      if (h && !h.querySelector('.n')) h.insertAdjacentHTML('afterbegin', `<span class="n">${++n}</span>`);
-      aside.tabIndex = -1;
-    }
-    noteFor.get(id).anchors.push(a);
+    marks.set(key, rec);
+    rec.anchors.push(a);
     if (!a.matches('a')) { a.tabIndex = 0; a.setAttribute('role', 'button'); }
-    a.setAttribute('aria-describedby', id);
-    a.addEventListener('mouseenter', () => showSoon(id, a));
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.addEventListener('mouseenter', () => showSoon(key, a));
     a.addEventListener('mouseleave', hideSoon);
-    a.addEventListener('focus', () => showPop(id, a));
+    a.addEventListener('focus', () => showPop(key, a));
     a.addEventListener('blur', hideSoon);
-    // A term whose href is another page (not "#note") shows its note on hover and
-    // goes to that page on click. On a touch screen the first tap shows the note
-    // and a second tap follows the link.
-    const goes = a.matches('a[href]') && !a.getAttribute('href').startsWith('#');
+    const goes = rec.kind === 'writeup';
     a.addEventListener('click', (e) => {
       if (!annotationsOn()) { e.preventDefault(); return; }
+      const open = pop.dataset.for === key && !pop.hidden;
       if (goes) {
-        if (matchMedia('(hover: hover)').matches || (pop.dataset.for === id && !pop.hidden)) return;
-        e.preventDefault(); showPop(id, a); return;
+        if (matchMedia('(hover: hover)').matches || open) return; // follow the link
+        e.preventDefault(); showPop(key, a); return;
       }
       e.preventDefault();
-      // A mouse already opened it on hover or focus; a tap toggles it.
-      if (pop.dataset.for === id && !pop.hidden && !matchMedia('(hover: hover)').matches) { hidePop(); return; }
-      showPop(id, a);
-      if (wide()) aside.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (open && !matchMedia('(hover: hover)').matches) { hidePop(); return; }
+      showPop(key, a);
     });
     if (a.matches('[data-note]:not(a)')) a.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); }
     });
   }
-  for (const note of notesBox ? notesBox.querySelectorAll('.note') : []) {
-    if (!noteFor.has(note.id)) console.warn(`Note "${note.id}" is not marked anywhere on the page.`);
-    note.addEventListener('mouseenter', () => light(note.id, true));
-    note.addEventListener('mouseleave', () => light(note.id, false));
+  for (const note of document.querySelectorAll('.notes .note')) {
+    if (!marks.has(note.id)) console.warn(`Note "${note.id}" is not marked anywhere on the page.`);
   }
 }
 
-function light(id, on) {
-  const rec = noteFor.get(id);
-  if (!rec) return;
-  rec.aside.classList.toggle('on', on);
-  rec.anchors.forEach((a) => a.classList.toggle('on', on));
+function light(key, on) {
+  const rec = marks.get(key);
+  if (rec) rec.anchors.forEach((a) => a.classList.toggle('on', on));
 }
 
-const wide = () => matchMedia('(min-width: 1360px)').matches;
-
-// Beside the page: put each note level with its first marked phrase, pushing
-// later notes down so they never overlap.
-function placeMargin() {
-  if (!notesBox) return;
-  const items = [...noteFor.values()];
-  if (!wide()) { items.forEach(({ aside }) => { aside.style.top = ''; }); notesBox.style.minHeight = ''; return; }
-  const base = notesBox.getBoundingClientRect().top;
-  let floor = 0;
-  items
-    .map((r) => ({ ...r, y: r.anchors[0].getBoundingClientRect().top - base - 8 }))
-    .sort((a, b) => a.y - b.y)
-    .forEach((r) => {
-      const top = Math.max(r.y, floor);
-      r.aside.style.top = `${top}px`;
-      floor = top + r.aside.offsetHeight + 12;
-    });
-  notesBox.style.minHeight = `${floor}px`;
+// A write-up's tabs, read once per page from the write-up page itself.
+const writeups = new Map(); // url -> Promise<[{ name, nodes[] }]>
+function loadWriteup(url) {
+  if (!writeups.has(url)) {
+    writeups.set(url, fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+      return r.text();
+    }).then((text) => {
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+      const base = new URL(url);
+      return [...doc.querySelectorAll('.writeup > section')].map((sec) => {
+        const h = sec.querySelector('h2');
+        const nodes = [...sec.childNodes].filter((n) => n !== h).map((n) => document.importNode(n, true));
+        // Keep the write-up's own relative links pointing where they did there.
+        const holder = document.createElement('div'); holder.append(...nodes);
+        for (const l of holder.querySelectorAll('a[href]')) {
+          const raw = l.getAttribute('href');
+          if (!/^[a-z]+:|^#/i.test(raw)) l.setAttribute('href', new URL(raw, base).href);
+        }
+        return { name: (h ? h.textContent : 'Section').replace(/\s+/g, ' ').trim(), nodes: [...holder.childNodes] };
+      });
+    }));
+  }
+  return writeups.get(url);
 }
 
-/* ---------- popover ---------- */
+/* ---------- pop-up ---------- */
 const pop = document.createElement('div');
-pop.className = 'pop'; pop.hidden = true; pop.setAttribute('role', 'tooltip');
+pop.className = 'pop'; pop.hidden = true; pop.setAttribute('role', 'dialog');
 pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
 pop.addEventListener('mouseleave', hideSoon);
-let hideTimer = 0, showTimer = 0;
+pop.addEventListener('focusin', () => clearTimeout(hideTimer));
+pop.addEventListener('focusout', (e) => { if (!pop.contains(e.relatedTarget)) hideSoon(); });
+let hideTimer = 0, showTimer = 0, showing = 0;
 
-function showSoon(id, a) { clearTimeout(hideTimer); clearTimeout(showTimer); showTimer = setTimeout(() => showPop(id, a), 120); }
+function showSoon(key, a) { clearTimeout(hideTimer); clearTimeout(showTimer); showTimer = setTimeout(() => showPop(key, a), 120); }
 function hideSoon() { clearTimeout(showTimer); clearTimeout(hideTimer); hideTimer = setTimeout(hidePop, 250); }
 
-function showPop(id, a) {
+function showPop(key, a) {
   if (!annotationsOn()) return;
   clearTimeout(hideTimer);
-  const rec = noteFor.get(id);
+  const rec = marks.get(key);
   if (!rec) return;
-  for (const other of noteFor.keys()) if (other !== id) light(other, false);
-  pop.replaceChildren(...[...rec.aside.childNodes].map((n) => n.cloneNode(true)));
-  pop.dataset.for = id;
+  if (pop.dataset.for === key && !pop.hidden) return;
+  for (const other of marks.keys()) if (other !== key) light(other, false);
+  pop.dataset.for = key;
   pop.hidden = false;
-  light(id, true);
+  light(key, true);
+  const ticket = ++showing;
+  if (rec.kind === 'note') {
+    pop.classList.remove('tabbed');
+    pop.setAttribute('aria-label', 'Note');
+    pop.replaceChildren(...[...rec.aside.childNodes].map((n) => n.cloneNode(true)));
+    placePop(a);
+    return;
+  }
+  pop.classList.add('tabbed');
+  pop.setAttribute('aria-label', a.textContent.trim());
+  pop.replaceChildren(Object.assign(document.createElement('p'), { className: 'pop-wait', textContent: 'Loading…' }));
+  placePop(a);
+  loadWriteup(rec.url).then((tabs) => {
+    if (ticket !== showing || pop.hidden) return;
+    buildTabs(tabs, rec.url);
+    placePop(a);
+  }).catch((err) => {
+    if (ticket !== showing || pop.hidden) return;
+    console.warn(`Couldn't read the write-up ${rec.url}: ${err.message}`);
+    const p = document.createElement('p');
+    p.innerHTML = 'The write-up couldn’t be loaded here. <a></a>';
+    Object.assign(p.querySelector('a'), { href: rec.url, textContent: 'Open the write-up' });
+    pop.replaceChildren(p);
+    placePop(a);
+  });
+}
+
+function placePop(a) {
   const r = a.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
   const w = pop.offsetWidth;
-  const left = Math.max(12, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - w - 12));
+  const left = Math.max(12, Math.min(r.left + scrollX, scrollX + vw - w - 12));
   let top = r.bottom + scrollY + 6;
   if (r.bottom + pop.offsetHeight + 12 > innerHeight && r.top > pop.offsetHeight + 12) top = r.top + scrollY - pop.offsetHeight - 6;
   pop.style.left = `${left}px`;
   pop.style.top = `${top}px`;
 }
+
+// Tabs: Summary first, then one per section. A name too long for its tab ends in
+// "…"; pointing at it (or keyboard focus) lays the whole name over the tab, as wide
+// as it needs. The Summary tab ends with a link to the write-up page.
+function buildTabs(tabs, url) {
+  const list = document.createElement('div');
+  list.className = 'tabs'; list.setAttribute('role', 'tablist');
+  const panel = document.createElement('div');
+  panel.className = 'tabpanel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
+  const full = document.createElement('div');
+  full.className = 'tabfull'; full.hidden = true; full.setAttribute('aria-hidden', 'true');
+  const buttons = tabs.map((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab');
+    b.textContent = t.name; b.id = `pop-tab-${i}`;
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('mouseenter', () => showFull(b));
+    b.addEventListener('mouseleave', () => { full.hidden = true; });
+    b.addEventListener('focus', () => showFull(b));
+    b.addEventListener('blur', () => { full.hidden = true; });
+    return b;
+  });
+  list.append(...buttons);
+  list.addEventListener('keydown', (e) => {
+    const i = buttons.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = null;
+    if (e.key === 'ArrowRight') j = (i + 1) % buttons.length;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + buttons.length) % buttons.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = buttons.length - 1;
+    if (j === null) return;
+    e.preventDefault(); e.stopPropagation();
+    select(j); buttons[j].focus();
+  });
+  function select(i) {
+    buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', buttons[i].id);
+    panel.replaceChildren(...tabs[i].nodes.map((n) => n.cloneNode(true)));
+    if (i === 0) {
+      const p = document.createElement('p'); p.className = 'see';
+      p.append(Object.assign(document.createElement('a'), { href: url, textContent: 'Read the full write-up, with sources' }));
+      panel.append(p);
+    }
+    panel.scrollTop = 0;
+    if (!full.hidden) showFull(buttons[i]);
+  }
+  function showFull(b) {
+    if (b.scrollWidth <= b.clientWidth + 1) { full.hidden = true; return; }
+    full.textContent = b.textContent;
+    full.classList.toggle('selected', b.getAttribute('aria-selected') === 'true');
+    full.hidden = false;
+    const pr = pop.getBoundingClientRect(), br = b.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    let left = br.left - pr.left;
+    const w = Math.max(full.offsetWidth, br.width);
+    full.style.minWidth = `${br.width}px`;
+    if (pr.left + left + w > vw - 8) left = Math.max(8 - pr.left, vw - 8 - w - pr.left);
+    full.style.left = `${left}px`;
+    full.style.top = `${br.top - pr.top}px`;
+    full.style.height = `${br.height}px`;
+  }
+  pop.replaceChildren(list, panel, full);
+  select(0);
+}
+
 function hidePop() {
   if (pop.hidden) return;
   light(pop.dataset.for, false);
@@ -201,6 +310,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------- warn when an edit has overfilled the page ---------- */
 function checkFit() {
+  if (sheet.classList.contains('writeup')) return; // write-ups run as long as they need
   const f = Number(sheet.style.getPropertyValue('--fit')) || 1;
   const tall = sheet.getBoundingClientRect().height / f;
   const over = tall > PAGE_PX + 1;
@@ -229,8 +339,8 @@ function footLine() {
 }
 
 /* ---------- annotations on and off ---------- */
-// "Annotations" are everything added on top of the printed page: highlighted
-// terms, outlined figures, their pop-ups and notes, and the dotted underline on
+// "Annotations" are everything added on top of the printed page: coloured terms,
+// outlined figures, their pop-ups, and the dotted underline on
 // cross-reference links (the links still work). Off = body.annotations-off; the
 // markup stays in the page. The choice is remembered across pages in this browser.
 const ANN_KEY = 'finton-annotations';
@@ -244,7 +354,6 @@ function setAnnotations(on, remember = true) {
     annButton.title = on ? 'Annotations are on: click (or press A) to hide them' : 'Annotations are off: click (or press A) to show them';
   }
   if (!on) hidePop();
-  else requestAnimationFrame(placeMargin);
   if (remember) try { localStorage.setItem(ANN_KEY, on ? 'on' : 'off'); } catch { /* storage blocked: just not remembered */ }
 }
 function savedAnnotations() {
@@ -252,12 +361,12 @@ function savedAnnotations() {
 }
 
 /* ---------- trying out mark colours ---------- */
-// Marked phrases are teal. Add ?marks=amber (or blue, green, underline) to a page's
+// Marked phrases are teal text. Add ?marks=amber (or blue, green) to a page's
 // address to try a different look; it's remembered across pages in this browser.
 // ?marks=teal goes back to the default. The looks are the body[data-marks] rules
 // in css/reader.css.
 const MARK_KEY = 'finton-marks';
-const MARK_LOOKS = ['amber', 'teal', 'blue', 'green', 'underline'];
+const MARK_LOOKS = ['amber', 'teal', 'blue', 'green'];
 function markLook() {
   const asked = new URLSearchParams(location.search).get('marks');
   if (MARK_LOOKS.includes(asked)) { try { localStorage.setItem(MARK_KEY, asked); } catch { /* not remembered */ } return asked; }
@@ -311,9 +420,9 @@ arrows();
 footLine();
 body.append(pop, menu);
 setAnnotations(savedAnnotations(), false);
-collectNotes();
+collectMarks();
 fit();
-const relayout = () => { fit(); placeMargin(); placeArrows(); checkFit(); };
+const relayout = () => { fit(); placeArrows(); checkFit(); };
 placeArrows();
 // Pictures loading or an overfull page change the sheet's height: keep the arrows centred on it.
 if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(sheet);
@@ -321,5 +430,5 @@ if ('ResizeObserver' in window) new ResizeObserver(() => placeArrows()).observe(
 addEventListener('resize', () => { hidePop(); closeMenu(); relayout(); });
 if (location.hash) {
   const id = location.hash.slice(1);
-  if (noteFor.has(id) && annotationsOn()) requestAnimationFrame(() => showPop(id, noteFor.get(id).anchors[0]));
+  if (marks.has(id) && annotationsOn()) requestAnimationFrame(() => showPop(id, marks.get(id).anchors[0]));
 }

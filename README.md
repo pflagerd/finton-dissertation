@@ -11,12 +11,12 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | Path | What it is |
 |---|---|
 | `index.html` | The way in: sends the browser straight to the cover, `pages/p001.html`. The printed Contents is `pages/p005.html`. |
+| `pages/w01-cognitive-economy.html` … | Write-up pages, after the last page: one full write-up each, for a phrase marked in the text (see "Marking a phrase"). |
 | `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
-| `annotations/` | Longer write-ups that a marked phrase links to, one HTML page each, such as `cognitive-economy.html`. Styled by `css/article.css`. |
 | `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
 | `css/dissertation.css` | The printed page: letter-size sheet, margins, Computer Modern type, headings, maths, tables. |
-| `css/reader.css` | The desk around the page: page-turn arrows, highlight marks, notes, pop-ups, right-click menu, the line under the page. |
-| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, notes, the right-click menu and annotations switch, the line under the page, fit-to-screen, overfull-page warning. |
+| `css/reader.css` | The desk around the page: page-turn arrows, marked phrases, pop-ups and their tabs, right-click menu, the line under the page. |
+| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, marked phrases and their pop-ups, the right-click menu and annotations switch, the line under the page, fit-to-screen, overfull-page warning. |
 | `js/branch.js` | One line: the name of the Git branch, shown under every page. Change it on each branch. |
 | `js/pages.js` | ES module: the page list and section headings. Generated; see below. |
 | `fonts/` | CMU Serif and CMU Sans Serif (WOFF2), SIL Open Font License (`fonts/OFL.txt`). |
@@ -76,58 +76,69 @@ line. The code is `footLine` in `js/reader.js` and `.pagefoot` in `css/reader.cs
 
 Right-click anywhere on a page for a menu with one entry, **Show annotations**, ticked while
 they're on. Clicking it, clicking the icon under the page, or pressing **A** switches them.
-"Annotations" means everything added on top of the printed page: highlighted terms, outlined
-figures, their pop-ups and notes, and the dotted underline on cross-reference links (the links
+"Annotations" means everything added on top of the printed page: coloured terms, outlined
+figures, their pop-ups, and the dotted underline on cross-reference links (the links
 still work). The markup stays in the page either way; off just sets `class="annotations-off"`
 on `<body>`. They start on, and the choice is remembered across pages in that browser
 (`localStorage`). Shift+right-click gives the browser's own menu. The code is under
 "annotations on and off" and "right-click menu" in `js/reader.js`, and `.ctxmenu` in
 `css/reader.css`.
 
-## Adding a note
+## Marking a phrase
 
-In a page file, wrap the phrase:
+Nothing is ever added to the look of a dissertation page except the marked phrase's colour.
+What a mark says shows only in a pop-up, on hover, tap or keyboard focus.
+
+### With a full write-up (tabbed pop-up)
+
+Write-ups are their own pages after the dissertation's last page, so the right-hand arrow on
+page 265 leads to them: `pages/w01-cognitive-economy.html`, then `w02-…` and so on. In the
+dissertation page, link the phrase to its write-up:
+
+```html
+<a class="term" href="w01-cognitive-economy.html">COGNITIVE ECONOMY</a>
+```
+
+Hovering shows a pop-up with one tab per `<section>` of the write-up, each named by the
+section's `<h2>`; the first section is the **Summary** tab, which ends with a link to the full
+write-up. Clicking the phrase opens the write-up page. On a touch screen the first tap shows the
+pop-up and a second tap follows the link. A tab name too long for its tab ends in "…";
+pointing at it shows the whole name over the tab.
+
+A write-up page has `<body data-writeup="N">` and `<main class="sheet writeup">`, then an
+`<h1>`, and one `<section>` per tab, each starting with its `<h2>`. Copy
+`w01-cognitive-economy.html` to start a new one, then run `python3 tools/make_pages_list.py`
+so the arrows include it. The pop-up reads the write-up page when it opens, so this needs
+the site served over HTTP, as the pages already do.
+
+### With a short note
+
+For a few words only, wrap the phrase:
 
 ```html
 <a class="term" href="#n-value-function">action value function</a>
 ```
 
-and add the note to the `<section class="notes">` at the bottom of the same file:
+and put the note in the `<section class="notes">` at the bottom of the same file. It's never
+shown on the page, only in the pop-up:
 
 ```html
 <aside class="note" id="n-value-function">
   <h3>Action value function</h3>
   <p>Plain-words explanation. Any HTML works here: links, <var>Q</var>(<var>s, a</var>), lists, images.</p>
-  <ul class="links">
-    <li><a href="https://…">Source, and what it is</a></li>
-  </ul>
-  <p class="see"><a href="p026.html#table-2">See Table 2</a></p>
 </aside>
 ```
 
-To have the phrase also open a longer write-up when clicked, point its `href` at the
-write-up page and name the note with `data-note` (the cover does this for "cognitive economy"):
-
-```html
-<a class="term" href="../annotations/cognitive-economy.html" data-note="n-cognitive-economy">COGNITIVE ECONOMY</a>
-```
-
-Hovering then shows the note and clicking goes to the page. On a touch screen the first tap
-shows the note and a second tap follows the link. Put a link to the write-up in the note too
-(`<p class="see">`), so it's one tap from the pop-up.
-
 For a figure, table or equation, put `data-note="n-name"` on the element instead.
-The reader numbers the notes, shows each as a pop-up on hover, tap or keyboard focus, and
-lines them up in the margin on wide screens (a list under the page on narrow ones).
 The browser console warns about a mark with no note, or a note with no mark.
 
 ### Trying mark colours
 
-Marked phrases are shaded teal. To try another look, add `?marks=` and one of `amber`, `blue`,
-`green` or `underline` to a page's address, for example
-`pages/p001.html?marks=amber`. The choice is remembered across pages in that browser, and
-`?marks=teal` goes back. The colours are the `body[data-marks=…]` rules in `css/reader.css`;
-add or change one there and in `MARK_LOOKS` in `js/reader.js`.
+Marked phrases are teal text. To try another colour, add `?marks=` and one of `amber`, `blue`
+or `green` to a page's address, for example `pages/p001.html?marks=blue`. The choice is
+remembered across pages in that browser, and `?marks=teal` goes back. The colours are the
+`body[data-marks=…]` rules in `css/reader.css`; add or change one there and in `MARK_LOOKS`
+in `js/reader.js`.
 
 ## Keeping a page to one sheet
 
