@@ -106,10 +106,10 @@
 .sheet figure.pdf figcaption:first-child { margin: 0 0 6pt; }
 .sheet .anchor { display: block; height: 0; }
 /* bibliography: single spaced, hanging number. The numbers are right-aligned so that
-   [1], [12] and [61] all end 6pt before the entry's text, as LaTeX sets them; a wider
+   [1], [12] and [61] all end 10pt before the entry's text; a wider
    number reaches a little further left instead of into the author's name. */
 .sheet p.bib { text-indent: 0; padding-left: 24pt; position: relative; line-height: 18.4pt; margin: 8.4pt 0 0; text-align: justify; }
-.sheet p.bib .bib-n { position: absolute; left: auto; right: calc(100% - 18pt); white-space: nowrap; }
+.sheet p.bib .bib-n { position: absolute; left: auto; right: calc(100% - 14pt); white-space: nowrap; }
 .sheet p.bib.cont { margin-top: 0; }
 .sheet code { font-family: "CMU Typewriter Text", "Latin Modern Mono", monospace; font-size: 1em; }
 .sheet .sc { font-variant: small-caps; }
