@@ -884,12 +884,16 @@ def anchor_exists(tp, anchor):
 
 
 
+# Browser-tab titles. Change COVER_TITLE to change what the tab says when the site opens.
+COVER_TITLE = 'Cognitive Economy and the Role of Representation in On-Line Learning'
+TITLE_SUFFIX = 'Finton, Cognitive Economy (2002)'
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Finton, Cognitive Economy (2002)</title>
+<title>{title}</title>
 <link rel="stylesheet" href="../css/dissertation.css">
 <link rel="stylesheet" href="../css/reader.css">
 <script type="module" src="../js/reader.js"></script>
@@ -933,6 +937,8 @@ def one_sentence_per_line(block):
 def page_html(pg, blocks, sheetclass=''):
     printed = printed_of(pg)
     title = f'Page {printed}' if printed else ('Title page' if pg == 1 else 'Copyright page')
+    # The cover's browser tab shows the dissertation's own title; other pages keep 'Page N · Finton, ...'.
+    title = COVER_TITLE if pg == 1 else f'{title} · {TITLE_SUFFIX}'
     blocks = [b if b.startswith(('<ol class="toc', '<div class="titlepage')) else
               one_sentence_per_line(b) if not b.startswith('<ol') and not b.startswith('<ul') else
               '\n'.join(one_sentence_per_line(l) if l.startswith('  <li') else l for l in b.split('\n')) for b in blocks]
