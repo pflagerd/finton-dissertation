@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 210 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="223" data-printed-page="210">
+<main class="sheet">
+<div class="folio">210</div>
+
+<h3 id="sec-6-2-5"><span class="secno">6.2.5</span> Further Considerations</h3>
+
+<p class="noindent">The system presented here is a first application of the ideas worked out in previous chapters, and it makes several assumptions which do not hold for all reinforcement learning tasks.
+First, the active system explores its state-space at the ends of trials, which presupposes that the agent’s task is episodic.
+But we can often make a task episodic by choosing certain states as terminal states.
+A more serious limitation is that some real-world tasks cannot allow the controller to reset the system state at will (although this is no problem for any task which is solved through simulation).
+As discussed below, active investigations are only one way of gaining state profiles.
+The system also depends on the task not being too stochastic.
+Otherwise, a “surprising” criterion would need to be more sophisticated than the one presented here, taking into account trends and averages over very many instances.
+The decreasing learning rate used in the active investigations helps somewhat, since the learning rate 1<var>/</var><code>Updates</code>(<var>j, a</var>) causes the updated value to be the average of all the instances seen.
+This is important when the state-space regions are too coarse, since the action values may appear stochastic even in a deterministic task, simply because they really belong to different kinds of states which get updated together.</p>
+
+<p class="runs-on">I chose a nearest-neighbor partitioning of the state-space for several reasons: it allows the system to easily adapt its partitioning to regions with irregular shapes, the system may split regions by simply adding new prototype states, and when we need a representative state for a region in order to make a compatibility assessment, the prototype state is at the geometric center of its region in the state-space.
+One drawback is the difficulty of deciding which regions are neighbors when consolidating regions; the current system merges any two compatible regions without considering</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

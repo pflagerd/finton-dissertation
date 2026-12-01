@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 73 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="86" data-printed-page="73">
+<main class="sheet">
+<div class="folio">73</div>
+
+<p class="cont">McCallum’s UDM algorithm (McCallum, 1995) uses this strategy to split regions.
+The other approach, used by the G-algorithm and U-Tree, is to make provisional splits in a region, and make them permanent if there is a statistically-significant difference in expected reward for the sub-regions.
+In both approaches, we assume that the representation should distinguish states whenever any action has significantly different values for those states.</p>
+
+<p class="runs-on">The approach developed in this dissertation has a different aim: allowing the agent to make <em>sound decisions</em> at every state, under the assumption that some differences in action value are not relevant to the agent’s choices.
+The agent does not need the Markov property to hold everywhere in order to learn the best policy.
+It only needs to be able to predict the values of the states and to choose the correct policy at each state.
+Some action value differences will have no bearing on either the correct policy or the best expectation of reward from a state.
+In particular, if two states differ sharply on the value of an action which is not a preferred action for either state, that difference is irrelevant to learning the task.
+For example, suppose actions <var>a, b</var>, and <var>c</var> have values (1.0, -0.2, 0.3) for state <var>s</var><sub>1</sub>, and have values (0.99, 0.4, 0.3) for <var>s</var><sub>2</sub>.
+Is this grounds for splitting a region which contains <var>s</var><sub>1</sub> and <var>s</var><sub>2</sub>?
+No, because both states have the same preferred action (<var>a</var>), and nearly the same expected reward for taking that action.
+<em>The difference in value for action</em> <var>b</var> <em>may be statistically significant, but it has no bearing on the expected return seen by the agent,</em> because the agent would not choose that action from either state.
+The Markov criterion requires the representation to distinguish these states so that the agent can accurately predict the values of action <var>b</var>.
+This example shows that the Markov criterion sometimes leads us to make distinctions which are irrelevant to solving a particular task, because it does not take into consideration whether a</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

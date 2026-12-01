@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 126 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="139" data-printed-page="126">
+<main class="sheet">
+<div class="folio">126</div>
+
+<p class="cont">From our previous analysis, we know that <var>υ</var><sup><var>π</var></sup>(<var>s, a</var>) is the expectation of the immediate reward for taking action <var>a</var> from <var>s</var>, plus the value of the following state:</p>
+
+<div class="math" id="eq-24" style="margin: 9.3pt 0 0.0pt 130.0pt"><img src="../figures/p139-eq-24.svg" style="width: 313.3pt" alt="Xaaπ0 υπ(s, a) = 𝒫ss0 (ℛss0 + γV (s )) (24) s0"></div>
+
+<p class="noindent">As in <a class="xref" href="p046.html#chapter-2">Chapter 2</a>, <var class="cal">𝒫</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> represents the probability of arriving in state <var>s</var><sup>0</sup> as the result of taking action <var>a</var> from state <var>s</var>, and <var class="cal">ℛ</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> is the expectation of immediate reward for that transition.</p>
+
+<p>The one-step and whole-path approaches differ in their estimate of the value of the remainder of the episode, <var>V</var><sup><var>π</var></sup>(<var>s</var><sup>0</sup>).
+Under the whole-path assumption, this value is just the expectation, under the policy <var>π</var>, of the return from state <var>s</var><sup>0</sup> = <var>s</var><sub><var>t</var></sub><sub>+1</sub> :</p>
+
+<div class="math" style="margin: 8.6pt 0 10.0pt 168.7pt"><img src="../figures/p139-2.svg" style="width: 103.3pt" alt="V1π(s0) = Eπ{Rt+1}"></div>
+
+<p class="noindent">(With off-policy learning, this expression becomes more complicated because we need to weight the returns by their relative probabilities under the evaluation policy and the sampling policy.
+Sutton and Barto (1998, pp. 124-129) discuss this in detail).</p>
+
+<p>Under the one-step look-ahead assumption, we must define <var>V</var><sup><var>π</var></sup>(<var>s</var><sup>0</sup>) in terms of our system’s values at time <var>t</var> + 1.
+Therefore</p>
+
+<div class="math" style="margin: 10.0pt 0 0.0pt 138.0pt"><img src="../figures/p139-3.svg" style="width: 164.7pt" alt="X0π0 V0π(s0) = π(Ss0, a )υ0 (Ss0, a ) a0"></div>
+
+<p class="noindent">where <var>S</var><sub><var>s</var></sub><sub>0</sub> is the partition region which covers state <var>s</var><sup>0</sup>.
+Substituting these state values back into <a class="xref" href="#eq-24">Equation 24</a> yields the following pair of equations:</p>
+
+<div class="math" id="eq-25" style="margin: 9.3pt 0 0.0pt 80.0pt"><span id="eq-26" class="anchor"></span><img src="../figures/p139-eq-25.svg" style="width: 363.3pt" alt="Xaa υπ1(s, a) = 𝒫ss0 (ℛss0 + γEπ{Rt+1}) (25) s0 ! Xaa0π0 X υπ0(s, a) = 𝒫ss0 ℛss0 + γ π(Ss0, a )υ0 (Ss0, a ) (26) s0a0"></div>
+
+<p class="runs-on noindent">Thus we can find the values for each state-action pair (<var>s, a</var>) either by means of the actual returns under a particular policy, or by solving a system of equations involving</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

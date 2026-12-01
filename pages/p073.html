@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 60 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="73" data-printed-page="60">
+<main class="sheet">
+<div class="folio">60</div>
+
+<p class="cont">where <var>β</var> is a learning rate, 0 <var>&lt; β &lt;</var> 1.
+The reason that we do not eliminate all the error at once (by setting <var>β</var> = 1) is that usually there is no single value function which will eliminate all the error for all the states in the region.
+Therefore, we try to find the best balance by iteratively taking a small step in the direction which will reduce the error most quickly for the current state.
+As we might expect, the increased cognitive economy of state generalization often comes at the cost of some compromise in the accuracy of the action-value function.</p>
+
+<p>The objective of gradient-descent training is to reduce the mean-squared error (MSE) over some distribution, <var class="cal">𝒫</var>, of states and actions:</p>
+
+<div class="math" style="margin: 14.0pt 0 4.6pt 162.7pt"><img src="../figures/p073-1.svg" style="width: 114.7pt" alt="X2 MSE = 𝒫(st, at)δt t"></div>
+
+<p class="noindent">Ideally, <var class="cal">𝒫</var> reflects the actual frequency with which the agent observes states and actions (the <em>on-policy distribution</em>).
+Sutton and Barto (1998) state that it is “not completely clear that we should care about minimizing the MSE” as a performance measure for evaluating function approximation methods, but that “it is not yet clear what a more useful alternative goal for value prediction might be,” (p. 196).
+One advantage of MSE is that it facilitates mathematical analysis, especially for linear gradient-descent methods.</p>
+
+<h4 id="advantages-of-gradient-descent-methods">Advantages of gradient-descent methods</h4>
+
+<p class="runs-on noindent">Gradient-descent methods capitalize on well-understood techniques for function approximation, such as back-propagation and statistical curve-fitting.
+By reducing error in the action values, they allow the system to learn <var>Q</var>(<var>s, a</var>) accurately.
+Gradient-descent techniques learn all components of the action value function at once: the appropriate</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

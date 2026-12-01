@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 132 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="145" data-printed-page="132">
+<main class="sheet">
+<div class="folio">132</div>
+
+<p class="cont">representation.
+Under the whole-path assumption, the representation does not change the rewards which the agent experiences, but it does change the agent’s expectation of reward because of the way the action values are averaged over the states in a region (<a class="xref" href="p138.html#eq-23">Equation 23</a>).</p>
+
+<h4 id="calculating-0-one-step-assumption">Calculating <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span> — one-step assumption</h4>
+
+<p class="noindent">If we make the assumption that action values are given by a one-step look-ahead, we can proceed as follows.
+First, consider detector <var>f</var><sub>1</sub>.
+Since moving <span class="sf">up</span> from the top row is fatal, as we have already observed, <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span>(<var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, <span class="sf">up</span>) = −1.
+To find the value of moving <span class="sf">right</span> in the top row, we must solve Equations <a class="xref" href="p138.html#eq-23">23</a> and <a class="xref" href="p141.html#eq-27">27</a> for these states.
+Since the top detector covers three states, and they are visited with equal frequency, <a class="xref" href="p138.html#eq-23">Equation 23</a> yields</p>
+
+<div class="math" id="eq-29" style="margin: 7.3pt 0 6.0pt 41.3pt"><img src="../figures/p145-eq-29.svg" style="width: 402.0pt" alt="∗ 1∗∗∗ υ0(𝒮f , right) = (υ0((1, 4), right) + υ0((2, 4), right) + υ0((3, 4), right)) (29) 1 3"></div>
+
+<p class="noindent">To apply <a class="xref" href="p141.html#eq-27">Equation 27</a> to the states in <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, recall that <var class="cal">𝒫</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> ≡ 1, since the task is deterministic, and <var class="cal">ℛ</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> = 0 except for the last transition, where it equals 1.
+Since moving <span class="sf">right</span> is preferable to moving <span class="sf">up</span> for any of the states in <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, we may replace max<sub><var>a</var></sub><sub>0</sub> <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span>(<var>S</var><sub><var>s</var></sub><sub>0</sub><var>, a</var><sup>0</sup>) with <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span>(<var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, <span class="sf">right</span>) in <a class="xref" href="p141.html#eq-27">Equation 27</a> (except, of course, for the last transition, which takes us out of <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> and leaves us in the absorbing goal state, <var>G</var>).
+Therefore the values <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span>(<var>s, a</var>) we need to substitute in <a class="xref" href="#eq-29">Equation 29</a> are as follows:</p>
+
+<div class="math" style="margin: 14.0pt 0 0.0pt 120.0pt"><img src="../figures/p145-2.svg" style="width: 200.7pt" alt="υ∗0((1, 4), right) = 0 + γυ∗0(𝒮f1, right) υ∗0((2, 4), right) = 0 + γυ∗0(𝒮f1, right) υ∗0((3, 4), right) = 1"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

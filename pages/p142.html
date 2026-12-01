@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 129 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="142" data-printed-page="129">
+<main class="sheet">
+<div class="folio">129</div>
+
+<h3 id="sec-4-3-1"><span class="secno">4.3.1</span> Example: Region-action values for a partition representation</h3>
+
+<p class="noindent">To illustrate these ideas, suppose we have the partition representation of the gridworld given by <a class="xref" href="p136.html#figure-21">Figure 21</a>b, and we want to calculate the action values under an optimal policy.
+We will simplify matters for this example by choosing a deterministic, optimal policy.
+In this representation, we have three detector regions: <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> covers the top row except for the goal state, <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> covers the right edge, and <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> covers the interior states.
+In the top row, moving <span class="sf">up</span> is fatal; therefore the optimal policy action in <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> is <span class="sf">right</span>.
+Since the action <span class="sf">right</span> is fatal in <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> the optimal action for <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> is <span class="sf">up</span>. The policy for the interior does not matter, so we may arbitrarily choose the action for <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> to be <span class="sf">up</span>. Thus we have an optimal policy, resulting in the following path through the state space: (1, 1), (1, 2), (1,3), (1, 4), (2, 4), (3, 4), (4, 4), with a reward of 1 on the last step. (See <a class="xref" href="#figure-22">Figure 22</a>).</p>
+
+<figure class="pdf figure" id="figure-22" style="margin: 5.3pt 0 0.0pt">
+<img src="../figures/p142-figure-22.svg" style="width: 184.0pt; margin-left: 128.7pt" alt="Drawing for Figure 22: labels G s">
+<figcaption style="margin-top: 6.0pt">Figure 22: An optimal path through the partitioned gridworld</figcaption>
+</figure>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

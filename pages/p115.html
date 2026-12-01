@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 102 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="115" data-printed-page="102">
+<main class="sheet">
+<div class="folio">102</div>
+
+<p class="cont">explored algorithms which tune feature detectors in order to increase this measure of importance in the detectors.
+For example, in a neural network, an unimportant hidden node can be deleted without affecting the network’s outputs.
+Such nodes may be reused by moving them to other parts of the state-space, where they may show themselves to be important.</p>
+
+<h3 id="sec-3-4-2"><span class="secno">3.4.2</span> Definitions of importance</h3>
+
+<p class="noindent">One of the previous studies applied importance-based feature extraction to the pole-balancing problem (Finton and Hu, 1994).
+Since the task had only two actions (push left or push right), that study simply defined the importance of feature detector <var>f</var><sub><var>j</var></sub> by</p>
+
+<div class="math" style="margin: 6.6pt 0 8.0pt 168.7pt"><img src="../figures/p115-1.svg" style="width: 104.0pt" alt="|wj1 − wj2| I(fj) = 2"></div>
+
+<p class="noindent">To generalize the definition of importance to tasks with larger action spaces, importance should have the following basic properties:</p>
+
+<ol>
+  <li value="1">Importance is a function of the differences in action values.</li>
+  <li value="2">Importance is zero when all the action values are the same, and nearly zero for don’t-care states or features.
+We will define <em>don’t care</em> to mean that all actions are in the preferred action set for that state or feature.
+Therefore, there may be some differences in action values for a don’t-care state, although these differences will be negligible, below some error tolerance, <var>ϵ</var>.</li>
+  <li value="3">Importance is high if one action has a significantly higher expectation of reward than the others.
+Such features are highly informative, and indicate critical decision points in the task.</li>
+</ol>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

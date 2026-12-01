@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 71 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="84" data-printed-page="71">
+<main class="sheet">
+<div class="folio">71</div>
+
+<h4 id="the-g-algorithm">The G-algorithm</h4>
+
+<p class="noindent">In the G-algorithm, Chapman and Kaelbling (1991) considered the case where the representation is equivalent to a binary tree, noting that this approach may be extended to the partition case by splitting continuous attribute values at particular thresholds.
+The G-algorithm splits a region when it determines that an action has a statistically significant difference in value for two states in the region.
+One limitation of the G-algorithm is that it can only consider a single attribute at a time, and thus cannot separate states on the basis of a complex feature which represents a combination of two or more dimensions of the state-space.</p>
+
+<h4 id="u-tree">U-Tree</h4>
+
+<p class="noindent">McCallum’s U-Tree algorithm (McCallum, 1995) makes <em>utile distinctions</em>—distinctions necessary to distinguish states which have different expected rewards.
+Like the G-algorithm, U-Tree maintains a tree of state-space distinctions, resulting in a set of partitioned regions (the leaves of the tree).
+Also like the G-algorithm, U-Tree uses a robust statistical test to evaluate whether the values of two adjacent regions are different.
+U-Tree explores the fringe of the tree, making trial distinctions and then testing whether they help predict future reward.
+Unlike the G-algorithm, U-Tree is an instance-based algorithm and retains all its observations in memory.
+It then reclusters the data for individual states according to its current set of state-space splits, instead of having to start learning the rewards from scratch in a newly-split region.
+It also is able to evaluate region-splitting criteria based on multiple attributes, unlike the G-algorithm.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 200 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="213" data-printed-page="200">
+<main class="sheet">
+<div class="folio">200</div>
+
+<p>During the trials, the weight updates are those of Q-learning, except that no update is done when the current experience is not considered reliable.
+For the feature extraction ideas to have a chance to succeed, the system must produce accurate action-value profiles.
+The function <code>reliable source()</code> determines whether the system has had enough experience with the state in question to trust its action values as reliable for backing up to other states.
+To do this, <code>reliable source()</code> consults <code>Updates</code>(<var>j, a</var>), which is incremented whenever <var>Q</var>(<var>j, a</var>) is updated.
+A state is considered a reliable source for backing up values if one or more of its actions has been updated at least <code>MIN UPDATES</code> times.
+The standards are higher for feature extraction decisions: the function <code>reliable prototype()</code> demands that every action value have been updated <code>MIN UPDATES</code> times, instead of just one action.
+Reinforcement from terminal states is always considered reliable.</p>
+
+<p>The looser reliability criterion for value updates allows the values to begin to be updated as soon as the agent experiences reinforcements.
+If we demanded the stronger criterion for the initial backups, cyclic tasks such as the pole and puck tasks would experience deadlock conditions which would prevent some states from ever being updated at all.
+The looser criterion still allows the system to avoid some of the bogus value updates it would otherwise make early in the run, when the action values are not grounded in the task reinforcements.
+The value of <code>MIN UPDATES</code> used in these experiments was 3.</p>
+
+<h3 id="sec-6-2-2"><span class="secno">6.2.2</span> Recognizing Surprising States</h3>
+
+<p class="runs-on noindent">The function <code>surprising()</code> focuses attention on parts of the state-space which appear to be inadequately learned or categorized.
+It flags a state-action pair as “surprising” if it appears to violate the <var>ϵ</var>-adequacy criterion developed in <a class="xref" href="p089.html#chapter-3">Chapter 3</a>.
+Given the</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

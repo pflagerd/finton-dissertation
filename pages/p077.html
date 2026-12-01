@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 64 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="77" data-printed-page="64">
+<main class="sheet">
+<div class="folio">64</div>
+
+<p class="cont">the interior of the grid, either action leads the agent along an optimal path to the goal.
+Consequently, <var>Q</var>(<var>s</var>, <span class="sf">up</span>) = <var>Q</var>(<var>s</var>, <span class="sf">right</span>), unless <var>s</var> is in the top row or the right edge of the grid.
+For states <var>s</var> in the top row of the grid, moving <span class="sf">up</span> is a fatal error but moving <span class="sf">right</span> leads toward the goal state, <var>G</var>; thus <var>Q</var>(<var>s</var>, <span class="sf">up</span>) <var>&lt; Q</var>(<var>s</var>, <span class="sf">right</span>).
+The situation is reversed for states on the right edge: here <span class="sf">up</span> leads toward success but <span class="sf">right</span> leads to a failure state, so <var>Q</var>(<var>s</var>, <span class="sf">up</span>) <var>&gt; Q</var>(<var>s</var>, <span class="sf">right</span>).
+Therefore, the states in the top row require a different policy than the states on the right edge of the grid; these states must not be grouped together.</p>
+
+<h4 id="representational-requirements-depend-on-policy-differences">Representational requirements depend on policy differences</h4>
+
+<p class="noindent">One way to discover the optimal policies for the states is to find the difference of the action values at each state, <var>s</var>: <var>Q</var>(<var>s</var>, <span class="sf">right</span>) − <var>Q</var>(<var>s</var>, <span class="sf">up</span>).
+If this quantity is positive for one state and negative for another, those states have different policies.
+If this quantity is zero, that means that the agent has the same expectation of success with either action; these “don’t care” states may be grouped together with either the <span class="sf">up</span> states or the <span class="sf">right</span> states.</p>
+
+<p>First, we must compute the action values.
+The states in the top row and the right edge are the only states which experience direct reinforcement from the environment.
+They do so by moving to a terminal state, with reinforcement of −1 or 1.
+Thus for states <var>s</var> in the top row, <var>Q</var>(<var>s</var>, <span class="sf">up</span>) = −1, and for <var>s</var> on the right edge, <var>Q</var>(<var>s</var>, <span class="sf">right</span>) = −1.
+For the two states which lead directly to the goal state, <var>G, Q</var>((9, 10), <span class="sf">right</span>) = 1, and <var>Q</var>((10, 9), <span class="sf">up</span>) = 1.
+The values of the states (9, 10) and (10, 9) are therefore both 1, since they both allow an action resulting in reward of 1.</p>
+
+<p class="runs-on">We can find the remaining action values by considering the grid as a series of falling</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

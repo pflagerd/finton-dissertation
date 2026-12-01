@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 89 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="102" data-printed-page="89">
+<main class="sheet">
+<div class="folio">89</div>
+
+<p class="cont">the sum of the weights <var>w</var><sub><var>ik</var></sub>(<var>t</var>) for the active detectors.
+Here our model departs from the update rule for discrete-state Q-learning, since the update for <var>w</var><sub><var>ik</var></sub>(<var>t</var>) now depends on the contribution of other weights, <var>w</var><sub><var>jk</var></sub>(<var>t</var>), through the term <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>) (<a class="xref" href="p098.html#eq-14">Equation 14</a>).
+In the most general case, the detectors may have continuous-valued membership functions, as in the example of <a class="xref" href="p110.html#figure-13">Figure 13</a>c, and the contribution of <var>w</var><sub><var>ik</var></sub>(<var>t</var>) to <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>) depends on the strength of detector <var>i</var>’s recognition function at the current state, <var>f</var><sub><var>i</var></sub>(<var>s</var><sub><var>t</var></sub>).
+Examples of such representations include those which employ perceptron (Rosenblatt, 1962) or radial basis function nodes (Moody and Darken, 1989).</p>
+
+<p>Of course, the action values given by <a class="xref" href="p098.html#eq-13">Equation 13</a> are not necessarily the true action values for state <var>s</var><sub><var>t</var></sub>.
+We must be careful to distinguish between the agent’s current estimates, <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>), and the values the agent observes for time <var>t, &lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt;</var> (whichever definition we use), and the true expectation of reward, which we will denote by <var>υ</var><sup><var>π</var></sup>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>).
+The agent observes a sequence of values <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt;</var>, and learns to estimate these values by its function <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>).
+Whether the function <var>Q</var> actually converges is an important and interesting issue, but one which is beyond the scope of this dissertation.
+(Please see Watkins and Dayan, 1992, and Singh, Jaakkola and Jordan, 1995, for analyses of the convergence of Q-learning).
+The true values <var>υ</var><sup><var>π</var></sup>(<var>s, a</var>) represent the set of targets to which the <var>Q</var> function converges.
+Thus the function <var>υ</var> does not depend on the training of a particular agent or the convergence of its action values.
+Instead, it reflects the characteristics of a particular representation, according to our assumptions regarding the observed values and sampling policy.
+Defining the function <var>υ</var> is non-trivial, and will be left until the following chapter.
+It will make possible further analysis regarding necessary properties of representations.</p>
+
+<p class="runs-on">This chapter formalizes the principle of cognitive economy into criteria based on</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

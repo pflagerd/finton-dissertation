@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 23 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="36" data-printed-page="23">
+<main class="sheet">
+<div class="folio">23</div>
+
+<p class="cont">at once.
+In effect, this adjusts the value functions for regions of states, as well as the boundaries between those regions.</p>
+
+<p>The gradient-descent approach is often successful, but there are reasons for suspecting that it may be ineffective for some tasks.
+In order for the value functions to be able to represent the values accurately, they must be tuned so that they do not generalize over states which are too dissimilar.
+But the error in the current action value does not indicate whether the state generalization is appropriate.
+For example, suppose that the value functions already generalize correctly over similar states, and put the “boundaries” in the right places.
+But before learning begins, the predicted values will be inaccurate because the agent has no experience with those states.
+The errors in the action values will lead the agent to tune the value functions, resulting in changes to the (perhaps implicit) boundaries between generalized states.
+This is not what was needed.</p>
+
+<p>State generalization usually results in errors in the action values, but those errors are benign when the generalization is done over states which are <em>compatible.</em>
+Unfortunately, gradient-descent cannot distinguish benign errors from harmful ones (caused by generalization over incompatible states, and reflecting an inability to make needed distinctions in the task).</p>
+
+<p class="runs-on">Another current approach is to attempt to ensure that features distinguish states whenever those states have significant differences in any action value.
+But this approach can make irrelevant distinctions if two states differ on the value of some action which is not a <em>preferred</em> action for either state.
+In that case, the difference is irrelevant, because the agent would never choose that action from either state.
+For example, in Figure 2 we grouped the cells (1, 4) and (1, 3), even though they have very different values for</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

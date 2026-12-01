@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 13 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="26" data-printed-page="13">
+<main class="sheet">
+<div class="folio">13</div>
+
+<p class="cont">According to our definition of <var>Q</var>(<var>s, a</var>), we may rewrite the action value as the sum of the immediate reward for taking action <var>a</var> and <var>γ</var> times the maximum return for the resulting state:</p>
+
+<p class="equation"><var>Q</var>(<var>s, a</var>) = <var>r</var>(<var>s, a</var>) + <var>γ</var>(<var>r</var>(<var>s</var><sub>1</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>1</sub></span>) + <var>γr</var>(<var>s</var><sub>2</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>2</sub></span>) + <var>γ</var><sup>2</sup><var>r</var>(<var>s</var><sub>3</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>3</sub></span>) + · · ·) = <var>r</var>(<var>s, a</var>) + <var>γR</var><span class="ss"><sup>∗</sup><sub><var>s</var><sub>1</sub></sub></span></p>
+
+<p class="noindent">where <var>R</var><span class="ss"><sup>∗</sup><sub><var>s</var><sub>1</sub></sub></span> represents the maximum return from <var>s</var><sub>1</sub>.
+As noted above, if action <var>a</var> takes the agent on an optimal path toward <var>G</var>, then <var>Q</var>(<var>s, a</var>) is the same as the maximum return calculated for <var>s</var> in Table 1.
+But if <var>a</var> is a bad move, <var>Q</var>(<var>s, a</var>) will be less than the maximum return for <var>s</var>.
+For example, consider the value of moving <span class="sf">up</span> from cell (4, 4), which happens to be two cells above <var>G</var>. This action results in a collision with the wall, and a reward of −1.
+After moving <span class="sf">up</span>, the agent remains in (4, 4), which has a maximum return of <var>γ</var>.
+Therefore, <var>Q</var>((4, 4), <span class="sf">up</span>) = −1 + <var>γ</var>(<var>γ</var>) = <var>γ</var><sup>2</sup> − 1.
+Table 2 lists the complete set of action values for this task.
+Although this table does not organize the values according to their placement in the grid, it exemplifies the idea of <em>discrete representation.</em>
+A discrete representation has no high-level features or state-generalization; instead, each state’s values are stored separately, with no connection to the values of other states.
+In the literature, discrete representations are often referred to as tabular (Sutton and Barto, 1998, p. 80) or look-up table representations (Watkins and Dayan, 1992); however, note that we could also have a table look-up representation where the rows of the table refer to groups of states instead of discrete states.
+For this reason, I will use the term discrete representation.</p>
+
+<p>This example illustrates several important facts about value iteration.
+First, each action value collapses the entire set of future rewards into the sum of the immediate reward for taking a particular action and the discounted value of the next state.
+Second, we assume that the action values do not depend on how the agent arrived at its current</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

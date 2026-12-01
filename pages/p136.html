@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 123 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="136" data-printed-page="123">
+<main class="sheet">
+<div class="folio">123</div>
+
+<h2 id="sec-4-2"><span class="secno">4.2</span> Example: State-Action Values for a Discrete Representation</h2>
+
+<p class="noindent">Consider again the two-action gridworld task, where the grid has four cells on a side, the starting state is in the lower left corner at (1, 1), the goal state is in the upper right corner at (4, 4), and the allowable actions are <span class="sf">up</span> and <span class="sf">right</span>.
+<a class="xref" href="#figure-21">Figure 21</a>a shows this gridworld with a discrete representation of the states.
+Since we cannot move down or</p>
+
+<div class="math" style="margin: 4.0pt 0 21.3pt -0.7pt"><img src="../figures/p136-1.svg" style="width: 445.3pt" alt="f G G G 1 f 1 f f f 2 3 2 s s s"></div>
+
+<figure class="pdf figure" id="figure-21" style="margin: 21.3pt 0 20.6pt">
+<img src="../figures/p136-figure-21.svg" style="width: 446.0pt; margin-left: -2.0pt" alt="Drawing for Figure 21: labels (c) Coarse-coded (a) Discrete (b) Partition representation representation representation">
+<figcaption style="margin-top: 6.0pt">Figure 21: Three representations of the 4 × 4 gridworld</figcaption>
+</figure>
+
+<p class="runs-on noindent">to the left, we cannot back-track or cycle between states.
+This makes the action values easy to calculate in the case of a discrete representation.
+The following discussion will use the notation <var>Q</var>(<var>s, a</var>) for the action values, without an index for the time; the reason is that we are determining the final, stable set of action values.
+We can calculate the action values for an optimal policy as follows.
+First, we observe that moving <span class="sf">up</span> from the top row or <span class="sf">right</span> from the right edge results in a reward of −1, indicating failure.
+Moving <span class="sf">right</span> from cell (3, 4) or <span class="sf">up</span> from (4, 3) will result in the goal state and a reward of 1.
+All other actions simply move us one step closer to the end of an episode,</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

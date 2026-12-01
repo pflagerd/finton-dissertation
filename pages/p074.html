@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 61 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="74" data-printed-page="61">
+<main class="sheet">
+<div class="folio">61</div>
+
+<p class="cont">“groupings” of states (which may be implicit generalized states), as well as the responsibility of the groups for the overall error.</p>
+
+<h4 id="disadvantages-of-gradient-descent-methods">Disadvantages of gradient-descent methods</h4>
+
+<p class="noindent">There are two principal disadvantages of relying on function approximation to achieve state generalization: the errors driving the process may not be representative of the true error, and errors in the action values are not always relevant to learning the correct behavior for the task.</p>
+
+<p>Gradient-descent techniques are based on the assumptions that the learning system is given a representative sampling of the kinds of states it is to generalize, and that the system is given true error signals.
+Unfortunately, if the agent explores its environment by selecting actions other than the ones prescribed by an optimal policy, it will be trained on a set of errors for a non-representative sampling of states and actions.
+Even if the agent proceeds according to a greedy policy, its initial policy is likely to be different than the correct one, again resulting in a non-representative training set for the gradient-descent.
+A more serious problem may be that the early states of the task see false error signals until the states they lead to are learned.
+The agent typically learns the final stages of the task first, because they tend to result in direct reinforcement from the environment.
+After the agent has learned the values of these states, the preceding states will receive accurate updates.
+In Q-learning, the values get backed up one level for each trial.
+This means that the values for the first states in the trials are not backed up according to accurate training signals until a significant amount of learning has been done.
+But the gradient-descent methods use those early, inaccurate updates just the same.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

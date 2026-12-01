@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 45 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="58" data-printed-page="45">
+<main class="sheet">
+<div class="folio">45</div>
+
+<p class="cont">transitions and reinforcement are deterministic, and given in the figure.
+Thus <var class="cal">𝒜</var>(<var>x</var>) = {<span class="sf">right, up</span>}, and <var class="cal">𝒜</var>(<var>y</var>) ={<span class="sf">left, up</span>}.
+Moving <span class="sf">right</span> from <var>x</var> always results in state <var>y</var>, and moving <span class="sf">left</span> from <var>y</var> always results in state <var>x</var>.
+These transitions incur a reward of −1.
+But moving <span class="sf">up</span> from either <var>x</var> or <var>y</var> results in state <var>w</var> and the end of the episode.
+The transition <var>x</var> →<sup><span class="sf">up</span></sup> <var>w</var> results in reward of +10, and the transition <var>y</var> →<sup><span class="sf">up</span></sup> <var>w</var> results in reward of +100.
+We will take the value of the discount rate, <var>γ</var>, to be 0.9.</p>
+
+<figure class="pdf figure" id="figure-4" style="margin: 14.6pt 0 18.6pt">
+<img src="../figures/p058-figure-4.svg" style="width: 152.0pt; margin-left: 144.7pt" alt="Drawing for Figure 4: labels w +10 +100 up up right -1 y x -1 left">
+<figcaption style="margin-top: 22.0pt">Figure 4: A simple three-node reinforcement learning task</figcaption>
+</figure>
+
+<p>In order to calculate the state values for this problem, we must define a policy, since <var>V</var><sup><var>π</var></sup>(<var>s</var>) depends on <var>π</var>.
+Suppose <var>π</var> is defined as follows (with non-existent actions noted by “—”):</p>
+
+<div class="math" style="margin: 0.6pt 0 14.0pt 163.3pt"><img src="../figures/p058-2.svg" style="width: 114.7pt" alt="π left right up x — 0.7 0.3 y 0.8 — 0.2"></div>
+
+<p>Working backwards, we may calculate <var>V</var><sup><var>π</var></sup>(<var>x</var>) and <var>V</var><sup><var>π</var></sup>(<var>y</var>) in terms of <var>V</var><sup><var>π</var></sup>(<var>w</var>).
+To do this, we can combine <a class="xref" href="p055.html#eq-1">Equation 1 and </a><a class="xref" href="p055.html#eq-2">Equation 2</a>:</p>
+
+<div class="math" id="eq-6" style="margin: 10.0pt 0 0.0pt 103.3pt"><img src="../figures/p058-eq-6.svg" style="width: 340.0pt" alt="Xaaπ0 X Vπ(s) = π(s, a) 𝒫ss0 [ℛss0 + γV (s )] (6) a∈A(s)s0"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 9 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="22" data-printed-page="9">
+<main class="sheet">
+<div class="folio">9</div>
+
+<figure id="figure-1" class="float" style="margin: 14.6pt 0 0" data-note="n-gridworld">
+<svg width="288pt" height="230.4pt" viewBox="0 0 288 230.4" role="img"
+     aria-label="A grid five cells wide and four high. S is in column 2, row 3; G is in column 4, row 2.">
+  <g fill="none" stroke="#000" stroke-width="1.5">
+    <path d="M0 0V230.4M57.6 0V230.4M115.2 0V230.4M172.8 0V230.4M230.4 0V230.4M288 0V230.4"/>
+    <path d="M0 0H288M0 57.6H288M0 115.2H288M0 172.8H288M0 230.4H288"/>
+  </g>
+  <g font-size="24" font-style="italic" text-anchor="middle" dominant-baseline="central">
+    <text x="86.4" y="86.4">S</text>
+    <text x="201.6" y="144">G</text>
+  </g>
+</svg>
+<figcaption>Figure 1: A 5 × 4 gridworld with start state <var>S</var> (2, 3) and goal state <var>G</var> (4, 2)</figcaption>
+</figure>
+
+<h3 id="sec-1-2-5" style="margin-top: 10pt"><span class="secno">1.2.5</span> An illustration of reinforcement learning</h3>
+
+<p class="noindent">Many of the issues of reinforcement learning, feature extraction, cognitive economy and efficient exploration may be demonstrated by a simple gridworld task.
+This section shows how an intelligent agent might create a more efficient representation for the task.
+Although the simplicity of this particular task makes such efforts unnecessary, this exercise brings to light the basic issues, which will be covered in more depth in later chapters.
+These issues become critical for designing good representations in complex tasks, but the simplicity of the gridworld task makes it a better introduction and demonstration.</p>
+
+<p class="runs-on">The gridworld is shown in Figure 1.
+The bottom-left cell has coordinates (1, 1) in the grid, and the top-right cell is at (5, 4).
+In this task, the learning agent starts in state <var>S</var> and its goal is to enter state <var>G</var> as quickly as possible without hitting the walls enclosing the grid.
+The agent has four possible actions: <span class="sf">left, right, up, down</span>.
+It has no</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+<aside class="note" id="n-gridworld">
+  <h3>Figure 1: the gridworld</h3>
+  <p>A toy world used to make the ideas concrete. Each cell is a state; the agent can move left, right, up or down. On the next page David sets the rewards: +1 for reaching <var>G</var> (which ends the try), −1 for bumping a wall, 0 otherwise. The shortest routes from <var>S</var> take three moves.</p>
+  <ul class="links">
+    <li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Chapter 3 (gridworld examples)</a></li>
+  </ul>
+  <p class="see"><a href="p023.html">The rewards are set on the next page.</a></p>
+</aside>
+</section>
+</body>
+</html>

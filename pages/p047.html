@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 34 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="47" data-printed-page="34">
+<main class="sheet">
+<div class="folio">34</div>
+
+<h2 id="sec-2-1"><span class="secno">2.1</span> The Elements of Reinforcement Learning</h2>
+
+<h3 id="sec-2-1-1"><span class="secno">2.1.1</span> The agent and the environment</h3>
+
+<p class="noindent">Reinforcement learning concerns an <em>agent</em> which interacts with its <em>environment</em> at discrete moments in time; the agent is the learner and decision-maker, while the environment consists of everything outside the agent.
+(In some literature the agent is referred to as the <em>controller</em> and the environment is called the <em>plant</em>).
+The environment may be characterized in terms of the tuple (<var class="cal">𝒮,</var> <var class="cal">𝒜,</var> <var class="cal">𝒫</var><sub><var>s</var></sub>, <var class="cal">𝒫</var><sub><var>r</var></sub>), defined as follows:</p>
+
+<p class="noindent"><var class="cal">𝒮</var> The set of possible states of the environment. <var>s</var><sub><var>t</var></sub> ∈ S denotes the state at time <var>t</var>.</p>
+
+<p class="noindent"><var class="cal">𝒜</var> The set of actions available to the agent. <var class="cal">𝒜</var>(<var>s</var><sub><var>t</var></sub>) denotes the subset of actions available</p>
+
+<blockquote><p>to the agent in state <var>s</var><sub><var>t</var></sub>.
+We write <var>a</var><sub><var>t</var></sub> for the agent’s action at time <var>t</var>.</p></blockquote>
+
+<p class="noindent"><var class="cal">𝒫</var><sub><var>s</var></sub>(<var>t</var>) The state transition probabilities.
+This function gives the probability of being</p>
+
+<ol>
+  <li class="cont">in state <var>s</var> at time <var>t</var>, based on the past interaction of the agent with the environment.
+In the most general case, the current state may be a probabilistic function of the entire past history of the agent and the environment.
+Taking <var>r</var><sub><var>t</var></sub> as the reinforcement observed by the agent at time <var>t</var>, we may write</li>
+</ol>
+
+<div class="math" style="margin: 16.0pt 0 19.3pt 72.7pt"><img src="../figures/p047-1.svg" style="width: 324.7pt" alt="𝒫s(t) = Pr{st = s | st−1, at−1, rt−1, st−2, at−2, rt−2, . . . , r1, s0, a0}"></div>
+
+<p class="noindent"><var class="cal">𝒫</var><sub><var>r</var></sub>(<var>t</var>) The reinforcement distribution.
+The environment gives the agent numerical re-</p>
+
+<ol>
+  <li class="cont">wards, <var>r</var><sub><var>t</var></sub> ∈ &lt;. <var class="cal">𝒫</var><sub><var>r</var></sub>(<var>t</var>) is the probability that <var>r</var> is the reward value at time <var>t</var>, based on the previous history of the agent’s interaction with the environment.
+We write</li>
+</ol>
+
+<div class="math" style="margin: 16.0pt 0 0.0pt 72.7pt"><img src="../figures/p047-2.svg" style="width: 324.7pt" alt="𝒫r(t) = Pr{rt = r | st−1, at−1, rt−1, st−2, at−2, rt−2, . . . , r1, s0, a0}"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

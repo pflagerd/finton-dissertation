@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 86 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="99" data-printed-page="86">
+<main class="sheet">
+<div class="folio">86</div>
+
+<p>There are several ways of defining the observed value, <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt;</var>, which is the target for the updates to <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>).
+One approach is to use the actual return over the whole path, as in Monte Carlo methods:</p>
+
+<div class="math" id="eq-16" style="margin: 13.3pt 0 15.3pt 105.3pt"><img src="../figures/p099-eq-16.svg" style="width: 338.0pt" alt="&amp;lt; st, ak &amp;gt;= Rt = rt+1 + γrt+2 + γ2rt+3 + · · · (16)"></div>
+
+<p class="noindent">where <var>R</var><sub><var>t</var></sub> is only available after a complete episode.
+Or instead of looking all the way to the end of the episode, we can base the observed value on a one-step look-ahead, as Dynamic Programming methods do:</p>
+
+<div class="math" id="eq-17" style="margin: 13.3pt 0 15.3pt 144.0pt"><img src="../figures/p099-eq-17.svg" style="width: 299.3pt" alt="&amp;lt; st, ak &amp;gt;= rt+1 + γVπ(st+1) (17)"></div>
+
+<p class="noindent">where the current estimate of the value of <var>s</var><sub><var>t</var></sub><sub>+1</sub> is</p>
+
+<div class="math" style="margin: 12.6pt 0 6.0pt 129.3pt"><img src="../figures/p099-3.svg" style="width: 182.7pt" alt="X Vπ(st+1) = π(st+1, a)Qt(st+1, a) a"></div>
+
+<p class="noindent">and <var>π</var>(<var>s</var><sub><var>t</var></sub><sub>+1</sub><var>, a</var>) represents the probability of taking action <var>a</var> from state <var>s</var><sub><var>t</var></sub><sub>+1</sub> under our current policy, <var>π</var>.
+The one-step look-ahead rests on the assumption that the information available at time <var>t</var> + 1 will provide a better estimate than <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>) of the reward for the current episode.
+Making use of the whole path gives the true value, but requires the agent to wait for the completion of the episode before performing the updates to the function <var>Q</var>. The <em>temporal difference</em> methods, TD(<var>λ</var>), provide a bridge between these approaches.
+In TD learning, the parameter <var>λ</var> is set to a value between 0 and 1; TD(0), also called one-step TD, uses the one-step look-ahead, while TD(1) uses the whole-path return, <var>R</var><sub><var>t</var></sub>.
+The Q-learning algorithm is an off-policy version of one-step TD.</p>
+
+<p class="runs-on">As an aside, note that as long as the <var>f</var><sub><var>i</var></sub> are finite, we may assume that their range is [0, <a class="xref" href="p260.html#bib-1">1</a>]; that is, <var>f</var><sub><var>i</var></sub>(<var class="cal">𝒮</var>) ⊆ [0, <a class="xref" href="p260.html#bib-1">1</a>].
+If this is not true for a particular feature set, we can always normalize the <var>f</var><sub><var>i</var></sub> to be in the range [0, <a class="xref" href="p260.html#bib-1">1</a>], hiding the normalizing factors in the weight</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

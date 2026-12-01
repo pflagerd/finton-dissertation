@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 7 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="20" data-printed-page="7">
+<main class="sheet">
+<div class="folio">7</div>
+
+<h3 id="sec-1-2-4"><span class="secno">1.2.4</span> A brief history of reinforcement learning</h3>
+
+<p class="noindent">Modern reinforcement learning descends from two separate research threads: the study of animal learning, and the solution of optimal control problems using value functions and dynamic programming.
+From the research on animal learning, the field draws its emphasis on learning by trial-and-error.
+For example, Edward Thorndike’s “Law of Effect” described how animals alter their tendency to select particular responses to a situation, according to the strength of the satisfaction or discomfort which results as the animal tries various actions in various situations (Thorndike, 1911).</p>
+
+<p>From optimal control, reinforcement learning gained a mathematical formulation of tasks as <a class="term" href="#n-mdp">Markov decision processes</a>, a characterization of the value of a state in terms of the optimal return function (the expectation of the sum of future rewards if the agent acts optimally from this point onward), and an incremental method of calculating state values.
+An important distinction is that optimal control methods usually require complete knowledge of the system to be controlled, and this information is typically not available to the reinforcement learner.
+Instead, in a reinforcement learning task, the agent must learn the task dynamics along with the values of states, as it experiences the results of its actions.</p>
+
+<p class="runs-on">These two research threads came together in the late 1980s, along with a third thread concerning temporal-difference learning.
+In temporal-difference (TD) methods, we make repeated predictions of the value of some quantity, but we update the system according to error estimates that we get by comparing each estimate with the one which followed it, instead of by comparing each estimate with the final outcome.
+Temporal-difference learning originated in animal learning psychology with the concept of secondary reinforcers.
+Examples of work incorporating TD methods include Arthur</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+<aside class="note" id="n-mdp">
+  <h3>Markov decision process (MDP)</h3>
+  <p>The standard mathematical picture of the task: a set of situations (states), the moves allowed in each (actions), the chance of landing in each next state, and the reward for each step. “Markov” means the next state depends only on where you are now and what you do, not on how you got there.</p>
+  <ul class="links">
+    <li><a href="https://www.rand.org/pubs/papers/P1066.html">Bellman, “A Markovian Decision Process” (RAND P-1066, 1957)</a></li>
+    <li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Chapter 3: Finite Markov Decision Processes</a></li>
+  </ul>
+</aside>
+</section>
+</body>
+</html>

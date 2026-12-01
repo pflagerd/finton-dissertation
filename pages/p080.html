@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 67 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="80" data-printed-page="67">
+<main class="sheet">
+<div class="folio">67</div>
+
+<p class="cont">sometimes have no relevance to the decisions the agent must make in the task.
+Since frequency-based methods ignore the action values, they have no basis for determining when the optimal policy changes between two state regions.
+Thus they may group together states which have different policies, with the result that the agent will be unable to distinguish those states and will therefore perform incorrectly.
+In addition, they are sensitive to the agent’s exploration policy; if the agent conducts off-policy exploration, the exploratory moves will change the frequencies of the states seen by the agent, and thus change the feature extraction.</p>
+
+<p>The gridworld task shows that the most frequent states are not necessarily the most important in the task.
+Although frequency may be important in some tasks, the gridworld task is a counter-example to the claim that frequency is an effective measure of feature importance in the general case.
+<a class="xref" href="p081.html#figure-8">Figure 8</a> plots the probability of entering each state in the course of an episode which begins in <var>s</var><sub>0</sub>, assuming a random action selection by the agent.
+This plot looks very different from the plot of differences in the action values (<a class="xref" href="p079.html#figure-7">Figure 7</a>).
+The frequency distribution plot emphasizes areas of the grid which are not important in this task: states close to the diagonal and close to the initial state.
+These are the “don’t care” states in our task, but frequency-based feature extraction will attempt to give the agent the highest resolution for these areas of the grid.
+We could arrive at different frequency distributions if we assume something other than a random policy, but we are unlikely to arrive at a distribution which is relevant to the task without comparing the action values and policies of neighboring states.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

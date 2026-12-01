@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 43 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="56" data-printed-page="43">
+<main class="sheet">
+<div class="folio">43</div>
+
+<p class="cont">policy, they will share the same optimal state-value function <var>V</var><sup>∗</sup>(<var>s</var>) and action-value function <var>Q</var><sup>∗</sup>(<var>s, a</var>) (Watkins, 1989).</p>
+
+<p>Under an optimal policy <var>π</var><sup>∗</sup>, our previous definition of the state-action values (<a class="xref" href="p055.html#eq-2">Equation 2</a>) becomes</p>
+
+<div class="math" id="eq-3" style="margin: 2.6pt 0 0.0pt 130.7pt"><img src="../figures/p056-eq-3.svg" style="width: 312.7pt" alt="Xaa∗0 Q∗(s, a) = 𝒫ss0 [ℛss0 + γV (s )] (3) s0"></div>
+
+<p class="noindent">But notice that we can express <var>V</var><sup>∗</sup>(<var>s</var><sup>0</sup>) in terms of <var>Q</var><sup>∗</sup>(<var>s</var><sup>0</sup><var>, a</var><sup>0</sup>).
+<var>V</var><sup>∗</sup>(<var>s</var><sup>0</sup>) is the expected return from <var>s</var><sup>0</sup>, assuming that we act optimally.
+Thus, if <var>a</var><sup>0</sup> is an optimal action choice in state <var>s</var><sup>0</sup>, <var>Q</var><sup>∗</sup>(<var>s</var><sup>0</sup><var>, a</var><sup>0</sup>) = <var>V</var><sup>∗</sup>(<var>s</var><sup>0</sup>).
+Therefore,</p>
+
+<div class="math" style="margin: 14.0pt 0 8.6pt 158.0pt"><img src="../figures/p056-2.svg" style="width: 125.3pt" alt="V∗(s0) = maxa0 Q∗(s0, a0),"></div>
+
+<p class="noindent">and, substituting for <var>V</var><sup>∗</sup>(<var>s</var><sup>0</sup>) in <a class="xref" href="#eq-3">Equation 3, </a>we have</p>
+
+<div class="math" id="eq-4" style="margin: 9.3pt 0 4.0pt 106.7pt"><img src="../figures/p056-eq-4.svg" style="width: 336.7pt" alt="Xaa∗00 Q∗(s, a) = 𝒫ss0 ℛss0 + γ max Q (s , a ) . (4) s0a0"></div>
+
+<p class="noindent"><a class="xref" href="#eq-4">Equation 4</a> is known as the Bellman optimality equation for <var>Q</var><sup>∗</sup> (Sutton and Barto, 1998, p. 76).</p>
+
+<p>Once the agent has learned the optimal action-value function <var>Q</var><sup>∗</sup>, it can easily determine an optimal policy, as follows</p>
+
+<div class="math" style="margin: 4.0pt 0 6.0pt 111.3pt"><img src="../figures/p056-4.svg" style="width: 212.0pt" alt=" 1 if a = argmax Q∗(s, a0) a0   π∗(s, a) = 0 otherwise   "></div>
+
+<p class="noindent">(Note: in order to ensure that <var>π</var> is valid as a probability, once we find an optimal action <var>a</var><sup>0</sup> for state <var>s</var>, we set <var>π</var>(<var>s, a</var><sup>00</sup>) = 0 if we find any other optimal actions <var>a</var><sup>00</sup>).</p>
+
+<p>From <a class="xref" href="#eq-4">Equation 4</a> we see that <var>Q</var><sup>∗</sup>(<var>s, a</var>) is really the expectation of the quantity</p>
+
+<div class="math" style="margin: 14.0pt 0 0.0pt 143.3pt"><img src="../figures/p056-5.svg" style="width: 154.0pt" alt="r̂(s, a) = r + γ maxa0 Q∗(s0, a0),"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

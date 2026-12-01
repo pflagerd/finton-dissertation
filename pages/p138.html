@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 125 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="138" data-printed-page="125">
+<main class="sheet">
+<div class="folio">125</div>
+
+<p class="cont">expected reward if the agent takes action <var>a</var> from region <var>S</var><sub><var>i</var></sub> ⊆ S and then proceeds according to the policy <var>π</var>, with the subscript 0 indicating the one-step assumption regarding the observed values, <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt; </var>.
+(Recall from <a class="xref" href="p089.html#chapter-3">Chapter 3</a> that this means looking ahead one step, to the values of the next state—rather than looking ahead all the way to the end of a task episode).
+We will write <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>1</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var>) for the expected reward under the whole-path assumption regarding observed values.
+Thus <var>υ</var><sub>0</sub> corresponds to TD(0); <var>υ</var><sub>1</sub> corresponds to TD(1), which equates the value with the whole-path return.
+Before considering an actual example, let us first work out the theory.</p>
+
+<h2 id="sec-4-3"><span class="secno">4.3</span> Region-Action Values</h2>
+
+<p class="noindent">Assume that the state-space is partitioned into a set of disjoint regions, <var>S</var><sub><var>i</var></sub>, which cover</p>
+
+<div class="math" style="margin: 2.6pt 0 2.6pt -2.7pt"><img src="../figures/p138-1.svg" style="width: 446.0pt" alt="the space: S = 𝒮 and S ∩ S = ∅, for i ≠ j. For the moment, let us ignore the Siij"></div>
+
+<p class="noindent">distinction between <var>υ</var><sub>0</sub> and <var>υ</var><sub>1</sub> and define the <em>region-action value</em> function according to</p>
+
+<div class="math" style="margin: 13.3pt 0 15.3pt 152.7pt"><img src="../figures/p138-2.svg" style="width: 136.0pt" alt="υπ(Si, a) = Eπ{&amp;lt; st, a &amp;gt;}"></div>
+
+<p class="noindent">This means that the action value for the region <var>S</var><sub><var>i</var></sub> is the expected value of the observations for states <var>s</var><sub><var>t</var></sub> ∈ <var>S</var><sub><var>i</var></sub>, assuming the sampling policy <var>π</var>.
+Although algorithms like Q-learning may learn through <em>off-policy</em> learning, in which the sampling policy can be different from the policy we are evaluating, we will defer consideration of off-policy learning to the next section.</p>
+
+<p>Since the representation cannot distinguish values for individual states in <var>S</var><sub><var>i</var></sub>, we express the expected return in terms of the conditional probabilities of the states <var>s</var> ∈ <var>S</var><sub><var>i</var></sub> :</p>
+
+<div class="math" id="eq-23" style="margin: 12.6pt 0 0.0pt 138.7pt"><img src="../figures/p138-eq-23.svg" style="width: 304.7pt" alt="Xπ υπ(Si, a) = Pr{s|Si}υ (s, a) (23) s"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

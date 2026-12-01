@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 201 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="214" data-printed-page="201">
+<main class="sheet">
+<div class="folio">201</div>
+
+<p class="cont">outcome of an action—its immediate reward and the value of the resulting state—<code>surprising()</code> determines whether the outcome is sufficiently surprising to call into doubt the system’s estimate of the value of the state or the preferred policy at that state.</p>
+
+<p>The <var>ϵ</var>-adequacy criterion compares the action-value profile of a region with the profile obtained for a particular state in that region.
+Unfortunately, the agent’s current experience only provides the current result for a single action, instead of the complete profile for a state.
+Therefore, <code>surprising()</code> compromises by simply checking to see if updating the value for the observed action appears to change the region’s value or its policy.
+If so, <code>surprising()</code> flags this state as worthy of further investigation.</p>
+
+<p>The key ideas are these: (1) Each state has a set of preferred actions, and bad state generalization can cause the agent to select the wrong actions if the action values for the region do not reflect the correct policy for one of the states in that region.
+We may tolerate sloppy generalization that limits the number of good actions we take from a particular state, but we cannot allow the kind of bad state generalization that causes us to choose poor actions.
+(2) If one of the states results in a much better (or worse) outcome than the rest of its region, the agent may look at the values averaged over the region and be misled whenever it happens to be in that particular state.
+<a class="xref" href="p215.html#figure-33">Figure 33</a> outlines the criterion computed by <code>surprising().</code></p>
+
+<p>This criterion flags a state if the observed information indicates that this state ought to be distinguished from its region on the basis of either its overall value or its policy.
+The value distinction can be seen by comparing the old value (for the region) with the new value (modified by information observed for this particular state).
+The criterion makes an action distinction if the current policy for the region (given by pref<sub><var>δ</var></sub>) contains</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

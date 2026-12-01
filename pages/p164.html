@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 151 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="164" data-printed-page="151">
+<main class="sheet">
+<div class="folio">151</div>
+
+<p class="cont">Since the probabilities <var>P</var><sub><var>π</var></sub>(<var>s</var>) must be non-negative, and we know <var>f</var><sub><var>i</var></sub>(<var>s</var>) ≥ 0 by definition, then <var>α</var>(<var>s</var>) ≥ 0.
+Also note that</p>
+
+<div class="math" style="margin: 6.0pt 0 2.6pt 64.0pt"><img src="../figures/p164-1.svg" style="width: 313.3pt" alt="Pπ(s)fi(s)s Pπ(s)fi(s) P X X α(s) = = = 1 s:fi(s)&amp;gt;0s:fi(s)&amp;gt;0 P (s0)f (s0) P (s0)f (s0) Ps0πis0πi P"></div>
+
+<p class="noindent">And the coefficients <var>α</var>(<var>s</var>) again have no dependence on the actions or action values.
+Thus CGP holds for this approach.</p>
+
+<p>But what of the global error minimization approach?
+<a class="xref" href="p155.html#eq-41">Equation 41</a> expresses the vector of generalized action values,<b>ŵ</b><sub><var>k</var></sub>, as a linear combination of the <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>s, a</var><sub><var>k</var></sub>) but the coefficients <var>α</var>(<var>s</var>) may sometimes be negative because they depend on the inverse matrix <var>M</var><sup>−</sup><sup>1</sup>.
+If CGP holds, then<var>ŵ</var><sub><var>ij</var></sub> should be a convex combination of the action values for individual states, and<var>ŵ</var><sub><var>ij</var></sub> should be bounded by those values.
+(The appendix to <a class="xref" href="p171.html#chapter-5">Chapter 5</a> discusses properties of convex combinations in more detail).
+But the following counter-example shows that<var>ŵ</var><sub><var>ij</var></sub> can be outside the range of the <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>s, a</var><sub><var>k</var></sub>), if we take the global error minimization approach.</p>
+
+<p>In this example, the representation is made up of three Gaussian-kernel detectors: one broad detector, centered in the grid, and two narrow detectors placed in the middle of the top row and in the middle of the right column.
+<a class="xref" href="p165.html#figure-27">Figure 27</a> shows a superposition of the three detectors.
+In this demonstration we also change the reward function so that falling off the top or right edge of the grid is now given a small, positive reward of 0.1.
+Entering state (4, 4) results in a reward of 1.0, as before.
+We calculate the action values by the global error minimization method; the decision surface <var>Q</var>(<var>s</var>, <span class="sf">right</span>)− <var>Q</var>(<var>s</var>, <span class="sf">up</span>) is shown in <a class="xref" href="p166.html#figure-28">Figure 28</a>.
+Although it is hard to see, the value for ((1, 4), <span class="sf">right</span>) − ((1, 4), <span class="sf">up</span>) = 0.000000006, so that the preferred policy in (1, 4) is to move <span class="sf">right</span>.
+Thus the representation “works” for solving the task; but the generalized action values are outside the range occupied by the action values for the individual states, as shown by</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

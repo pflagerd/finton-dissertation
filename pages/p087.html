@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 74 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="87" data-printed-page="74">
+<main class="sheet">
+<div class="folio">74</div>
+
+<p class="cont">particular distinction is relevant to the decisions the agent must make in the task.</p>
+
+<h3 id="sec-2-3-4"><span class="secno">2.3.4</span> Good representations</h3>
+
+<p class="noindent">What is a good representation?
+For our gridworld task, a good representation allows the agent to distinguish the top row from the right edge, as simply as possible.
+<a class="xref" href="#figure-10">Figure 10</a> shows three successful state partitionings for this task.</p>
+
+<figure class="pdf figure" id="figure-10" style="margin: 4.0pt 0 20.6pt">
+<img src="../figures/p087-figure-10.svg" style="width: 365.3pt; margin-left: 38.0pt" alt="Drawing for Figure 10">
+<figcaption style="margin-top: 6.0pt">Figure 10: Examples of successful feature extraction for the two-action gridworld task</figcaption>
+</figure>
+
+<p class="runs-on">The first panel shows the grid broken into three regions: the top row, the right column, and the interior of the grid.
+The arrows show the optimal policy for each of the regions: <span class="sf">right</span> for the top row, <span class="sf">up</span> for the right column, and either action in the interior.
+Since either action is optimal in the interior, we could group the interior states with those in the top row, with a policy of <span class="sf">right</span> for this region.
+This arrangement is shown in the middle panel of the figure.
+(Grouping the “don’t care” states with the top row will cause the action-value differences to be less extreme for the top row, but will not have any negative consequences for this task).
+Even if the action-value differences for a set of states are not zero, if the differences are small enough, it may sometimes still be advantageous to group them together with a more “opinionated” set of states—especially if those differences might be due to noise in the agent’s observations.
+For this reason, we might decide to regard states as “don’t care” states whenever the differences</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

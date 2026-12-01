@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 213 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="226" data-printed-page="213">
+<main class="sheet">
+<div class="folio">213</div>
+
+<p class="cont">used to guide feature extraction.</p>
+
+<p>Even so, I found that adding a Q-learning update to the top level of the algorithm improved the performance of the active system, as did allowing values to settle for a number of trials between calls to the feature extraction routines.
+I believe that the reason these helped was that when the representation is modified, the action values need to be revised to reflect the changes.
+This takes time.
+The top-level update results in many more backups to the values between the active investigations, and this seems to smooth out some of the errors in the values.</p>
+
+<h2 id="sec-6-3"><span class="secno">6.3</span> Initial Tests</h2>
+
+<p class="noindent">Initial tests included a simple gridworld task like the one discussed in <a class="xref" href="p014.html#chapter-1">Chapter 1</a>.
+The purpose of these tests was to verify that the system could find reasonable representations for a simple task.
+As expected, the system found good representations for the task, whether it started from scratch or was given a representation to refine.
+The system was able to consolidate irrelevant detectors in the supplied representation, and was able to complete the representation so that the task could be solved.</p>
+
+<p class="runs-on">Other tests included fixed-representation experiments with the pole balancing task, designed to test the ability of the active system to learn action values.
+Three different controllers were tuned and tested: a Q-learning controller (with enhancements to prevent backups of “unreliable” information), a Monte Carlo controller, and the active controller (without the addition of Q-learning updates during trials).
+Each controller used the same 162-box representation found in (Barto, Sutton, and Anderson, 1983).
+Testing consisted of evaluating each controller on 10 sets of trials, each set having a</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 18 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="31" data-printed-page="18">
+<main class="sheet">
+<div class="folio">18</div>
+
+<p class="cont">can result in a smaller representation, in which some of the features correspond to generalized states.
+The action values are stored on the basis of the features, so that states detected by a particular feature share the same set of action values and tend to be grouped together as “the same kind of thing.”
+If we allow features with continuous membership functions, states may have different degrees of membership in a particular generalized state.
+(Another interpretation is that the features represent <em>probabilities</em> that a particular state is a member of various generalized states).
+Chapter 3 defines these terms explicitly, and the following chapters use them to analyze the effects of state generalization upon action value.
+The purpose of state generalization is to transform the agent’s problem into a smaller (and we hope, simpler) problem which has the same solution.
+The principal benefit of such a representation is that the agent may generalize information across similar states, requiring fewer training examples to learn the action values.</p>
+
+<h4 id="regions-of-similar-states">Regions of similar states</h4>
+
+<p class="runs-on noindent">In order to decide which states should be grouped together, we need to know which states count as “the same thing” in the context of the agent’s task.
+In the goal-seeking formulation of our gridworld task, we can identify the optimal policy for a cell as an action which has the maximum action value for that cell.
+Since there may be multiple actions which appear optimal, we may also describe a state in terms of its preferred action set, or <em>preference set.</em>
+The preference sets can be useful in categorizing compatible states.
+For example, in cell (1, 4) the values for actions <span class="sf">right</span> and <span class="sf">down</span> are both <var>γ</var><sup>4</sup>, but <span class="sf">left</span> and <span class="sf">up</span> have values of <var>γ</var><sup>5</sup> − 1, so the preference set for cell (1, 4) is {<span class="sf">right, down</span>}.
+Now consider cell (2, 4), where the actions <span class="sf">right</span> and <span class="sf">down</span> have values of <var>γ</var><sup>3</sup>, the</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

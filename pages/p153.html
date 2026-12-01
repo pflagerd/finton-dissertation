@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 140 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="153" data-printed-page="140">
+<main class="sheet">
+<div class="folio">140</div>
+
+<p class="cont">error function according to our prior assumptions about which errors matter most.
+If our approach is to update the system parameters according to a gradient-descent in the error, our choice of error function will also determine which update rule we use, and therefore, how the action values are learned.
+The point to see here is that the assumptions which lead us to a particular error equation also indicate the way the action values must be set in order to make the best compromises in the action values.
+Thus the choice of learning algorithm depends on the same assumptions.</p>
+
+<h4 id="finding-weights-which-minimize-the-error">Finding weights which minimize the error</h4>
+
+<p class="noindent">Therefore, we may define generalized action values by carefully choosing an error function, and then finding the weight parameters which minimize the error.
+Let<b>ŵ</b><sub><var>k</var></sub> denote the vector of weight parameters which minimize the error for the action <var>a</var><sub><var>k</var></sub>, and let<var>ŵ</var><sub><var>ik</var></sub> represent the corresponding weight on the detector <var>f</var><sub><var>i</var></sub>.
+Then the <em>apparent</em> action values</p>
+
+<div class="math" style="margin: 2.6pt 0 1.3pt -2.7pt"><img src="../figures/p153-1.svg" style="width: 446.0pt" alt="under a particular representation are given by Q(s, ak) = ŵ f (s). Comparing these Piiki"></div>
+
+<p class="noindent">values with the discrete-state values <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>s, a</var><sub><var>k</var></sub>) will indicate how the representation has changed the action values.</p>
+
+<p>Suppose our error is defined by the “regional errors” function of <a class="xref" href="p152.html#eq-35">Equation 35</a>.
+Then the derivative of the error with respect to the weight <var>w</var><sub><var>ik</var></sub> is</p>
+
+<div class="math" id="eq-37" style="margin: 7.3pt 0 6.0pt 107.3pt"><img src="../figures/p153-eq-37.svg" style="width: 336.0pt" alt="∂Err(k)∗ X = β Pπ(s) (υ1(s, ak) − wik) fi(s) (37) ∂wiks"></div>
+
+<p class="noindent">By setting the derivatives to zero, we find that the weights which represent the best compromise in the action values are given by</p>
+
+<div class="math" style="margin: 14.0pt 0 0.0pt 110.0pt"><img src="../figures/p153-3.svg" style="width: 221.3pt" alt="X∗00 X Pπ(s)υ1(s, ak)fi(s) = Pπ(s )wikfi(s ) ss0"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

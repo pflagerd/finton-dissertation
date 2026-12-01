@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 55 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="68" data-printed-page="55">
+<main class="sheet">
+<div class="folio">55</div>
+
+<p class="cont">size 100 by 100, partitioned into state regions as in <a class="xref" href="#figure-5">Figure 5</a>.</p>
+
+<figure class="pdf figure" id="figure-5" style="margin: 14.6pt 0 20.6pt">
+<img src="../figures/p068-figure-5.svg" style="width: 221.3pt; margin-left: 110.7pt" alt="Drawing for Figure 5: labels 100 G 2 S S S 0 1 2 x S S S 3 4 5 G y S S S 6 7 8 0 0 100">
+<figcaption style="margin-top: 16.0pt">Figure 5: A larger gridworld, with state generalization</figcaption>
+</figure>
+
+<p>States such as <var>x</var> and <var>y</var> would be treated as examples of the same “generalized state,” <var>S</var><sub>4</sub>, and would share the same action values, <var>Q</var>(<var>S</var><sub>4</sub>, ·), along with any other states which fall in the region <var>S</var><sub>4</sub>.</p>
+
+<p>More generally, we can record the action values as a parameterized function of states and actions, for example: <var>Q</var>(<var>x, a</var>) =<sub><var>i</var></sub> <var>w</var><sub><var>i</var></sub><var>f</var><sub><var>i</var></sub>(<var>x, a</var>), where we call the functions <var>f</var><sub><var>i</var></sub> <em>feature</em></p>
+
+<div class="math" style="margin: 0.0pt 0 10.6pt 181.3pt"><img src="../figures/p068-2.svg" style="width: 16.0pt" alt="P"></div>
+
+<p class="noindent"><em>detectors</em>.
+To describe the state generalization of <a class="xref" href="#figure-5">Figure 5</a> in this way, choose the <var>f</var><sub><var>i</var></sub> so that each function <var>f</var><sub><var>i</var></sub> corresponds to a state region, <var>S</var><sub><var>i</var></sub>, where</p>
+
+<div class="math" style="margin: 2.6pt 0 5.3pt 150.0pt"><img src="../figures/p068-3.svg" style="width: 134.7pt" alt=" 1 if x ∈ S i   fi(x, a) =  0 otherwise  "></div>
+
+<p class="noindent">Since in this example the regions <var>S</var><sub><var>i</var></sub> are disjoint (that is, they form a tiling or <em>partition</em> of the space), <var>f</var><sub><var>i</var></sub>(<var>x, a</var>)<var>f</var><sub><var>j</var></sub>(<var>x, a</var>) = 0 for <var>i</var> ≠ <var>j</var>.
+But in general, the <var>f</var><sub><var>i</var></sub> might be any sort of real-valued functions over states and actions.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

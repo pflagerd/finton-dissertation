@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 59 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="72" data-printed-page="59">
+<main class="sheet">
+<div class="folio">59</div>
+
+<p>Gradient-descent—a typical function approximation method—has been a common approach to learning action values in reinforcement learning (Watkins, 1989; Anderson, 1986; Lin,1992; Sutton and Barto, 1998).
+Sutton and Barto (1998, p. 197) write that “[g]radient-descent methods are among the most widely used of all function approximation methods and are particularly well suited to reinforcement learning.”
+The usual procedure is to first define an error function for the action values, in terms of the difference between the current value and an estimate based on observations from future states.
+For example, in one-step Q-learning we define the error function</p>
+
+<div class="math" style="margin: 6.6pt 0 6.6pt 107.3pt"><img src="../figures/p072-1.svg" style="width: 226.7pt" alt="δt = rt+1 + γ maxb Qt(st+1, b) − Qt(st, at)."></div>
+
+<p class="noindent">We expect that the values obtained at state <var>s</var><sub><var>t</var></sub><sub>+1</sub> will be more accurate than those at state <var>s</var><sub><var>t</var></sub>, since they are one step closer to the actual reinforcement from the environment.
+This is our justification for using the look-ahead values as the training signal for the action value, <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>t</var></sub>).</p>
+
+<p>Then we adjust the parameters of the function <var>Q</var> according to a gradient descent in the square of the error.
+For example, suppose that <var>Q</var> is a linear combination of feature detectors, where each detector <var>f</var><sub><var>i</var></sub> has a set of tunable parameters <b>v</b><sub><var>i</var></sub> = <var>v</var><sub><var>i</var></sub><sub>1</sub><var>, . . . , v</var><sub><var>im</var></sub> :</p>
+
+<div class="math" style="margin: 11.3pt 0 2.6pt 154.7pt"><img src="../figures/p072-2.svg" style="width: 132.0pt" alt="X Q(s, aj) = wijfi(s, vi) i"></div>
+
+<p class="noindent">Then we update each of the parameters <var>v</var><sub><var>ik</var></sub> according to</p>
+
+<div class="math" id="eq-9" style="margin: 4.6pt 0 0.0pt 98.7pt"><span id="eq-10" class="anchor"></span><span id="eq-11" class="anchor"></span><span id="eq-12" class="anchor"></span><img src="../figures/p072-eq-9.svg" style="width: 344.7pt" alt="1 ∂2 vik = vik − β (δt ) (9) 2 ∂vik ∂ = vik − βδt rt+1 + γ max Qt(st+1, b) (10) ∂vikb # X − wnjfn(s, vn) (11) n ∂fi(s, vi) = vik + βδtwij (12) ∂vik"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

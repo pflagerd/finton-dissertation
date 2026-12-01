@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 72 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="85" data-printed-page="72">
+<main class="sheet">
+<div class="folio">72</div>
+
+<figure class="pdf figure" id="figure-9" style="margin: 0.0pt 0 15.3pt">
+<img src="../figures/p085-figure-9.svg" style="width: 124.0pt; margin-left: 155.3pt" alt="Drawing for Figure 9: labels s s 1 2 0.5 0.9">
+<figcaption style="margin-top: 6.0pt">Figure 9: This state region appears to have different values for the action, depending on whether we enter it from <var>s</var><sub>1</sub> or <var>s</var><sub>2</sub>. Thus the Markov property does not hold for the partition region.</figcaption>
+</figure>
+
+<h4 id="is-the-markov-property-really-the-key">Is the Markov property really the key?</h4>
+
+<p class="runs-on noindent">These methods assume that the representation is a partition and that the expected rewards for partition regions should obey the Markov property.
+Although the task itself is Markov, it might no longer appear Markov to the agent if the representation generalizes over groups of states, as illustrated by <a class="xref" href="#figure-9">Figure 9</a>.
+Although the Markov property ensures that we may accurately predict future rewards if we know the current state—no matter how we may have arrived in this state—state generalization may prevent the agent from distinguishing individual states in a region.
+This is the <em>hidden state</em> problem, also known as <em>perceptual aliasing.</em>
+One way of detecting the problem is to maintain separate sets of statistics for a region, according to the agent’s actions before entering that region.
+If different paths into the region produce different expectations of reward, it is because the paths lead to aliased states which need to be distinguished.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

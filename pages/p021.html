@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 8 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="21" data-printed-page="8">
+<main class="sheet">
+<div class="folio">8</div>
+
+<p class="cont">Samuel’s (1959) famous checkers program, Holland’s (1986) Bucket-Brigade algorithm, the Adaptive Heuristic Critic (Sutton, 1984; Barto, Sutton &amp; Anderson, 1983), and Richard Sutton’s (1988) presentation of TD(<var>λ</var>) as a general prediction method.</p>
+
+<p>In 1989, Christopher Watkins brought these threads together with his development of <a class="term" href="#n-qlearning">Q-learning</a>.
+In Q-learning, the agent maintains a value for each (state, action) pairing, representing a prediction of the worth of taking that action from the state.
+(These values were represented by the function <var>Q</var>; hence the name “Q-learning”).
+The agent updates these action values according to the difference between the values at the current state and the best action value of the resulting state.
+Thus Q-learning combines a trial-and-error sampling of the problem space with an iterative, temporal-difference method for updating the values.
+The agent updates these values according to its experience of going from one state to the next, either in the real world, or by hypothetical actions in an internal model of the world.</p>
+
+<p>The temporal-difference method is not the only way of doing reinforcement learning.
+Other methods, such as Monte Carlo, attempt to correlate actions directly with the eventual rewards without considering the intervening history of other states.
+What all these methods have in common is that they learn a set of action values, based on the results of the agent’s actions in the task.
+These action values allow the agent to act intelligently by always selecting the action which has the highest potential for future reward (the <em>greedy policy</em>).
+This approach is called <em>value iteration.</em>
+Alternatively, we may learn reinforcement learning tasks by updating policy functions without learning action values; this approach is called <em>policy iteration.</em>
+The analysis of this dissertation is based on the value iteration approach.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+<aside class="note" id="n-qlearning">
+  <h3>Q-learning</h3>
+  <p>The agent keeps a score <var>Q</var> for every pair of (situation, move): its current guess at how much total reward that move will lead to. After each step it nudges the score toward what it just saw: the reward it got plus the best score available from where it landed. That nudge, comparing one guess with the next guess, is the temporal-difference idea from the page before.</p>
+  <ul class="links">
+    <li><a href="https://link.springer.com/article/10.1007/BF00992698">Watkins and Dayan, “Q-learning”, <cite>Machine Learning</cite> 8 (1992)</a></li>
+    <li><a href="https://link.springer.com/doi/10.1007/BF00115009">Sutton, “Learning to predict by the methods of temporal differences” (1988)</a></li>
+  </ul>
+  <p class="see">These are [58] and [52] in the bibliography (printed pages 252 and 251).</p>
+</aside>
+</section>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 85 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="98" data-printed-page="85">
+<main class="sheet">
+<div class="folio">85</div>
+
+<p class="cont">be common to the rest of the dissertation.</p>
+
+<h3 id="sec-3-3-1"><span class="secno">3.3.1</span> Representational model</h3>
+
+<p class="noindent">In order to analyze the effects of representation upon reinforcement learning we need to know something about the form of the representation.
+We will assume the following representational model.
+The action values are represented by a weighted sum of feature detectors, and the weights are updated according to a gradient-descent in the squared error.
+Thus the action value for the current state and action is given by</p>
+
+<div class="math" style="margin: 8.6pt 0 0.0pt 161.3pt"><img src="../figures/p098-1.svg" style="width: 118.0pt" alt="X Q(s, ak) = wikfi(s) i"></div>
+
+<p class="noindent">Each detector, <var>f</var><sub><var>i</var></sub>, is a function which maps states to numbers.
+We associate a weight, <var>w</var><sub><var>ik</var></sub> ∈ &lt;, with the influence of detector <var>f</var><sub><var>i</var></sub> upon the value of action <var>a</var><sub><var>k</var></sub>.
+Normally, I will not explicitly indicate the time at which these numbers are taken, but in this section I will index these by a time parameter, in order to consider the updates to the weights.
+Thus we will refer to the current state as <var>s</var><sub><var>t</var></sub> and the current action value as <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>) and the current value of <var>w</var><sub><var>ik</var></sub> as <var>w</var><sub><var>ik</var></sub>(<var>t</var>).
+Then our current action value and weight updates are the following:</p>
+
+<div class="math" id="eq-13" style="margin: 8.6pt 0 10.0pt 103.3pt"><span id="eq-14" class="anchor"></span><img src="../figures/p098-eq-13.svg" style="width: 340.0pt" alt="X Qt(st, ak) = wik(t)fi(st) (13) i ∆wik(t) = α (&amp;lt; st, ak &amp;gt;−Q(st, ak)) fi(st) (14)"></div>
+
+<p class="noindent">Suppose that the agent takes action <var>a</var><sub><var>k</var></sub> from state <var>s</var><sub><var>t</var></sub>, resulting in state <var>s</var><sub><var>t</var></sub><sub>+1</sub> and reward <var>r</var><sub><var>t</var></sub><sub>+1</sub>.
+The term <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt;</var> represents the reward observed by the agent at time <var>t</var> + 1, after executing action <var>a</var><sub><var>k</var></sub> in state <var>s</var><sub><var>t</var></sub>.
+The weight update rule comes from the gradient of the squared error of the action value for the current state and action, <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>):</p>
+
+<div class="math" id="eq-15" style="margin: 1.3pt 0 0.0pt 97.3pt"><img src="../figures/p098-eq-15.svg" style="width: 346.0pt" alt="1 ∂2 ∆wik(t) = − α (&amp;lt; st, ak &amp;gt;−Qt(st, ak)) (15) 2 ∂wik(t)"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

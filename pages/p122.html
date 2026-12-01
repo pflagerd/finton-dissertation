@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 109 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="122" data-printed-page="109">
+<main class="sheet">
+<div class="folio">109</div>
+
+<p class="cont">are learned correctly and the agent follows the greedy policy).
+Bad representations would thus be those with large regrets.
+This usage of the term regret is different than that usually found in the literature.
+In (Kaelbling, Littman and Moore, 1996) and (Berry and Fristedt, 1985), regret refers to a measure of the effectiveness of a particular <em>algorithm,</em> and may measure the performance over many task episodes.
+Here we are using the term to characterize the post-convergence performance of the system with different <em>representations.</em></p>
+
+<h4 id="incremental-regret">Incremental regret</h4>
+
+<p class="runs-on noindent">Unfortunately, the regret of the representation depends upon complete episodes of the task, but we want to base our criterion for sound decisions on a limited look-ahead.
+We want to isolate the effect the representation has on the quality of individual decisions made by the agent.
+For example, if the current state is <var>s</var>, the value <var>Q</var>(<var>s, a</var><sub><var>i</var></sub>) gives an estimate of the expected reward for choosing action <var>a</var><sub><var>i</var></sub>.
+If state generalization at <var>s</var> has resulted in compromises in the action values, <var>Q</var>(<var>s, a</var><sub><var>i</var></sub>) may be averaged over a large number of states, but inaccurate at <var>s</var>.
+Suppose that action <var>a</var><sub><var>i</var></sub> would lead to state <var>s</var><sup>0</sup>.
+To get a more accurate estimate of the value of <var>a</var><sub><var>i</var></sub> at <var>s</var>, we can look ahead one step, and consider the sum of the immediate reward for choosing <var>a</var><sub><var>i</var></sub> and the value of the resulting state, given by max<sub><var>j</var></sub> <var>Q</var>(<var>s</var><sup>0</sup><var>, a</var><sub><var>j</var></sub>).
+The action which is best according to this one-step look-ahead may be different from the action which maximizes <var>Q</var>(<var>s, a</var>).
+We will call the difference in expected reward for these two actions the <em>incremental regret.</em>
+The incremental regret thus reflects the compromises in action values caused by state generalization at <var>s</var> : it measures the severity of missing a policy or value distinction.
+We will say that an adequate representation is one having low incremental regret at</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

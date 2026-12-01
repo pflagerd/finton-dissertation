@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 130 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="143" data-printed-page="130">
+<main class="sheet">
+<div class="folio">130</div>
+
+<h4 id="calculating-1-whole-path-assumption">Calculating <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>1</sub></span> — whole-path assumption</h4>
+
+<p class="noindent">If we make the assumption that the values depend on the return for the whole path, we look at the states <var>s</var> ∈ <var>S</var><sub><var>i</var></sub>, calculate the action values for (<var>s, a</var>) according to <a class="xref" href="p139.html#eq-25">Equation 25, </a>and substitute them in <a class="xref" href="p138.html#eq-23">Equation 23</a> to arrive at <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var>) for each of the three regions <var>S</var><sub><var>i</var></sub>.
+We can simplify the application of <a class="xref" href="p139.html#eq-25">Equation 25</a> by noting that for each allowable state transition, <var class="cal">𝒫</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> ≡ 1, since the policy is deterministic.
+Since the reward <var class="cal">ℛ</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> = 0 except for the last transition, where the reward is 1, we find that <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>s, a</var>) = <var>γ</var><sup><var>k</var></sup><sup>−</sup><sup>1</sup>, where <var>k</var> is the number of actions needed to reach the goal from <var>s</var>.
+These are the same values of <var>υ</var><sup>∗</sup>(<var>s, a</var>) that we calculated for the discrete representation, shown in Tables <a class="xref" href="p137.html#table-3">3</a> and <a class="xref" href="p137.html#table-4">4</a>.</p>
+
+<p>Consider detector <var>f</var><sub>1</sub>, which covers the top row (except for the goal state).
+Here <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, <span class="sf">up</span>) = −1, since moving <span class="sf">up</span> from the top row is always fatal.
+For the action <span class="sf">right</span>, we plug the values <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var>s, a</var>) into <a class="xref" href="p138.html#eq-23">Equation 23, </a>taking Pr{<var>s</var>|<var>S</var><sub><var>i</var></sub>} =<span class="ss"><sup>1</sup><sub>3</sub></span>, since we visit each of the three states in <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> with the same frequency under our policy.
+Thus</p>
+
+<div class="math" style="margin: 1.3pt 0 10.0pt 34.0pt"><img src="../figures/p143-1.svg" style="width: 371.3pt" alt="∗ 1∗∗∗ υ1(𝒮f , right) = (υ1((1, 4), right) + υ1((2, 4), right) + υ1((3, 4), right)) 1 3 12 = (γ + γ + 1) 3 . = 0.903"></div>
+
+<p>Detector <var>f</var><sub>2</sub> will only be active for states (1, 1), (1, 2) and (1, 3) under our policy.
+Therefore,</p>
+
+<div class="math" style="margin: 2.6pt 0 8.6pt 55.3pt"><img src="../figures/p143-2.svg" style="width: 328.7pt" alt="∗ 1∗∗∗ υ1(𝒮f , up) = (υ1((1, 1), up) + υ1((1, 2), up) + υ1((1, 3), up)) 2 3 1543 = (γ + γ + γ ) 3 . = 0.659"></div>
+
+<p class="runs-on noindent">To calculate <var>υ</var><span class="ss"><sup>∗</sup><sub>1</sub></span>(<var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub>, <span class="sf">right</span>), note that if we move <span class="sf">right</span> from any of the cells covered by <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub>, we are one step closer to the goal, just as if we had moved <span class="sf">up</span>. Hence the expected</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

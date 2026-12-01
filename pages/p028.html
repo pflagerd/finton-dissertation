@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 15 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="28" data-printed-page="15">
+<main class="sheet">
+<div class="folio">15</div>
+
+<p class="cont">to move toward the goal state.
+The agent only knows its current coordinates on the grid.
+As far as the agent can tell, there is always a possibility that some un-sampled path may present a “short-cut” to the goal state.
+For example, moving <span class="sf">left</span> from the start state is probably a move in the wrong direction, but could be a smart move if there were some kind of automatic transport from cell (1, 3) to the goal state, (4, 2).
+Therefore, the agent must explore the grid, even though doing so may appear wasteful in the short-term.</p>
+
+<h2 id="sec-1-3"><span class="secno">1.3</span> The representation problem</h2>
+
+<p class="noindent">Action values can be difficult to compute because the values at a particular state depend on all possible paths through future states.
+As the number of states grows, the number of potential paths through the space explodes.The complexity of computing the action values increases as the square of the number of states (Kaelbling, Littman and Moore, 1996).
+In addition, the number of distinct values which must be maintained becomes huge; for example, we need a separate row of values for each state in Table 2.
+In many practical problems the number of states is larger than we would wish for the size of such a table.
+In particular, any continuous-valued state-space contains an infinite number of states, even if the reachable portion of the space has a small area.
+As a result, an agent might explore the space indefinitely without twice reaching precisely the same state.</p>
+
+<p class="runs-on">To prevent value iteration from becoming infeasible, the representation must map the actual states of the task onto a smaller number of categories.
+This results in a manageable number of “generalized states.”
+Whenever the agent needs an action value for a particular state, it references the action value for the corresponding generalized</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 211 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="224" data-printed-page="211">
+<main class="sheet">
+<div class="folio">211</div>
+
+<p class="cont">whether they are neighbors.
+Also, although the present implementation seems quite efficient, the nearest-neighbor scheme requires a more sophisticated implementation to scale to large tasks.</p>
+
+<p>The active strategy was a natural choice for a method of grabbing the action-value profile for a state, since we need the values of all the actions.
+The main reason for getting all the values at once is that the values are changing as the agent is learning the task.
+Even if two actions lead to the same resulting state, the agent might mistakenly believe them to have different values if the values were computed at different times.
+It is important to point out that the active system is still technically a form of Q-learning, since Q-learning does not specify how the value backups must be distributed among different state-action pairs—only that they continue to be sampled.
+By pushing randomly-chosen states onto the stack, the current system ensures that values continue to be sampled.</p>
+
+<p>There are also non-active strategies for implementing these ideas.
+One alternative is to adopt a more stringent test for surprising states (using <code>reliable prototype()</code> instead of <code>reliable source()</code>); then immediately add any state thus selected as a new prototype for a region, instead of first exploring states through active investigations.
+In the end, one can only decide to split regions by first making tentative splits and exploring their effectiveness.
+The current system does this when it assesses the compatibility of a state with its primary prototype, since it is making a hypothetical separation between those two states in order to see if the region should be split.
+Splitting on the basis of the surprising test makes a less tentative initial separation of the states, but the algorithm’s state consolidation procedure could prevent the system from accumulating unneeded regions.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

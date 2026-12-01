@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 52 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="65" data-printed-page="52">
+<main class="sheet">
+<div class="folio">52</div>
+
+<h3 id="sec-2-2-4"><span class="secno">2.2.4</span> Practical considerations</h3>
+
+<h4 id="limited-sampling-and-the-need-for-exploration">Limited sampling, and the need for exploration</h4>
+
+<p class="noindent">In practice, we usually cannot meet all of the conditions necessary for the convergence proof.
+Perhaps the most severe restriction is the requirement that we continue to sample each state-action pair forever.
+According to our definition of optimal behavior, the agent should always choose actions which maximize the cumulative reward it receives, but it cannot do this if it continues to sample all actions, including the bad ones.
+Thus a purely <em>exploratory</em> policy is usually sub-optimal.
+But a purely greedy policy, in which the agent simply <em>exploits</em> its current understanding in order to choose the action with the highest value, is also sub-optimal.
+For example, in our three-state task, the agent did not experience the transition <var>y</var> →<sup><span class="sf">up</span></sup> <var>w</var> in its first two trials.
+If it continued from this point with a greedy policy, it would always move <span class="sf">up</span> from <var>x</var> and would never learn that it can achieve a much higher reward of 100 by means of the transitions <var>x</var><sup><span class="sf">right</span></sup>→ <var>y</var> and <var>y</var> →<sup><span class="sf">up</span></sup> <var>w</var>.
+Because of the agent’s limited experience, the transition <var>x</var><sup><span class="sf">right</span></sup>→ <var>y</var> appears sub-optimal.
+This example shows that in order to learn to optimize its behavior in the long run, the agent may need to choose some actions which seem sub-optimal in the short-term.</p>
+
+<p class="runs-on">The usual way of balancing exploration and exploitation is for the agent to begin with a very exploratory policy and gradually shift to a greedy policy as it acquires more experience.
+Two common ways of accomplishing this are the <var>ϵ</var><em>-greedy</em> policy and the <em>soft-max</em> policy.
+Under an <var>ϵ</var>-greedy policy, the agent chooses its actions according to a greedy policy most of the time, but now and then it chooses an action at random.
+The probability that the current action will be chosen randomly is <var>ϵ</var>.
+In order to make the policy increasingly greedy, we can gradually decrease the value of <var>ϵ</var> with time or</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

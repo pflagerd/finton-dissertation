@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 49 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="62" data-printed-page="49">
+<main class="sheet">
+<div class="folio">49</div>
+
+<p>One might expect MC methods to be slow because action values are only updated at the ends of episodes, when complete returns <var>R</var><sub><var>t</var></sub> become available; however, we may update the action values for each state visited during the episode.
+This allows the system to quickly learn action values for “early” states in the task.</p>
+
+<p>In contrast, one-step Q-learning updates a single action value at a time, but it does so immediately; at each step it updates the value for the previous state and action.
+We can see how this works by considering the same series of episodes for our task.
+As before, <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>) is the agent’s estimate at time <var>t</var> of <var>Q</var><sup>∗</sup>(<var>s, a</var>), the true action value under an optimal policy.
+We will take the learning rate <var>α</var> = 0.1.</p>
+
+<p>Suppose the initial values <var>Q</var><sub>0</sub>(<var>s, a</var>) are all 0.
+The first transition of the first episode is <var>x</var><sup><span class="sf">right</span></sup>→ <var>y</var>, resulting in a reward of −1; we write this as (<var>x</var>, <span class="sf">right</span><var>, y</var>, −1).
+We update <var>Q</var><sub>0</sub>(<var>x</var>, <span class="sf">right</span>) by means of <a class="xref" href="p057.html#eq-5">Equation 5</a>:</p>
+
+<div class="math" style="margin: 6.0pt 0 14.0pt 32.0pt"><img src="../figures/p062-1.svg" style="width: 372.7pt" alt="Q1(x, right) = Q0(x, right) + 0.1 −1 + 0.9 maxa Q0(y, a) − Q0(x, right) = 0 + 0.1(−1 + 0.9 max{0, 0} − 0) = −0.1"></div>
+
+<p class="noindent">All action value estimates other than <var>Q</var><sub>0</sub>(<var>x</var>, <span class="sf">right</span>) remain unchanged in <var>Q</var><sub>1</sub>.
+Next, the agent observes the transition (<var>y</var>, <span class="sf">left</span><var>, x</var>, −1).
+So we update</p>
+
+<div class="math" style="margin: 7.3pt 0 14.0pt 42.7pt"><img src="../figures/p062-2.svg" style="width: 351.3pt" alt="Q2(y, left) = Q1(y, left) + 0.1 −1 + 0.9 maxa Q1(x, a) − Q1(y, left) = 0 + 0.1(−1 + 0.9 max{−0.1, 0} − 0) = −0.1"></div>
+
+<p class="noindent">Finally, the agent observes the transition (<var>x</var>, <span class="sf">up</span><var>, w</var>, 10).
+Hence we update</p>
+
+<div class="math" style="margin: 6.6pt 0 14.0pt 48.7pt"><img src="../figures/p062-3.svg" style="width: 338.7pt" alt="Q3(x,up) = Q2(x, up) + 0.1 10 + 0.9 maxa Q2(w, a) − Q2(x, up) = 0 + 0.1(10 + 0 − 0) = 1"></div>
+
+<p class="noindent">Therefore, at the end of the first episode, the agent’s estimate of the action values is</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

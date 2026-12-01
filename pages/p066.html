@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 53 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="66" data-printed-page="53">
+<main class="sheet">
+<div class="folio">53</div>
+
+<p class="cont">experience (Watkins, 1989, p. 178).</p>
+
+<p>A disadvantage of the <var>ϵ</var>-greedy policy is that its exploratory actions are completely random.
+But under a soft-max policy, the exploration can be biased toward the actions which appear the most promising, as the agent acquires more experience.
+One way of implementing the soft-max policy is to choose actions according to a Boltzmann distribution, where the likelihood of any particular action <var>a</var> being chosen in state <var>s</var> is given by the equation</p>
+
+<div class="math" style="margin: 0.0pt 0 0.6pt 142.0pt"><img src="../figures/p066-1.svg" style="width: 156.0pt" alt="eQ(s,a)/τ Pr(a|s, τ) = eQ(s,a0)/τ Pa0∈A(s)"></div>
+
+<p class="noindent">By initially setting the <em>temperature</em> parameter, <var>τ</var>, to a very large number, the agent begins with an essentially random selection of the available actions.
+As the temperature is lowered, the agent’s choices are weighted in favor of the actions with the highest action values.
+As <var>τ</var> → 0, the policy becomes greedy, selecting the action with the maximum action value.
+This method is related to simulated annealing algorithms (Kirkpatrick, Gelatt, and Vecchi, 1983).</p>
+
+<p>The <var>ϵ</var>-greedy and soft-max policies allow the agent to gradually increase the greediness of its action selection.
+They do this by decreasing a parameter, <var>ϵ</var> or <var>τ</var>, as time passes, reflecting the agent’s increasing confidence in its action values.
+Instead, we might attempt to calculate an explicit confidence measure.
+For example, in Kaelbling’s (1993a) <em>interval estimation</em> algorithm, the agent maintains a confidence interval for each state-action pair.
+This confidence interval is set according to a statistical measure which takes into account both the action values observed and the amount of experience that the agent has had with that state and action.
+By selecting the action with the highest upper limit, the agent directs its exploration to the actions which appear the most promising.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

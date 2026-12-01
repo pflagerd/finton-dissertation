@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 136 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="149" data-printed-page="136">
+<main class="sheet">
+<div class="folio">136</div>
+
+<p class="cont">two methods of defining generalized action values, each based on a different set of assumptions about the problem.
+The first method makes assumptions about the feature detectors, allowing us again to calculate the probabilities of individual states.
+The second method relates the action values to the assumptions inherent in a minimization of the system error.
+In both cases, we are simply defining what we mean by an action value in the general case, so that we can go on to examine how state generalization affects these values, and how the resulting changes in the action values affect the cognitive economy of the representation.</p>
+
+<h3 id="sec-4-4-1"><span class="secno">4.4.1</span> Method 1: Exploit assumptions of soft state aggregation</h3>
+
+<p class="noindent">Suppose that each detector is associated with a particular cluster of states, and that the output of the detector represents the probability that the current state belongs to that cluster.
+That is, for a detector <var>f</var><sub><var>i</var></sub> associated with a cluster of states <var>S</var><sub><var>i</var></sub>, if the current state is <var>s</var> then <var>f</var><sub><var>i</var></sub>(<var>s</var>) = Pr{<var>S</var><sub><var>i</var></sub>|<var>s</var>}.
+If we allow these probabilities to be between 0 and 1, we have <em>soft clustering,</em> in which there is still a single active region, but its identity is only known stochastically.
+Singh, Jaakkola and Jordan (1995) take this approach in their paper on <em>soft state aggregation.</em></p>
+
+<p>For the one-step approach, we proceed as follows.
+Making use of <a class="xref" href="p138.html#eq-23">Equation 23</a> for <var>υ</var><sup><var>π</var></sup>(<var>S</var><sub><var>i</var></sub><var>, a</var>), we have</p>
+
+<div class="math" id="eq-30" style="margin: 1.3pt 0 0.0pt 138.7pt"><img src="../figures/p149-eq-30.svg" style="width: 304.7pt" alt="Xπ υπ0(Si, a) = Pr{s|Si}υ0 (s, a) (30) s"></div>
+
+<p class="runs-on noindent">This equation requires Pr{<var>s</var>|<var>S</var><sub><var>i</var></sub>}.
+Fortunately, we can use Bayes’ Rule to define this conditional probability in terms of the detector values <var>f</var><sub><var>i</var></sub>(<var>s</var>) = Pr{<var>S</var><sub><var>i</var></sub>|<var>s</var>} and the steady-state probabilities of states <var>s</var><sup>0</sup> under our policy <var>π</var> (which we will write as <var>P</var><sub><var>π</var></sub>(<var>s</var><sup>0</sup>)).</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

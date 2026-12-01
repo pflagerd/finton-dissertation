@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 214 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="227" data-printed-page="214">
+<main class="sheet">
+<div class="folio">214</div>
+
+<p class="cont">different random number seed.
+(The controllers select actions randomly when the values are very close).
+Each set continued until the system met the success criterion or 10,000 trials were run.
+The success criterion was that of Likas (2001): in each trial, the system state was initialized to random points in the state-space; when a trial lasted for at least 120,000 steps, the system was reset for a trial starting at the equilibrium point with learning turned off.
+If this second trial also reached 120,000 steps of balancing, the run was determined to be successful.
+Given 10 sets of trials, Monte Carlo succeeded in eight of the 10, and the enhanced Q-learning and active controllers succeeded in nine of the 10 sets.
+This is evidence that the active system was able to learn the action values, which are the basis for state-compatibility assessments.</p>
+
+<h2 id="sec-6-4"><span class="secno">6.4</span> Case Study: Puck-On-A-Hill Task</h2>
+
+<p class="noindent">In the puck-on-a-hill task (Yendo Hu, 1996), the agent controls a puck which it must learn to push to the left or the right in order to maintain its position on the top of a hill.
+The agent’s only reinforcement comes when it falls too far down the hill on either side and hits the containing wall.
+When that happens, the agent is given a reinforcement of −1, and the episode ends.
+<a class="xref" href="p228.html#figure-37">Figure 37</a> illustrates the task.
+This task is similar to the pole-balancing task described in the next section, but with a two dimensional state-space having components for position and velocity only.
+Positive <var>x</var> represents a position on the right, while positive <var>θ</var> represents a position on the left.
+Positive <var>f</var> pushes the puck toward the right.
+The equations of motion are as follows:</p>
+
+<div class="math" style="margin: 15.3pt 0 0.0pt 92.0pt"><img src="../figures/p227-1.svg" style="width: 256.7pt" alt="x(t + 1) = x(t) + ∆v(t) (f(t) − mg sin θ(t)) cos θ(t) v(t + 1) = v(t) + ∆ m"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

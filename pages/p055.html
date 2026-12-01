@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 42 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="55" data-printed-page="42">
+<main class="sheet">
+<div class="folio">42</div>
+
+<p><var>V</var><sup><var>π</var></sup> is called the <em>state-value function for policy</em> <var>π</var>.
+We can likewise define the <em>action-value function for policy</em> <var>π</var>, written <var>Q</var><sup><var>π</var></sup>(<var>s, a</var>), which is the expected return for an agent which starts from state <var>s</var>, performs action <var>a</var>, and follows policy <var>π</var> thereafter:</p>
+
+<div class="math" style="margin: 5.3pt 0 2.6pt 40.0pt"><img src="../figures/p055-1.svg" style="width: 360.7pt" alt="(∞ ) Xk Qπ(s, a) = Eπ{Rt | st = s, at = a} = Eπ γ rt+k+1 | st = s, at = a k=0"></div>
+
+<p>Notice that the only difference between <var>Q</var><sup><var>π</var></sup>(<var>s, a</var>) and <var>V</var><sup><var>π</var></sup>(<var>s</var>) is that <var>Q</var><sup><var>π</var></sup>(<var>s, a</var>) specifies that the agent takes action <var>a</var> as its first step. So we can write <var>V</var><sup><var>π</var></sup>(<var>s</var>) in terms of <var>Q</var><sup><var>π</var></sup>(<var>s, a</var>):</p>
+
+<div class="math" id="eq-1" style="margin: 13.3pt 0 2.6pt 143.3pt"><img src="../figures/p055-eq-1.svg" style="width: 300.0pt" alt="Xπ Vπ(s) = π(s, a)Q (s, a) (1) a∈A(s)"></div>
+
+<p class="noindent">We can also write <var>Q</var>’s in terms of <var>V</var> ’s, since the value of <var>Q</var><sup><var>π</var></sup>(<var>s, a</var>) is the sum of the immediate reinforcement upon taking action <var>a</var> from state <var>s</var>, and the discounted state-value of the resulting state:</p>
+
+<div class="math" style="margin: 13.3pt 0 13.3pt 132.7pt"><img src="../figures/p055-3.svg" style="width: 175.3pt" alt="Qπ(s, a) = Eπ {rt+1} + γVπ(st+1)"></div>
+
+<p class="noindent">If <var>s</var><sub><var>t</var></sub><sub>+1</sub> = <var>s</var><sup>0</sup>, this is <var class="cal">ℛ</var><span class="ss"><sup><var>a</var></sup><sub><var>ss</var></sub></span><sub>0</sub> + <var>γV</var><sup><var>π</var></sup>(<var>s</var><sup>0</sup>).
+Taking into account all the possible successor states <var>s</var><sup>0</sup> reachable from <var>s</var>, we have</p>
+
+<div class="math" id="eq-2" style="margin: 13.3pt 0 2.6pt 130.0pt"><img src="../figures/p055-eq-2.svg" style="width: 313.3pt" alt="Xaaπ0 Qπ(s, a) = 𝒫ss0 [ℛss0 + γV (s )] (2) s0"></div>
+
+<p>Let <var>π</var><sup>∗</sup> denote an optimal policy, under which the agent always selects actions which have the maximum expected return.
+Therefore, under policy <var>π</var><sup>∗</sup>, the state-value (expected return) of any state is at least as great as under any other policy, <var>π</var>.
+Writing <var>V</var><sup>∗</sup> for <var>V</var><sup><var>π</var></sup><sup>∗</sup>, we have</p>
+
+<div class="math" style="margin: 2.0pt 0 10.0pt 146.7pt"><img src="../figures/p055-5.svg" style="width: 146.7pt" alt="V∗(s) ≥ Vπ(s), for all s ∈ S"></div>
+
+<p class="runs-on noindent">If our task is Markov and has finite state and action spaces <var class="cal">𝒮</var> and <var class="cal">𝒜</var>, there will always be at least one such optimal policy; furthermore, if there is more than one optimal</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

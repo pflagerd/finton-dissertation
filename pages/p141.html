@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 128 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="141" data-printed-page="128">
+<main class="sheet">
+<div class="folio">128</div>
+
+<p class="cont">With state generalization, changing the policy, <var>π</var>, changes the conditional probabilities Pr{<var>s</var>|<var>S</var><sub><var>i</var></sub>}, and thus changes <var>υ</var><sup><var>π</var></sup>(<var>S</var><sub><var>i</var></sub><var>, a</var>) (<a class="xref" href="p138.html#eq-23">Equation 23</a>).</p>
+
+<p>Normally we will want to know the action values for an optimal policy—the optimal action values—but we must bear in mind that the best values under a particular representation could be worse than the optimal action values under a discrete representation.
+One reason is that when we group states together into regions, we end up averaging their action values, possibly “watering down” the optimal values.
+A second reason is that the policy which is optimal under the discrete representation may be invalid for the particular representation under investigation.
+In that case the best policy which our representation can support may lead to smaller rewards than we could achieve with a discrete representation.</p>
+
+<p>Let <var>π</var><sup>∗</sup> denote an optimal policy for our current representation, and let <var>υ</var><sup>∗</sup> denote the expected reward function under <var>π</var><sup>∗</sup>.
+Because <var>π</var><sup>∗</sup> is optimal, it only takes non-zero values for actions <var>a</var><sup>0</sup> which maximize <var>υ</var><sup>∗</sup>(<var>S</var><sub><var>i</var></sub><var>, a</var><sup>0</sup>).
+Therefore, we may simplify <a class="xref" href="p139.html#eq-26">Equation 26</a> for the one-step values:</p>
+
+<div class="math" id="eq-27" style="margin: 9.3pt 0 4.0pt 105.3pt"><img src="../figures/p141-eq-27.svg" style="width: 338.0pt" alt="Xaa∗0 υ∗0(s, a) = 𝒫ss0 ℛss0 + γ max υ0(Ss0, a ) (27) s0a0"></div>
+
+<p class="noindent">If we substitute this expression for <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span>(<var>s, a</var>) in <a class="xref" href="p138.html#eq-23">Equation 23, </a>the result is a generalized Bellman optimality equation for <var>υ</var><span class="ss"><sup>∗</sup><sub>0</sub></span> :</p>
+
+<div class="math" id="eq-28" style="margin: 8.0pt 0 4.6pt 72.0pt"><img src="../figures/p141-eq-28.svg" style="width: 371.3pt" alt="Xaa∗0 X υ∗0(Si, a) = Pr{s|Si} 𝒫ss0 ℛss0 + γ max υ0(Ss0, a ) (28) ss0a0"></div>
+
+<p class="noindent">The Bellman equation is a way of writing the constraints which must hold between the action values at times <var>t</var> and <var>t</var> + 1 if we accept the one-step assumption.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

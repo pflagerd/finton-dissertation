@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 139 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="152" data-printed-page="139">
+<main class="sheet">
+<div class="folio">139</div>
+
+<p class="cont">action values for any representation in terms of the values the agent would experience under a discrete representation, enabling us to see how the representation has affected the action values.
+Note that we could also use <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var><sub><var>k</var></sub>) if we wanted to assume the one-step definition of observed values, as in Q-learning.
+Our target value represents the expectation of the agent’s return for taking action <var>a</var><sub><var>k</var></sub> from state <var>s</var> and following an optimal policy thereafter.</p>
+
+<p>If we regard the parameter <var>w</var><sub><var>ik</var></sub> as the expected return for action <var>a</var><sub><var>k</var></sub> from the states which are detected by the associated detector, <var>f</var><sub><var>i</var></sub>, then we might sum the errors over states as follows:</p>
+
+<div class="math" id="eq-34" style="margin: 2.0pt 0 0.0pt 122.7pt"><img src="../figures/p152-eq-34.svg" style="width: 320.7pt" alt="X∗2 X Err(k) = (υ1(s, ak) − wik) fi(s) (34) is"></div>
+
+<p>Notice that <a class="xref" href="#eq-34">Equation 34</a> sums the errors “democratically,” giving equal weight to each state.
+If we decide that our error equation should give more emphasis to states which occur more frequently, we could include the probability of the state under our sampling policy, <var>π</var> :</p>
+
+<div class="math" id="eq-35" style="margin: 12.0pt 0 3.3pt 108.0pt"><img src="../figures/p152-eq-35.svg" style="width: 335.3pt" alt="X∗2 X Err(k) = Pπ(s)(υ1(s, ak) − wik) fi(s) (35) is"></div>
+
+<p>Equations <a class="xref" href="#eq-34">34</a> and <a class="xref" href="#eq-35">35</a> only compare the value of <var>w</var><sub><var>ik</var></sub> against the expected returns for the set <var class="cal">𝒮</var><sub><var>f</var></sub><sub><var>i</var></sub>, since <var>f</var><sub><var>i</var></sub>(<var>s</var>) = 0 everywhere else.
+In essence, these equations sum the “regional errors” of the action values.
+If we care most about the total system error, we might define the error as the difference between the true return for (<var>s, a</var><sub><var>k</var></sub>) and</p>
+
+<div class="math" style="margin: 2.6pt 0 2.0pt -2.7pt"><img src="../figures/p152-3.svg" style="width: 446.0pt" alt="our system estimate, Q(s, ak) = w f (s). This can take the form of the familiar Piiki"></div>
+
+<p class="noindent">mean-squared error equation:</p>
+
+<div class="math" id="eq-36" style="margin: 12.0pt 0 4.0pt 116.0pt"><img src="../figures/p152-eq-36.svg" style="width: 327.3pt" alt="X∗2 Err(k) = Pπ(s)(υ1(s, ak) − Q(s, ak)) (36) s"></div>
+
+<p class="runs-on">Thus there are many ways of defining the error in the action values.
+We choose an</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

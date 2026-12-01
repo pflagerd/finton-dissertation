@@ -1,0 +1,120 @@
+/* reader.css: everything around the printed page. The page itself is in
+   dissertation.css; this file is the desk, the page-turn arrows and the notes. */
+
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#d9d6cf, #23262d);
+  --bar: light-dark(#f6f4ef, #15171c);
+  --bar-ink: light-dark(#22252b, #e9eaee);
+  --muted: light-dark(#5b606b, #a3a8b4);
+  --edge: light-dark(#bfbab0, #3a3e48);
+  --card: light-dark(#ffffff, #1b1e24);
+  --ink: light-dark(#1d2026, #e9eaee);
+  --mark: rgba(255, 207, 51, 0.38);     /* highlighter on the page; the page is always white */
+  --mark-on: rgba(255, 207, 51, 0.8);
+  --tab: #e8b400;
+  --link: light-dark(#0b57a4, #8cc4ff);
+  --ui: system-ui, -apple-system, "Segoe UI", "Noto Sans", Ubuntu, sans-serif;
+}
+
+html, body { margin: 0; }
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 20px;
+  padding: 0 0 48px;
+  overflow-x: clip;
+}
+
+/* Page-turn arrows (built by reader.js so the page files stay clean).
+   Each is a link filling a full-height strip beside the sheet; the chevron in it
+   stays invisible until the pointer is over the strip. reader.js sets the
+   strips' --turn-* positions from where the sheet sits. */
+.turn {
+  position: fixed; top: 0; bottom: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bar-ink); opacity: 0; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.turn-prev { left: var(--turn-prev-left, 0); width: var(--turn-prev-w, 72px); }
+.turn-next { left: var(--turn-next-left, calc(100% - 72px)); width: var(--turn-next-w, 72px); }
+.turn svg { width: 48px; height: 96px; fill: none; stroke: currentColor; stroke-width: 7;
+  stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+.turn:hover, .turn:focus-visible { opacity: 0.55; }
+.turn:hover:active { opacity: 0.85; }
+.turn:focus-visible { outline: none; }
+.turn:focus-visible svg { outline: 3px solid var(--tab); outline-offset: 6px; border-radius: 8px; }
+/* Touch screens have no hover: keep the chevrons faintly visible there. */
+@media (hover: none) { .turn { opacity: 0.3; } .turn svg { width: 32px; height: 64px; } }
+.term:focus-visible, [data-note]:focus-visible, .note:focus-visible {
+  outline: 3px solid var(--tab); outline-offset: 2px;
+}
+
+/* The page on the desk. On narrow screens reader.js scales it with --fit. */
+.sheet {
+  margin-top: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 24px rgba(0, 0, 0, 0.12);
+  zoom: var(--fit, 1);
+}
+.sheet.overfull { background-image: linear-gradient(to bottom, transparent calc(11in - 1px), #d33 calc(11in - 1px), #d33 11in, transparent 11in); }
+
+/* Marked phrases. A background highlight doesn't change line breaks. */
+.term { color: inherit; text-decoration: none; background: var(--mark); border-radius: 1.5px; cursor: help; }
+.term:hover, .term.on { background: var(--mark-on); }
+[data-note] { cursor: help; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 4px; }
+[data-note]:hover, [data-note].on { outline-color: var(--tab); }
+body.marks-off .term { background: none; cursor: auto; }
+body.marks-off [data-note] { outline: none; cursor: auto; }
+
+/* Notes: a list under the page, or a margin column beside it on wide screens. */
+.notes { width: min(8.5in, calc(100vw - 32px)); }
+.notes:empty, .notes:not(:has(.note)) { display: none; }
+.note {
+  background: var(--card); color: var(--ink); border: 1px solid var(--edge); border-radius: 10px;
+  padding: 12px 14px; margin: 0 0 12px; font-size: 14.5px; line-height: 1.45;
+}
+.note.on { border-color: var(--tab); box-shadow: 0 0 0 2px var(--tab); }
+.note h3 { margin: 0 0 6px; font-size: 15.5px; line-height: 1.25; }
+.note h3 .n {
+  display: inline-block; min-width: 20px; height: 20px; margin-right: 7px; border-radius: 10px;
+  background: var(--tab); color: #1d2026; font-size: 12px; line-height: 20px; text-align: center;
+}
+.note p { margin: 0 0 8px; }
+.note ul { margin: 0 0 8px; padding-left: 18px; }
+.note li { margin: 3px 0; font-size: 13.5px; }
+.note a { color: var(--link); overflow-wrap: anywhere; }
+.note .see { color: var(--muted); font-size: 13.5px; margin: 0; }
+.note var { font-family: "CMU Serif", serif; font-size: 1.1em; }
+
+@media (min-width: 1360px) {
+  /* The column gap leaves room for the right-hand arrow between page and notes. */
+  body { grid-template-columns: 8.5in 300px; justify-content: center; align-items: start; column-gap: 120px; }
+  .notes { position: relative; width: 300px; align-self: stretch; }
+  .notes .note { position: absolute; left: 0; right: 0; }
+}
+
+/* Popover shown when hovering or tapping a marked phrase */
+.pop {
+  position: absolute; z-index: 40; width: min(340px, calc(100vw - 24px));
+  background: var(--card); color: var(--ink); border: 1px solid var(--edge); border-radius: 10px;
+  padding: 12px 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); font: 14.5px/1.45 var(--ui);
+}
+.pop[hidden] { display: none; }
+.pop h3 { margin: 0 0 6px; font-size: 15.5px; }
+.pop p { margin: 0 0 8px; }
+.pop ul { margin: 0 0 8px; padding-left: 18px; }
+.pop li { margin: 3px 0; font-size: 13.5px; }
+.pop a { color: var(--link); overflow-wrap: anywhere; }
+.pop .see { color: var(--muted); font-size: 13.5px; margin: 0; }
+.pop .n { display: none; }
+
+@media print {
+  body { display: block; background: none; padding: 0; }
+  .turn, .notes, .pop { display: none !important; }
+  .term { background: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .term, .note { transition: background 0.15s, box-shadow 0.15s; } }

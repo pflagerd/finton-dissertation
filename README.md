@@ -1,0 +1,169 @@
+# Finton dissertation as hand-editable web pages
+
+David J. Finton, *Cognitive Economy and the Role of Representation in On-Line Learning*,
+PhD dissertation, University of Wisconsin–Madison, 2002.
+
+Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
+**One HTML file per PDF page**, so pagination matches the PDF.
+
+## Layout (open the folder as a WebStorm project)
+
+| Path | What it is |
+|---|---|
+| `index.html` | The way in: sends the browser straight to the cover, `pages/p001.html`. The printed Contents is `pages/p005.html`. |
+| `pages/p001.html` … `pages/p265.html` | One file per PDF page, all 265. Edit these. PDF 1–2 are the title and copyright pages, 3–13 the front matter (printed i–xi), 14–265 printed pages 1–252. |
+| `figures/` | Vector SVG cut-outs of figures, tables and display equations for PDF pages 46 onward (see below). |
+| `css/dissertation.css` | The printed page: letter-size sheet, margins, Computer Modern type, headings, maths, tables. |
+| `css/reader.css` | The desk around the page: page-turn arrows, highlight marks, notes, pop-ups. |
+| `js/reader.js` | ES module loaded by every page: page-turn arrows, arrow-key paging, notes, fit-to-screen, overfull-page warning. |
+| `js/pages.js` | ES module: the page list and section headings. Generated; see below. |
+| `fonts/` | CMU Serif and CMU Sans Serif (WOFF2), SIL Open Font License (`fonts/OFL.txt`). |
+| `tools/convert.py` | Turns PDF pages into page files. Made every page except Chapter 1. |
+| `tools/link_xrefs.py` | Turns "Figure 12", "Table 3", "Equation 44", "Section 5.2", "Chapter 6" and "[27]" into links. |
+| `tools/make_pages_list.py` | Rebuilds `js/pages.js` after you add or remove page files. |
+
+## Running it
+
+The pages load `js/reader.js` as an ES module, and browsers refuse modules from `file://`
+pages, so serve the folder over HTTP. Either:
+
+- **WebStorm**: right-click `index.html` → *Open in Browser*. WebStorm's built-in server
+  serves the project (http://localhost:63342/…). Docs:
+  <https://www.jetbrains.com/help/webstorm/configuring-browsers.html>
+- **Terminal**, from this folder:
+
+  ```bash
+  python3 -m http.server 8000 --bind 127.0.0.1
+  ```
+
+  - `-m http.server` runs the small web server in Python's standard library.
+  - `8000` is the port to listen on.
+  - `--bind 127.0.0.1` listens on this computer only, so nobody else on the network can reach it.
+
+  Then open <http://127.0.0.1:8000/>. Ctrl+C stops it.
+  Docs: <https://docs.python.org/3/library/http.server.html>
+
+Why modules need a server: <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules>
+
+## Turning pages
+
+Every page has two large chevrons, one each side of the sheet: the left one goes to the
+previous page, the right one to the next. Each sits in a full-height strip beside the page
+and stays invisible until the pointer is over that strip; clicking anywhere in the strip
+turns the page. The cover has only the right one and the last page only the left one.
+On touch screens, which have no hover, both show faintly all the time. The keyboard's
+left and right arrow keys turn pages too, as do Page Up at the top of a page and
+Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrows`) and the
+`.turn` rules in `css/reader.css`.
+
+## Adding a note
+
+In a page file, wrap the phrase:
+
+```html
+<a class="term" href="#n-value-function">action value function</a>
+```
+
+and add the note to the `<section class="notes">` at the bottom of the same file:
+
+```html
+<aside class="note" id="n-value-function">
+  <h3>Action value function</h3>
+  <p>Plain-words explanation. Any HTML works here: links, <var>Q</var>(<var>s, a</var>), lists, images.</p>
+  <ul class="links">
+    <li><a href="https://…">Source, and what it is</a></li>
+  </ul>
+  <p class="see"><a href="p026.html#table-2">See Table 2</a></p>
+</aside>
+```
+
+For a figure, table or equation, put `data-note="n-name"` on the element instead.
+The reader numbers the notes, shows each as a pop-up on hover, tap or keyboard focus, and
+lines them up in the margin on wide screens (a list under the page on narrow ones).
+The browser console warns about a mark with no note, or a note with no mark.
+
+## Keeping a page to one sheet
+
+Text reflows, so a long note *inside the text* or an edit can push words past the bottom.
+The sheet then grows instead of hiding text, a red line marks where the paper ends, and the
+browser console says by how much. Notes in the `<aside>`s never affect the page.
+
+## Markup conventions
+
+- `<p>` is an indented paragraph; `class="noindent"` follows a heading; `class="cont"` is a
+  paragraph carried over from the previous page; `class="runs-on"` carries on overleaf
+  (its last line stays justified).
+- Maths is HTML: `<var>` for italic letters, `<sub>`/`<sup>`, and
+  `<span class="ss"><sup>∗</sup><sub>1</sub></span>` for a superscript stacked over a subscript.
+- `<span class="sf">up</span>` is the sans-serif type David uses for action names.
+- Paragraphs are written one sentence per line so edits and diffs stay readable;
+  a line break in HTML is just a space.
+- Figures 1 and 2 are inline SVG drawn from the PDF's own coordinates (1 SVG unit = 1 pt).
+  Tables 1 and 2 are HTML tables, generated from the rules in the text and checked
+  against the PDF.
+
+## How the pages were made
+
+- **Chapter 1 (PDF 14–45)** was converted and then finished by hand: Figures 1 and 2 are
+  inline SVG and Tables 1 and 2 are HTML tables. Don't regenerate these pages.
+- **Everything else** came from `tools/convert.py`. Running text is plain HTML as in Chapter 1.
+  Anything plain HTML text can't carry well (figures, tables, the algorithm boxes, display
+  equations) is cut out of the PDF as a vector SVG in `figures/` and placed with an `<img>`
+  at the printed position and size. Each `<img>` has the text it contains as `alt` text.
+  Replace any of them with hand-written HTML or inline SVG whenever you like.
+- Figures and tables are `<figure class="pdf figure" id="figure-23">` (or `table`, `id="table-10"`)
+  with a `<figcaption>`; display equations are `<div class="math" id="eq-58">`.
+- **Contents, List of Tables, List of Figures** (PDF 5–13) are generated lists: each entry
+  links to its page and heading, figure or table, with dot leaders drawn by CSS.
+- **Cross-references** in the text are `<a class="xref">` links. They read like the printed
+  text, with a dotted underline. `tools/link_xrefs.py` adds them and is safe to re-run.
+
+### Regenerating pages
+
+Needs poppler-utils, Python 3, Pillow, NumPy and pdfminer.six (all open source). On Kubuntu:
+
+```bash
+sudo apt install poppler-utils python3-pil python3-numpy python3-pdfminer
+```
+
+- `poppler-utils` gives `pdftohtml`, `pdftotext`, `pdftoppm` and `pdftocairo`, which read the
+  text, its positions and fonts, render pages, and cut out the SVGs. <https://poppler.freedesktop.org/>
+- `python3-pil` is Pillow (image reading): <https://pillow.readthedocs.io/>
+- `python3-numpy` is NumPy (finding drawn ink on the page): <https://numpy.org/doc/stable/>
+- `python3-pdfminer` should be pdfminer.six, used to put back symbols `pdftohtml` drops
+  (most of the ε's). I'm going from memory on the Ubuntu package name, so check with
+  `apt show python3-pdfminer` first. Its docs: <https://pdfminersix.readthedocs.io/>
+
+Then, from this folder:
+
+```bash
+python3 tools/convert.py ~/Downloads/dissertation.pdf 46 265 --force
+python3 tools/convert.py ~/Downloads/dissertation.pdf 1 13 --force
+python3 tools/link_xrefs.py
+python3 tools/make_pages_list.py
+```
+
+- `tools/convert.py PDF FIRST LAST` converts PDF pages FIRST to LAST; it runs the poppler tools
+  itself. Without `--force` it skips pages that already exist, so your edits are safe;
+  `--force` overwrites them. Run the chapters before 1–13 so the contents can find its anchors.
+- `tools/link_xrefs.py` links cross-references on PDF pages 46–265 (give `FIRST LAST` to change that).
+- `tools/make_pages_list.py` rebuilds `js/pages.js`.
+
+## Where it differs from the PDF
+
+- Line breaks and hyphenation are the browser's, not TeX's, so lines end at different words.
+  Page breaks are kept, because each page is its own file.
+- CMU Serif is the 10 pt design of Computer Modern; David's PDF used the 12 pt design, which is a
+  little narrower. The type is set at 11.5 pt so the lines hold about the same text; it looks
+  very slightly smaller than the print. Change `--size` in `css/dissertation.css` to taste.
+- Maths uses the ordinary italic rather than TeX's maths italic, so spacing and a few letter shapes in formulas differ slightly.
+- Figure labels use Nimbus Sans or Liberation Sans in place of Helvetica.
+- Figures, tables, algorithm boxes and display equations on pages 46 onward are pictures
+  (vector SVG cut from the PDF), not text: they're sharp at any zoom but can't be searched or
+  restyled until replaced by hand. A few plots are large (`p230-1.svg` is about 3 MB).
+- About 1 in 4 of the converted pages (62 of 233, measured in WeasyPrint) set their last line
+  lower than the PDF does, because the browser's type sets slightly looser than TeX's. The worst
+  ends 10.75 in down the 11 in sheet, so it eats into the bottom margin but nothing is cut off.
+  If an edit pushes a page past the paper, the sheet grows and the reader shows a red line.
+- A handful of symbols with accents or slashes inside cut-outs' alt text may read oddly
+  (`¨ θ`); the pictures themselves are exact.

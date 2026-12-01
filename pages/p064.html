@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 51 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="64" data-printed-page="51">
+<main class="sheet">
+<div class="folio">51</div>
+
+<h3 id="sec-2-2-3"><span class="secno">2.2.3</span> Theoretical convergence</h3>
+
+<p class="noindent">Watkins and Dayan (1992) proved that Q-learning converges to the optimal action-values with probability 1, under the following conditions.</p>
+
+<p class="noindent"><b>Given:</b> The task is a finite Markov decision process, meaning that <var class="cal">𝒮</var> and <var class="cal">𝒜</var> are finite</p>
+
+<div class="math" style="margin: 3.3pt 0 9.3pt 52.0pt"><img src="../figures/p064-1.svg" style="width: 191.3pt" alt="sets and the Markov property holds;"></div>
+
+<ol>
+  <li class="cont"><b>. . .</b> the rewards, <var>r</var><sub><var>t</var></sub>, are bounded, meaning that there exists some positive number</li>
+</ol>
+
+<div class="math" style="margin: 2.6pt 0 8.0pt 52.0pt"><img src="../figures/p064-2.svg" style="width: 151.3pt" alt="c for which |rt| ≤ c, for all t;"></div>
+
+<ol>
+  <li class="cont"><b>. . .</b> the action values are represented discretely; that is, the values <var>Q</var>(<var>s, a</var>) are</li>
+</ol>
+
+<div class="math" style="margin: 4.0pt 0 8.6pt 52.0pt"><img src="../figures/p064-3.svg" style="width: 262.0pt" alt="stored separately for each combination of s and a;"></div>
+
+<ol>
+  <li class="cont"><b>. . .</b> updates are performed according to <a class="xref" href="p057.html#eq-5">Equation 5, </a>with discount rate <var>γ</var> such</li>
+</ol>
+
+<div class="math" style="margin: 4.0pt 0 9.3pt 52.0pt"><img src="../figures/p064-4.svg" style="width: 84.7pt" alt="that 0 ≤ γ &amp;lt; 1;"></div>
+
+<ol>
+  <li class="cont"><b>. . .</b> each combination of state and action (<var>s, a</var>) is visited infinitely often, although</li>
+</ol>
+
+<div class="math" style="margin: 4.0pt 0 8.6pt 52.0pt"><img src="../figures/p064-5.svg" style="width: 221.3pt" alt="not necessarily in any particular sequence;"></div>
+
+<ol>
+  <li class="cont"><b>. . .</b> the learning rate, <var>α</var><sub><var>t</var></sub>, is chosen so that 0 ≤ <var>α</var><sub><var>t</var></sub> <var>&lt;</var> 1.
+In addition, <var>α</var><sub><var>t</var></sub> decreases</li>
+</ol>
+
+<div class="math" style="margin: 3.3pt 0 4.6pt 52.0pt"><img src="../figures/p064-6.svg" style="width: 105.3pt" alt="in a particular way:"></div>
+
+<div class="math" style="margin: 4.6pt 0 5.3pt 58.0pt"><img src="../figures/p064-7.svg" style="width: 362.7pt" alt="th Let t(i, s, a) represent the time of the i experience of the pair (s, a)."></div>
+
+<div class="math" style="margin: 5.3pt 0 10.6pt 58.0pt"><img src="../figures/p064-8.svg" style="width: 269.3pt" alt="α = ∞ and α2 &amp;lt; ∞, for all s and a. Pit(i,s,a)it(i,s,a) P"></div>
+
+<p class="noindent"><b>Then:</b> <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>) → <var>Q</var><sup>∗</sup>(<var>s, a</var>), as <var>t</var> → ∞, with probability 1.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 4 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="17" data-printed-page="4">
+<main class="sheet">
+<div class="folio">4</div>
+
+<p class="cont">contributions and outlines the following chapters.</p>
+
+<h2 id="sec-1-2"><span class="secno">1.2</span> Reinforcement Learning</h2>
+
+<h3 id="sec-1-2-1"><span class="secno">1.2.1</span> A qualitative introduction</h3>
+
+<p class="noindent">In a <a class="term" href="#n-rl">reinforcement learning task</a>, an agent faces the world without a script; it must explore its environment and experiment in order to learn what to do when it faces different situations.
+Although it does not have a teacher, the agent does receive rewards or reinforcements from time to time.
+Unfortunately, there can be long delays between an action and the resulting reward; as a result, the agent faces a difficult <a class="term" href="#n-credit"><em>credit-assignment problem</em></a> in determining which action was responsible for a negative reward, and what it should have done differently.
+Learning an effective representation can be a profoundly difficult task in this paradigm.</p>
+
+<p>Reinforcement learning is an important field of study for two reasons.
+First, it may lead to a better understanding of cognition in general, by providing a quantitative model for the analysis of goal-seeking behavior and intelligent adaptation.
+This model grounds the values of the agent’s actions in the rewards it receives from its environment as a result of the actions it chooses.
+Second, reinforcement learning studies may show us how to make software more useful by allowing it to adapt to the needs of a task instead of having to be explicitly programmed for each narrowly-defined set of circumstances.</p>
+
+<h3 id="sec-1-2-2"><span class="secno">1.2.2</span> The distinguishing characteristic</h3>
+
+<p class="runs-on noindent">The distinguishing characteristic of reinforcement learning is the type of feedback given to the agent—not the type of algorithm or representation employed by the agent.
+In</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+<aside class="note" id="n-rl">
+  <h3>Reinforcement learning</h3>
+  <p>A way for a program to learn by doing. It tries actions, gets back an occasional score (the reward), and slowly works out which choices lead to more reward over time. Nobody tells it the right answer; it only hears how well things went, often much later.</p>
+  <ul class="links">
+    <li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, <cite>Reinforcement Learning: An Introduction</cite>, 2nd ed. (free full text)</a></li>
+  </ul>
+  <p class="see">David cites this book as [53] in his bibliography (printed page 251).</p>
+</aside>
+<aside class="note" id="n-credit">
+  <h3>The credit-assignment problem</h3>
+  <p>When a reward finally arrives, which of the many earlier moves earned it? A chess win comes after forty moves; most were routine and one or two decided the game. Working out how to share the credit (or blame) backwards in time is the core difficulty of learning from delayed rewards.</p>
+  <ul class="links">
+    <li><a href="https://courses.csail.mit.edu/6.803/pdf/steps.pdf">Minsky, “Steps Toward Artificial Intelligence” (1961), which named the problem</a></li>
+  </ul>
+  <p class="see">Sutton’s 1984 thesis on temporal credit assignment is [51] in the bibliography (printed page 251).</p>
+</aside>
+</section>
+</body>
+</html>

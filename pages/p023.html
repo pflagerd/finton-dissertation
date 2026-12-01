@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 10 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="23" data-printed-page="10">
+<main class="sheet">
+<div class="folio">10</div>
+
+<p class="cont">idea what its goal is, apart from the rewards it receives: when the agent enters state <var>G</var>, it is given a positive reward of +1 and the episode ends; when it takes an action which moves it against the enclosing wall it receives a reward of −1, but its position remains the same.
+Otherwise the agent’s reward is 0, and its actions move it one cell across the grid.</p>
+
+<p>Since the agent has no teacher to focus its attention, it learns by stumbling along from its start state until it hits the goal state.
+If it is extremely lucky, its first attempt may be an optimal path to the goal, say, <span class="sf">right, right, down</span>, or <span class="sf">down, right, right</span>.
+More likely, the agent conducts a random walk: it retraces its steps a few times, hits the wall several times, and finally stumbles upon the goal.
+How can the agent discover a good policy, which produces one of the optimal paths to the goal?
+This is the problem of reinforcement learning.
+In general, the agent needs to learn the best action to take from any state it finds itself in.
+The standard way of doing this is for the agent to learn the action values, as it observes the results of its actions in the grid.</p>
+
+<p class="runs-on">Notice that the goals of the problem depend on the rewards.
+Changing the reward function changes the nature of the task.
+For example, we could change the nature of the task from <em>goal-seeking</em> to <em>failure-avoidance</em> by changing the reward function and list of terminal states: Punish the agent with a reward of −1 whenever it hits one of the outer cells, and otherwise give no reward.
+(That is, the reward is zero for all actions which leave the agent within the “safe” interior—cells [2, 2], [3, 2], [4, 2], [2, 3], [3, 3], [4, 3]).
+Now the agent’s objective is to avoid the exterior of the grid.
+If we also specify that the outer cells are terminal but that <var>G</var> is no longer a special terminal cell, the agent’s initial episodes will usually result in a failed episode, as it eventually wanders into one of the outer cells.
+The optimal policy is to wander about in the interior of</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

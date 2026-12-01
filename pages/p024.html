@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 11 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="24" data-printed-page="11">
+<main class="sheet">
+<div class="folio">11</div>
+
+<p class="cont">the grid.
+Because most of the agent’s initial efforts appear to lead to failure, finding important features can be especially difficult in failure-avoidance tasks.
+Although the agent never receives positive feedback (it can never “win”), it can eventually learn that some actions postpone failure indefinitely.</p>
+
+<p>In order to know which action to take from a particular state, the agent needs to know which action will lead to the best reward in the long run.
+The agent can select its actions intelligently by constructing an action value function, <var>Q</var>(<var>s, a</var>), which measures the “goodness” of individual actions.
+This function should indicate the total reward the agent will receive if it takes action <var>a</var> from state <var>s</var>, acting optimally thereafter.
+In addition, the function should give higher weight to rewards which come sooner rather than later.</p>
+
+<p>Suppose that as a consequence of taking action <var>a</var> from state <var>s</var>, the agent experiences the reward <var>r</var>(<var>s, a</var>) from the environment and ends up in state <var>s</var><sub>1</sub>.
+From each successive state <var>s</var><sub><var>i</var></sub>, suppose that the agent selects the action with greatest reward, which we will denote <var>a</var><span class="ss"><sup>∗</sup><sub><var>i</var></sub></span>.
+The sequence of rewards experienced by the agent is</p>
+
+<p class="equation"><var>r</var>(<var>s, a</var>)<var>, r</var>(<var>s</var><sub>1</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>1</sub></span>)<var>, r</var>(<var>s</var><sub>2</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>2</sub></span>)<var>, r</var>(<var>s</var><sub>3</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>3</sub></span>)<var>, . . </var>.</p>
+
+<p class="noindent">Let <var>γ &lt</var>; 1 be a discount factor to be applied to the rewards.
+We define the action value <var>Q</var>(<var>s, a</var>) as the sum of discounted rewards resulting from taking action <var>a</var> and then choosing the best possible actions for the rest of the episode:</p>
+
+<p class="equation"><var>Q</var>(<var>s, a</var>) = <var>r</var>(<var>s, a</var>) + <var>γr</var>(<var>s</var><sub>1</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>1</sub></span>) + <var>γ</var><sup>2</sup><var>r</var>(<var>s</var><sub>2</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>2</sub></span>) + <var>γ</var><sup>3</sup><var>r</var>(<var>s</var><sub>3</sub><var>, a</var><span class="ss"><sup>∗</sup><sub>3</sub></span>) + · · ·</p>
+
+<p class="noindent">This sum is called a <em>return.</em>
+If action <var>a</var> is optimal, then <var>Q</var>(<var>s, a</var>) is equivalent to the maximum return from <var>s</var>, because the remaining actions, <var>a</var><span class="ss"><sup>∗</sup><sub><var>i</var></sub></span>, are optimal.</p>
+
+<p class="runs-on">The next chapter develops a more sophisticated definition of action values, in which the rewards and the state transitions may both be stochastic, but this simpler definition</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

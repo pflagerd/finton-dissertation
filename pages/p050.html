@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 37 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="50" data-printed-page="37">
+<main class="sheet">
+<div class="folio">37</div>
+
+<h3 id="sec-2-1-2"><span class="secno">2.1.2</span> Common assumptions</h3>
+
+<p class="noindent">These basic elements define the most general reinforcement learning problem, but most of the research makes some additional assumptions.
+These include assumptions about the task itself, as well as our criteria for optimal behavior and our standards for judging the success of a reinforcement learning agent.
+The rest of the dissertation will make the following assumptions.</p>
+
+<p class="noindent"><b>Number of states and actions</b> In general, <var class="cal">𝒮</var> may contain an infinite number of</p>
+
+<blockquote><p>states, as is the case with tasks having continuous state spaces.</p></blockquote>
+
+<ol>
+  <li class="cont">Assume that <var class="cal">𝒜</var> is a small, finite set of actions.
+Since <var class="cal">𝒜</var>(<var>s</var><sub><var>t</var></sub>) is a subset of <var class="cal">𝒜</var>, the task may constrain the actions which the agent can take from particular states.
+For example, a chess task might incorporate a legal-move filter so that the agent only needs to choose among legal moves.</li>
+</ol>
+
+<p class="noindent"><b>Markov property</b> Assume that the task is Markov: the environment’s response to the</p>
+
+<ol>
+  <li class="cont">agent at time <var>t</var> + 1 depends only on the situation at time <var>t</var>, instead of depending on the entire past history of the agent.
+Therefore, we may write the transition probability for arriving in state <var>s</var><sup>0</sup> as a function of the preceding state and action, ignoring the previous history of the agent:</li>
+</ol>
+
+<div class="math" style="margin: 8.6pt 0 8.0pt 142.7pt"><img src="../figures/p050-1.svg" style="width: 184.7pt" alt="𝒫ass0 = Pr{st+1 = s0 | st = s, at = a}"></div>
+
+<ol>
+  <li class="cont">We could also rewrite the reinforcement probabilities in the same way, but it will be more helpful to deal with the expectation of the reinforcement.
+Therefore define the expectation of the reinforcement given to the agent after it takes action <var>a</var> from state <var>s</var> and arrives in state <var>s</var><sup>0</sup>, as follows:</li>
+</ol>
+
+<div class="math" style="margin: 8.0pt 0 0.0pt 131.3pt"><img src="../figures/p050-2.svg" style="width: 208.0pt" alt="ℛass0 = E{rt+1 | st = s, at = a, st+1 = s0}"></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

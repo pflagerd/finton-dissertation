@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 12 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="25" data-printed-page="12">
+<main class="sheet">
+<div class="folio">12</div>
+
+<p class="cont">will suffice for a demonstration.
+We can calculate the action values for our grid task as follows.
+First, calculate the maximum return possible for each cell.
+This is easy to calculate because of the following considerations.
+The only rewards in this task are +1 for the actions which lead to <var>G</var>, and −1 for the actions which result in a collision with the wall.
+From any cell, there is always a path which leads to <var>G</var> without collisions with the wall; therefore, the maximum return will always be positive.
+Furthermore, on an optimal path the agent will only experience reward on its final move to the goal state.
+Therefore, the return for an optimal path will simply be the reward (+1), discounted according to its distance into the future.
+For example, consider the cells which border <var>G</var> on its top, bottom, left and right edges.
+Since these cells are one step away from <var>G</var>, the agent may move from any of them directly to <var>G</var>, producing a maximum return of +1.
+Next, consider the cells which are one step away from one of the cells bordering <var>G</var>. Since these cells are two actions away from <var>G</var>, their maximum return will be the reward (0) for the action to the cell bordering <var>G</var>, plus <var>γ</var> times the reward (+1) for moving from the border cell to <var>G</var>. This adds up to a return of <var>γ</var>.
+The cells whose shortest path to <var>G</var> is three steps will have a maximum action value of <var>γ</var><sup>2</sup>, because the only non-zero reward will still be the final one in the path, but this time it is discounted by an extra factor of <var>γ</var> because it is one step further in the future.
+In the same way, we can calculate the maximum returns for the remaining cells, as shown in Table 1.</p>
+
+<figure id="table-1" style="margin: 13pt 0 0">
+<table class="returns">
+  <tr><td><var>γ</var><sup>4</sup></td><td><var>γ</var><sup>3</sup></td><td><var>γ</var><sup>2</sup></td><td><var>γ</var></td><td><var>γ</var><sup>2</sup></td></tr>
+  <tr><td><var>γ</var><sup>3</sup></td><td><var>γ</var><sup>2</sup></td><td><var>γ</var></td><td>1</td><td><var>γ</var></td></tr>
+  <tr><td><var>γ</var><sup>2</sup></td><td><var>γ</var></td><td>1</td><td><var>G</var></td><td>1</td></tr>
+  <tr><td><var>γ</var><sup>3</sup></td><td><var>γ</var><sup>2</sup></td><td><var>γ</var></td><td>1</td><td><var>γ</var></td></tr>
+</table>
+<figcaption>Table 1: Maximum returns</figcaption>
+</figure>
+
+<p class="runs-on">Given the maximum returns, it is easy to calculate the action values for the grid.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

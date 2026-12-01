@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 98 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="111" data-printed-page="98">
+<main class="sheet">
+<div class="folio">98</div>
+
+<p class="cont">The corresponding recognition set is <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> = {(1, 4), (2, 4), (3, 4)}.
+The preferred action set for all the states in <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> is {<span class="sf">right</span>}; therefore, <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> is a pure set.
+The detector <var>f</var><sub>3</sub> is similar to <var>f</var><sub>1</sub>, except that its recognition set consists of the cells in the right column of the grid: <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> = {(4, 1), (4,2), (4, 3)}.
+Since the preferred action set for all states in <var>f</var><sub>3</sub> is {<span class="sf">up</span>}, <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> is also a pure set.</p>
+
+<p>The detector <var>f</var><sub>2</sub> covers the interior cells of the grid; <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> = {(<var>x, y</var>) : <var>x &lt;</var> 4<var>, y &lt;</var> 4}.
+With a discrete representation, this group of states would appear to be a pure set, since either action is equally good for any of these states.
+But the groupings of states into <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> and <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub> cause the agent to see a different set of action values in the interior states, and <var class="cal">𝒮</var><sub><var>f</var></sub><sub>2</sub> will usually be a <em>mixed set.</em>
+How this occurs illustrates some of the effects of state generalization.
+The key idea is that the agent’s action values are shared among all states included in a generalized state.
+The action values seen by the agent are the ones stored for the generalized states, not the actual values for individual states.
+Therefore, to the agent, the apparent value of <var>Q</var>((1, 4), <span class="sf">right</span>) = <var>Q</var>((3, 4), <span class="sf">right</span>) = <var>Q</var>(<var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, <span class="sf">right</span>).</p>
+
+<p class="runs-on">Consider the cell (1, 3), which is on the left edge of the grid, and just below the top row.
+Even though both actions carry the same expectation of reward from (1, 3), state generalization makes moving <span class="sf">up</span> appear more promising than moving <span class="sf">right</span>.
+Since the agent can only enter the goal state from a state covered by <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> or <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub>, the apparent action values at (1, 3) depend on how quickly the corresponding actions lead the agent to either of these regions.
+In cell (1,3), the difference between moving <span class="sf">up</span> and moving <span class="sf">right</span> is that moving <span class="sf">up</span> immediately takes the agent into the generalized state <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub>, which appears to set the stage for success.
+Moving <span class="sf">right</span> simply delays the agent’s entry into either <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> or <var class="cal">𝒮</var><sub><var>f</var></sub><sub>3</sub>.
+This delay appears to be a wasted move; the value of entering <var class="cal">𝒮</var><sub><var>f</var></sub><sub>1</sub> appears to be the same, whether the agent enters the region from (1, 3) or from (2, 3)</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

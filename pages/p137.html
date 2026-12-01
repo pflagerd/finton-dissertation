@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 124 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="137" data-printed-page="124">
+<main class="sheet">
+<div class="folio">124</div>
+
+<p class="cont">without presenting any immediate reward.
+Therefore, the value for each of these nonterminal actions is simply the final reward for the episode (which is 1 under an optimal policy), discounted according to the number of steps needed to reach the goal.
+Thus <var>Q</var>((2, 4), <span class="sf">right</span>) = <var>Q</var>((3, 3), <span class="sf">right</span>) = <var>Q</var>((3, 3), <span class="sf">up</span>) = <var>Q</var>((4, 2), <span class="sf">up</span>) = <var>γ</var>, because each of these actions sets the stage for us to move to the goal state in the next step. For the states which occur earlier, we will have <var>Q</var>((<var>x, y</var>)<var>, a</var><sub><var>i</var></sub>) = <var>γ</var><sup><var>k</var></sup><sup>−</sup><sup>1</sup>, where <var>k</var> is the number of actions required to reach the goal from that state.
+Setting the discount factor <var>γ</var> = 0.9, the values for the action <span class="sf">up</span> are given by <a class="xref" href="#table-3">Table 3 and </a>the values for the action <span class="sf">right</span> are given by <a class="xref" href="#table-4">Table 4</a>.</p>
+
+<figure class="pdf table" id="table-3" style="margin: 2.6pt 0 19.3pt">
+<img src="../figures/p137-table-3.svg" style="width: 161.3pt; margin-left: 139.3pt" alt="−1 −1 −1 — 0.729 0.810 0.900 1 0.656 0.729 0.810 0.900 0.590 0.656 0.729 0.810">
+<figcaption style="margin-top: 0.6pt">Table 3: Action values for <span class="sf">up</span>—discrete state representation</figcaption>
+</figure>
+
+<figure class="pdf table" id="table-4" style="margin: 16.6pt 0 20.6pt">
+<img src="../figures/p137-table-4.svg" style="width: 149.3pt; margin-left: 146.0pt" alt="0.810 0.900 1 — 0.729 0.810 0.900 −1 0.656 0.729 0.810 −1 0.590 0.656 0.729 −1">
+<figcaption style="margin-top: 0.6pt">Table 4: Action values for <span class="sf">right</span>—discrete state representation</figcaption>
+</figure>
+
+<p class="runs-on">So we have computed the action values, which represent the expectation of reward for individual states.
+Next, we will consider a coarse partitioning of the state-space and see how this changes the action values.
+Instead of considering the values <var>Q</var>(<var>s, a</var>) for individual states <var>s</var>, we will calculate the expected reward for <em>regions</em> of states, since our new representation will not allow us to store distinct action values for the states within a partitioned region.
+We will find that the expected reward depends on our definition of the observed values, <var>&lt; s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub> <var>&gt; </var>.
+To avoid confusion, we will write <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var>) for the</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

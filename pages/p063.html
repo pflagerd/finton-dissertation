@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 50 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="63" data-printed-page="50">
+<main class="sheet">
+<div class="folio">50</div>
+
+<div class="math" style="margin: 0.0pt 0 12.0pt 144.7pt"><img src="../figures/p063-1.svg" style="width: 152.0pt" alt="Q3(s, a) left right up x — -0.1 1.0 y -0.1 — 0.0"></div>
+
+<p>Now consider the second episode.
+The first transition is (<var>y</var>, <span class="sf">left</span><var>, x</var>, −1), so we update</p>
+
+<div class="math" style="margin: 12.6pt 0 12.0pt 50.7pt"><img src="../figures/p063-2.svg" style="width: 339.3pt" alt="Q4(y, left) = −0.1 + 0.1 (−1 + 0.9 max{−0.1, 1} − (−0.1)) = −0.1"></div>
+
+<p class="noindent">So the estimate of <var>Q</var>(<var>y</var>, <span class="sf">left</span>) remains the same.
+The second transition is (<var>x</var>,<span class="sf">right</span><var>, y</var>, −1), resulting in the update</p>
+
+<div class="math" style="margin: 13.3pt 0 12.0pt 44.0pt"><img src="../figures/p063-3.svg" style="width: 352.7pt" alt="Q5(x, right) = −0.1 + 0.1 (−1 + 0.9 max{−0.1, 0} − (−0.1)) = −0.19"></div>
+
+<p class="noindent">The third transition is (<var>y</var>, <span class="sf">left</span><var>, x</var>, −1).
+Hence</p>
+
+<div class="math" style="margin: 12.6pt 0 12.0pt 48.0pt"><img src="../figures/p063-4.svg" style="width: 345.3pt" alt="Q6(y, left) = −0.1 + 0.1 (−1 + 0.9 max{−0.19, 1} − (−0.1)) = −0.1"></div>
+
+<p class="noindent">Finally, the fourth transition is (<var>x</var>, <span class="sf">up</span><var>, w</var>, 10).
+Thus</p>
+
+<div class="math" style="margin: 13.3pt 0 12.6pt 109.3pt"><img src="../figures/p063-5.svg" style="width: 222.0pt" alt="Q7(x, up) = 1 + 0.1 (10 + 0.9(0) − 1) = 1.9"></div>
+
+<p class="noindent">Therefore, after the first two episodes, the agent’s estimate of the action values will be</p>
+
+<div class="math" style="margin: 1.3pt 0 16.6pt 144.7pt"><img src="../figures/p063-6.svg" style="width: 152.0pt" alt="Q7(s, a) left right up x — -0.19 1.9 y -0.1 — 0.0"></div>
+
+<p class="noindent">Our hope is that under Q-learning, the action values <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>) will eventually converge to the true values, <var>Q</var><sup>∗</sup>(<var>s, a</var>):</p>
+
+<div class="math" style="margin: 2.6pt 0 15.3pt 143.3pt"><img src="../figures/p063-7.svg" style="width: 154.7pt" alt="Q∗(s, a) left right up x — 89 10 y 79.1 — 100"></div>
+
+<p class="noindent">Once these values have been learned, we can easily find the optimal state values by taking <var>V</var><sup>∗</sup>(<var>s</var>) = max<sub><var>a</var></sub> <var>Q</var><sup>∗</sup>(<var>s, a</var>).
+This yields <var>V</var><sup>∗</sup>(<var>x</var>) = 89 and <var>V</var><sup>∗</sup>(<var>y</var>) = 100, as expected.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

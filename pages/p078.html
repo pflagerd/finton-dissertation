@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 65 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="78" data-printed-page="65">
+<main class="sheet">
+<div class="folio">65</div>
+
+<p class="cont">diagonals which each contain the set of states {(<var>x, y</var>) : <var>x</var> + <var>y</var> = <var>c</var>} for <var>c</var> ∈ [<a class="xref" href="p260.html#bib-2">2</a>, <a class="xref" href="p261.html#bib-20">20</a>].
+We observe that all states on the same diagonal have the same value: <var>γ</var> times the value of the states on the next diagonal closer to the goal.
+For example, the closest diagonal to the goal consists of states (<var>x, y</var>) for which <var>x</var> + <var>y</var> = 19.
+This includes (9, 10) and (10, 9), which both have value 1.
+Now consider states (<var>x, y</var>) on the diagonal where <var>x</var> + <var>y</var> = 18, which is the set {(8, 10), (9, 9),(10, 8)}.
+From each of these states, we can reach one of the states in the previous diagonal (where <var>x</var> + <var>y</var> = 19) in one move, so these states have a value of <var>γ</var> × 1 = <var>γ</var>.
+(We can also move off the grid from (8, 10) and (10, 8), but these fatal moves do not affect the state value because they result in a reward of −1, which is clearly less than the value of the other action).
+For any state in the next diagonal (<var>x</var> + <var>y</var> = 17), each move either results in a state on the preceding diagonal (where <var>x</var> + <var>y</var> = 18), giving a value of <var>γ</var><sup>2</sup>, or takes us to a failure state, with value −1.
+Since we always have an alternative to moving to a failure state, all the states on this diagonal have value <var>γ</var><sup>2</sup>.
+By continuing in this way, we find that for any state (<var>x, y</var>) on the grid (other than G) and any action <var>a</var> (except for actions leading to failure, which we have already accounted for) <var>Q</var>((<var>x, y</var>)<var>, a</var>) = <var>γ</var><sup>19</sup><sup>−</sup><sup>(</sup><sup><var>x</var></sup><sup>+</sup><sup><var>y</var></sup><sup>)</sup>.</p>
+
+<p>Now that we have calculated the action values, we can plot their differences.
+<a class="xref" href="p079.html#figure-7">Figure 7</a> shows a plot of <var>Q</var>(<var>s</var>, <span class="sf">right</span>) − <var>Q</var>(<var>s</var>, <span class="sf">up</span>) for the two-action gridworld.
+The values range from −2 (for the right edge) to 2 (on the top row).</p>
+
+<p>Since both actions have the same value for any of the interior states, their value difference is always zero in the interior.
+We have no need to distinguish these states, since our policy literally does not matter there.
+The only interesting differences in the action values are at states in the top row, where the differences are all positive, and on the right edge, where they are all negative.
+Therefore,the agent must distinguish the</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

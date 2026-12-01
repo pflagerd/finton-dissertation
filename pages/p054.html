@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 41 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="54" data-printed-page="41">
+<main class="sheet">
+<div class="folio">41</div>
+
+<p class="cont">the assumption that the task is a finite Markov decision process.
+A later section will discuss some ways in which real tasks often depart from these assumptions, and how these departures change the learning problem.
+Although this discussion will focus on Q-learning, these ideas also apply, at least in spirit, to the other popular reinforcement learning algorithms, such as SARSA, Adaptive Heuristic Critic, TD(<var>λ</var>) and Q(<var>λ</var>).
+This material will provide a basis for defining action values for <em>generalized states</em> in the next chapter.</p>
+
+<h3 id="sec-2-2-1"><span class="secno">2.2.1</span> Policies and value functions</h3>
+
+<p class="noindent">We may describe the agent’s learned behavior as a <em>policy</em>, <var>π</var>, which defines the agent’s tendency to take various actions from various states.
+Thus <var>π</var>(<var>s, a</var>) is the probability that the agent will choose action <var>a</var> when in state <var>s</var>.
+At time <var>t</var></p>
+
+<div class="math" style="margin: 15.3pt 0 14.6pt 146.0pt"><img src="../figures/p054-1.svg" style="width: 149.3pt" alt="π(s, a) = Pr{at = a | st = s}"></div>
+
+<p>According to our assumption of optimal behavior, the agent should learn a policy in which it selects the action with the highest expected return <var>R</var><sub><var>t</var></sub>.
+Most reinforcement learning algorithms do this by learning <em>value functions</em>, which predict the return the agent can expect when proceeding from a particular state under a particular policy.
+Thus we define the value of a state <var>s</var> as the expected return for an agent starting in <var>s</var> at time <var>t</var>, and following policy <var>π</var>:</p>
+
+<div class="math" style="margin: 6.0pt 0 4.0pt 82.7pt"><img src="../figures/p054-2.svg" style="width: 275.3pt" alt="(∞ ) Xk Vπ(s) = Eπ{Rt | st = s} = Eπ γ rt+k+1 | st = s k=0"></div>
+
+<p class="noindent">where <var>E</var><sub><var>π</var></sub>{<var>. . </var>.} denotes the expected value of a quantity, given that the agent follows policy <var>π</var>.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

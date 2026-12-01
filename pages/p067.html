@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 54 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="67" data-printed-page="54">
+<main class="sheet">
+<div class="folio">54</div>
+
+<h4 id="decreasing-the-learning-rate">Decreasing the learning rate</h4>
+
+<p class="noindent">The assumption that the learning rate, <var>α</var>, decreases with time is necessary if we are to guarantee convergence with a stochastic task.
+Otherwise, continued noise in the observed reinforcement values might cause the action values to continue to fluctuate.
+But if the task is deterministic, such a strategy is unnecessary; setting <var>α</var> ≡ 1 is sufficient for convergence here (Mitchell, 1997, p. 378).
+For non-deterministic tasks, the following is an example of a rule for <var>α</var> which satisfies the conditions required by the convergence theorem:</p>
+
+<div class="math" style="margin: 0.0pt 0 1.3pt 185.3pt"><img src="../figures/p067-1.svg" style="width: 70.0pt" alt="α0 αt = nt(s, a)"></div>
+
+<p class="noindent">where <var>n</var><sub><var>t</var></sub>(<var>s, a</var>) represents the number of times which the agent has tried action <var>a</var> in state <var>s</var>, up to time <var>t</var>.</p>
+
+<h4 id="the-need-for-state-generalization">The need for state generalization</h4>
+
+<p class="runs-on noindent">To develop the theory behind Q-learning, we have assumed that the action values may be represented discretely, for example, as a look-up table having separate rows for each state <var>s</var>, with separate column entries <var>Q</var>(<var>s, a</var>) for each action <var>a</var>.
+Unfortunately, the complexity of Q-learning is on the order of the square of the number of states (Kaelbling, Littman and Moore, 1996, p. 248).
+For all but the smallest tasks, the discrete representation makes the task infeasible.
+In particular, if the state-space is continuous, the number of states is infinite, and the agent may never see exactly the same state twice.
+In order to learn the action values for such tasks, the agent must employ the same strategy which humans use to reduce their information-processing burden: generalize over similar states.
+But placing the region boundaries correctly is critical if the agent is to solve the task.
+For example, suppose we have a gridworld of</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

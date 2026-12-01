@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 212 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="225" data-printed-page="212">
+<main class="sheet">
+<div class="folio">212</div>
+
+<p>Another promising approach is for the agent to save every state transition it experiences as an (<var>s, a, r, s</var><sup>0</sup>) tuple which is stored with the nearest-neighbor prototype state.
+These could be reorganized as regions are merged or detached, and the tuples could be reassigned when new prototypes are added.
+In this way, the agent would construct an increasingly accurate model of its world, and the agent could perform investigations by querying this model instead of by requesting that the environment reset the system state for actual trials in the world.
+This would also remove the episodic task limitation, since the agent could conduct investigations internally, whenever it wished.
+This approach has much in common with Moore and Atkeson’s (1993) Prioritized Sweeping algorithm, which uses a priority queue to select states for re-examination: states whose values have significantly changed, as well as states which are predicted to lead to them.
+The replacing-stack performs a similar function by giving priority to states which are surprising, in order of recency.
+The states leading to those states are often the next states to be considered surprising, leading them to be investigated as well—unless the change in values did not make a value or policy distinction.
+The other difference, of course, is that Moore and Atkeson’s system assumed a fixed representation, while this projected system would perform feature extraction.</p>
+
+<p class="runs-on">One of my design goals in developing the active system was to provide accurate action values to the feature extraction routines.
+The active algorithm allows the system to focus on the frontier of states whose values are being changed because of the agent’s current interaction with the world, or because they lead to states whose values are changing.
+The test for surprising states allows the agent to select training examples which are likely to be informative.
+The functions which prevent backups from states with low experience have the same aim of safeguarding the integrity of the values being</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

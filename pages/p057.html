@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 44 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="57" data-printed-page="44">
+<main class="sheet">
+<div class="folio">44</div>
+
+<p class="cont">taken over transitions to possible resulting states <var>s</var><sup>0</sup> with associated reward <var>r</var>.
+Therefore, we might think to estimate <var>Q</var><sup>∗</sup>(<var>s, a</var>) by a running average of the observations of<var>r̂</var>(<var>s, a</var>).
+We call the algorithm that does this <em>one-step Q-learning</em>.
+At each step, it updates <var>Q</var><sub><var>t</var></sub>(<var>s, a</var>), which is its current estimate of <var>Q</var><sup>∗</sup>(<var>s, a</var>), according to the following rule:</p>
+
+<div class="math" style="margin: 14.6pt 0 14.6pt 108.7pt"><img src="../figures/p057-1.svg" style="width: 224.0pt" alt="Qt+1(st, at) ← (1 − α)Qt(st, at) + αr̂(st, at)"></div>
+
+<p class="noindent">where <var>α</var> ∈ [0, <a class="xref" href="p260.html#bib-1">1</a>] is a learning rate parameter.
+This is usually expressed in the following form:</p>
+
+<div class="math" id="eq-5" style="margin: 0.0pt 0 5.3pt 50.0pt"><img src="../figures/p057-eq-5.svg" style="width: 393.3pt" alt="Qt+1(st, at) ← Qt(st, at) + α rt+1 + γ maxa Qt(st+1, a) − Qt(st, at) (5)"></div>
+
+<p class="noindent">This algorithm is a form of model-free, off-policy, temporal-difference learning.
+Modelfree refers to the fact that Q-learning does not require the agent to have a complete model of the environment, as dynamic programming methods typically do.
+Off-policy means that the policy that the agent uses to generate its behavior may be unrelated to the policy which it is estimating.
+This allows the agent to explore the state-space by selecting actions stochastically, even though it is learning the action values of an optimal policy.
+Temporal-difference learning methods update an estimate of a value in terms of future estimates of the value; for example, <var>Q</var>(<var>s, a</var>) is an estimate of future reinforcement, and Q-learning updates these estimates by looking at the estimates from the next state it enters, rather than waiting until an episode has finished and then updating all the action values according to the actual returns observed.</p>
+
+<h3 id="sec-2-2-2"><span class="secno">2.2.2</span> An illustration</h3>
+
+<p class="runs-on noindent">The following simple task (<a class="xref" href="p058.html#figure-4">Figure 4</a>) will serve to illustrate these ideas.
+In this task, there are three states: <var class="cal">𝒮</var> = {<var>x, y, w</var>}.
+State <var>w</var> is an absorbing terminal state.
+The state</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

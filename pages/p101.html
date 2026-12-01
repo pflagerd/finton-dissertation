@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 88 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="101" data-printed-page="88">
+<main class="sheet">
+<div class="folio">88</div>
+
+<p class="cont"><a class="xref" href="p098.html#eq-14">Equation 14</a> takes the form</p>
+
+<div class="math" style="margin: 8.6pt 0 8.6pt 134.7pt"><img src="../figures/p101-1.svg" style="width: 171.3pt" alt="∆wik(t) = α(&amp;lt; si, ak &amp;gt;−wik(t))."></div>
+
+<p class="noindent">If we take the one-step look-ahead value given by <a class="xref" href="p099.html#eq-17">Equation 17, </a>and the agent pursues a greedy policy, this is the familiar weight update for standard Q-learning, but with <var>w</var>’s written in place of the <var>Q</var>’s:</p>
+
+<div class="math" id="eq-18" style="margin: 8.6pt 0 4.0pt 109.3pt"><img src="../figures/p101-eq-18.svg" style="width: 334.0pt" alt="∆wik(t) = α(rt+1 + γ maxa wja(t) − wik(t)). (18)"></div>
+
+<p>How does the model generalize to the case where the representation is not discrete?
+If the <var>f</var><sub><var>i</var></sub> are binary detectors which do not overlap, the model takes the form of a partition, in which the state-space is divided into a set of non-overlapping “boxes” (as in the inverted pendulum experiments of Michie and Chambers, 1968, for example).
+<a class="xref" href="p110.html#figure-13">Figure 13</a>a shows a partition representation for the gridworld.
+Decision trees may also be regarded as partitions, since exactly one leaf or category is active at any given time.
+As in the case of discrete representations, with a partition there will always be one detector with the value 1 and the rest will all have the value 0.
+Therefore we again store the value of action <var>a</var><sub><var>k</var></sub> for state <var>s</var><sub><var>t</var></sub> in a single weight: <var>Q</var><sub><var>t</var></sub>(<var>s</var><sub><var>t</var></sub><var>, a</var><sub><var>k</var></sub>) = <var>w</var><sub><var>ik</var></sub>(<var>t</var>), and the update equation is the same as that of the discrete case, given by <a class="xref" href="#eq-18">Equation 18</a>.
+This is the standard Q-learning update, except that now we are dealing with action values for <em>regions,</em> rather than for distinct states.
+So the weight <var>w</var><sub><var>ik</var></sub>(<var>t</var>) not only stores the value of action <var>a</var><sub><var>k</var></sub> for state <var>s</var><sub><var>t</var></sub>, but for other states as well.
+In effect, the partition regions take the role of <em>generalized states.</em></p>
+
+<p class="runs-on">Finally, we can implement a coarse-coded representation (Hinton, 1984; Albus, 1981) by choosing detectors whose recognition sets overlap; that is, more than one detector will be active for some states.
+If the detectors are binary, we have an overlapping <em>tiling</em> of the space, as illustrated by <a class="xref" href="p110.html#figure-13">Figure 13</a>b.
+In this case the action values are</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

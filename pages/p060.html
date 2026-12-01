@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 47 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="60" data-printed-page="47">
+<main class="sheet">
+<div class="folio">47</div>
+
+<p>It is interesting to compare the state values derived under policy <var>π</var> with those resulting from an optimal policy.
+Consider an optimal policy, <var>π</var><sup>∗</sup>:</p>
+
+<div class="math" style="margin: 3.3pt 0 16.0pt 162.0pt"><img src="../figures/p060-1.svg" style="width: 117.3pt" alt="π∗ left right up x — 1 0 y 0 — 1"></div>
+
+<p class="noindent">In this case, the Bellman equation for <var>V</var><sup><var>π</var></sup> (<a class="xref" href="p058.html#eq-6">Equation 6</a>) gives us</p>
+
+<div class="math" style="margin: 14.0pt 0 16.0pt 158.0pt"><img src="../figures/p060-2.svg" style="width: 125.3pt" alt="V∗(x) = −1 + 0.9V∗(y)"></div>
+
+<p class="noindent">and</p>
+
+<div class="math" style="margin: 2.0pt 0 9.3pt 162.7pt"><img src="../figures/p060-3.svg" style="width: 116.0pt" alt="V∗(y) = 100 + 0.9(0)."></div>
+
+<p class="noindent">Therefore, <var>V</var><sup>∗</sup>(<var>x</var>) = 89 and <var>V</var><sup>∗</sup>(<var>y</var>) = 100.
+As we might have expected, the optimal policy gives the agent a much higher expected return.</p>
+
+<p>But the reinforcement learning agent usually does not know the system dynamics, so it cannot directly calculate the state values as we have just done.
+Furthermore, even when knowledge of the system dynamics is available, these calculations would quickly become very difficult as the number of states increases, especially when the state transitions and reinforcement are non-deterministic.
+Therefore, most reinforcement learning agents learn estimates of these values, based on the rewards they receive from the environment.
+One way to do this is to observe complete episodes and estimate the value of a state by the average of the returns which follow the occurrence of that state.
+Methods which do this are known as <em>Monte Carlo</em> methods because they take averages over random samples of actual returns.
+In the <em>first-visit MC</em> method, the agent considers only returns following the first occurrence of a state.
+For example, suppose that the agent experiences the following five episodes, with the indicated returns <var>R</var><sub>0</sub> :</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

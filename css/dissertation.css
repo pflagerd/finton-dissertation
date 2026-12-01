@@ -1,0 +1,139 @@
+/* dissertation.css: the printed page.
+   Every measurement comes from the 2002 PDF: US letter, 12 pt Computer Modern,
+   double spaced (25.33 pt between lines), text block 441 pt wide starting
+   90 pt from the left edge. Change sizes here, not in the page files. */
+
+@font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 400;
+  src: url("../fonts/cmu-serif-500-roman.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "CMU Serif"; font-style: italic; font-weight: 400;
+  src: url("../fonts/cmu-serif-500-italic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 700;
+  src: url("../fonts/cmu-serif-700-roman.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "CMU Sans Serif"; font-style: normal; font-weight: 400;
+  src: url("../fonts/cmu-sans-serif-500-roman.woff2") format("woff2"); font-display: block; }
+
+:root {
+  --size: 11.5pt;           /* the PDF is 12 pt; CMU Serif runs about 2-3% wider, so 11.5 keeps the line breaks and the page breaks */
+  --line: 25.33pt;          /* baseline-to-baseline, double spaced */
+  --indent: 17.3pt;         /* paragraph indent */
+  --serif: "CMU Serif", "Latin Modern Roman", "Computer Modern", serif;
+  --sans: "CMU Sans Serif", "Latin Modern Sans", sans-serif;
+  --figure-sans: "Nimbus Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+}
+
+/* The sheet of paper. Fixed size so each HTML page holds exactly one PDF page. */
+.sheet {
+  box-sizing: border-box;
+  position: relative;
+  width: 8.5in;
+  min-height: 11in;         /* grows, rather than losing text, if an edit overfills a page */
+  padding: 94.9pt 81pt 40pt 90pt;
+  background: #fff;
+  color: #000;
+  font: 400 var(--size)/var(--line) var(--serif);
+  text-align: justify;
+  hyphens: manual;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+.folio { position: absolute; top: 58pt; right: 81pt; line-height: var(--line); }
+
+/* Paragraphs: TeX style, indented, no space between them. */
+.sheet p { margin: 0; text-indent: var(--indent); }
+.sheet p, .sheet li { hyphens: auto; }  /* TeX hyphenated; browsers can too (needs lang="en") */
+.sheet p.noindent,  /* first paragraph after a heading */
+.sheet p.cont { text-indent: 0; }  /* paragraph carried over from the previous page */
+.runs-on { text-align-last: justify; }  /* paragraph that carries on overleaf */
+
+/* Headings */
+.chapter-label, .sheet h1 { font-weight: 700; font-size: 24.88pt; line-height: 1.2; margin: 0; text-indent: 0; text-align: left; }
+.chapter-label { margin-top: 4pt; }
+.sheet h1 { margin: 44pt 0 38.7pt; }
+.sheet h2 { font-weight: 700; font-size: 17.28pt; line-height: var(--line); margin: 27pt 0 15.7pt; text-align: left; }
+.sheet h3 { font-weight: 700; font-size: 14.4pt; line-height: var(--line); margin: 20.5pt 0 9.4pt; text-align: left; }
+.sheet h4 { font-weight: 700; font-size: 12pt; line-height: var(--line); margin: 16.7pt 0 7.4pt; text-align: left; }
+.secno { margin-right: 0.8em; }
+
+/* Quotations */
+.sheet blockquote { margin: 10pt 30pt 10pt 29.3pt; }
+.sheet blockquote p { text-indent: 0; }
+.epigraph { margin-top: 22.7pt !important; margin-bottom: 0 !important; }
+.attribution { text-align: right; margin-top: 4pt !important; margin-bottom: 13pt !important; }
+
+/* Numbered lists (the contributions list on printed pages 29-30) */
+.sheet ol { margin: 10pt 0; padding-left: 29.3pt; }
+.sheet ol li { margin: 0 0 10pt; padding-left: 0; }
+.sheet ol li.cont { list-style: none; }
+
+/* Maths. Inline maths is ordinary HTML: <var> for italic letters,
+   <sub>/<sup> for indices, and <span class="ss"> stacks a superscript over
+   a subscript (a*ᵢ). Display equations are centred paragraphs. */
+.sheet var { font-style: italic; }
+.sheet sub, .sheet sup { font-size: 66%; line-height: 0; }
+.sheet sub { vertical-align: -0.3em; }
+.sheet sup { vertical-align: 0.5em; }
+.ss { display: inline-block; vertical-align: -0.42em; line-height: 0.95; font-size: 66%;
+  margin-left: 0.05em; text-align: left; }
+.ss > sup, .ss > sub { display: block; font-size: 100%; vertical-align: baseline; line-height: 0.95; }
+.sheet p.display, .sheet p.equation { text-align: center; text-indent: 0; margin: 6pt 0; }
+.sf { font-family: var(--sans); }
+
+/* Figures and tables */
+.sheet figure { margin: 0; text-align: center; }
+.sheet figure svg { display: block; margin: 0 auto; overflow: visible; }
+.sheet figcaption { text-align: center; text-indent: 0; margin-top: 4pt; }
+.sheet svg text { font-family: var(--figure-sans); }
+.sheet table { border-collapse: collapse; margin: 0 auto; text-indent: 0; }
+.sheet table td, .sheet table th { border: 0.8pt solid #000; padding: 0 4pt; height: 14.67pt;
+  line-height: 14.67pt; text-align: center; font-weight: 400; white-space: nowrap; }
+.returns td { width: 15.3pt; }                       /* Table 1: square-ish cells */
+.actions th:first-child { border-right: 2.4pt double #000; width: 29pt; }  /* Table 2 */
+.actions tr:first-child > * { border-bottom: 2.4pt double #000; }
+.actions td { width: 35pt; }
+
+@media print {
+  @page { size: letter; margin: 0; }
+  .sheet { margin: 0 !important; box-shadow: none !important; zoom: 1 !important; }
+}
+
+/* ---- pages made by tools/convert.py (Chapter 2 onward, front matter) ---- */
+/* Figures, tables and display equations are vector cut-outs of the PDF page (SVG). */
+.sheet .math { text-indent: 0; line-height: 0; margin: 0; }
+.sheet .math img, .sheet figure.pdf img { display: block; max-width: none; }
+.sheet figure.pdf { text-align: left; margin: 0; }
+.sheet figure.pdf figcaption { text-align: center; margin: 6pt 0 0; line-height: var(--line); }
+.sheet figure.pdf figcaption:first-child { margin: 0 0 6pt; }
+.sheet .anchor { display: block; height: 0; }
+/* bibliography: single spaced, hanging number */
+.sheet p.bib { text-indent: 0; padding-left: 24pt; position: relative; line-height: 18.4pt; margin: 8.4pt 0 0; text-align: justify; }
+.sheet p.bib .bib-n { position: absolute; left: 6pt; }
+.sheet p.bib.cont { margin-top: 0; }
+.sheet code { font-family: "CMU Typewriter Text", "Latin Modern Mono", monospace; font-size: 1em; }
+.sheet .sc { font-variant: small-caps; }
+.sheet ul { margin: 10pt 0; padding-left: 29.3pt; }
+.sheet ul li { margin: 0 0 10pt; }
+/* calligraphic capitals (TeX \mathcal) as Unicode script letters */
+.sheet var.cal { font-style: normal; font-family: "STIX Two Math", "Noto Sans Math", "DejaVu Sans", serif; }
+/* cross-references: links that read like the printed text */
+.sheet a.xref { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.sheet a.xref:hover { background: rgba(0, 90, 200, .08); }
+/* Afterword, Bibliography: the title sits where "Chapter N" would */
+.sheet h1.unnumbered { margin-top: 4pt; }
+/* title and copyright pages: lines placed where the PDF has them */
+.sheet .titlepage p { position: absolute; left: 90pt; right: 81pt; margin: 0; text-indent: 0; text-align: center; line-height: 1.2; }
+.sheet .signature { float: right; }
+/* Contents, List of Tables, List of Figures */
+.sheet ol.toc { list-style: none; margin: 0; padding: 0; }
+.sheet .toc-entry { margin: 0; text-indent: 0; }
+.sheet .toc-entry > a, .sheet .toc-entry > .nolink { display: flex; align-items: flex-end; color: inherit; text-decoration: none; }
+.sheet .toc-entry > a:hover .toc-title { text-decoration: underline; }
+.sheet .toc-num { flex: none; align-self: flex-start; }
+.sheet .toc-major { font-weight: 700; }
+.sheet .toc-major .toc-num { margin-right: 0.6em; }
+.sheet .toc-title { flex: 0 1 auto; text-align: left; }
+.sheet .leader { flex: 1 1 2em; overflow: hidden; white-space: nowrap; direction: rtl; padding: 0 4pt; min-width: 2em; }
+.sheet .leader::before { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; letter-spacing: 0.1em; }
+.sheet .gap { flex: 1 1 auto; }
+.sheet .toc-page { flex: none; min-width: 1.6em; text-align: right; }
+.sheet figure.pdf .figcaption { text-align: center; margin: 6pt 0; line-height: var(--line); }

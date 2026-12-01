@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 97 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="110" data-printed-page="97">
+<main class="sheet">
+<div class="folio">97</div>
+
+<h4 id="some-illustrations-of-features-detectors-pure-and-mixed-sets">Some illustrations of features, detectors, pure and mixed sets</h4>
+
+<p class="noindent"><a class="xref" href="#figure-13">Figure 13</a> shows several different representations for the four-by-four gridworld demonstration presented in <a class="xref" href="p046.html#chapter-2">Chapter 2</a>.
+Assume that the start state is the cell (1, 1), the goal state is (4, 4), and let <var class="cal">𝒮</var> represent the set of states, which are the the 16 cells (<var>x, y</var>) in the grid.
+As in the previous examples, the action set is {<span class="sf">up</span>, <span class="sf">right</span>}.
+In part (a) the</p>
+
+<div class="math" style="margin: 4.0pt 0 17.3pt -2.0pt"><img src="../figures/p110-1.svg" style="width: 424.0pt" alt="f1 f1 f1 f2 f3 f2 f2 f3"></div>
+
+<figure class="pdf figure" id="figure-13" style="margin: 17.3pt 0 19.3pt">
+<img src="../figures/p110-figure-13.svg" style="width: 447.3pt; margin-left: -2.0pt" alt="Drawing for Figure 13: labels a. An effective b. The task cannot be c. The task is learnable learned with this representation with this representation, representation although the recognition sets are mixed sets">
+<figcaption style="margin-top: 6.6pt">Figure 13: Several different representations of the gridworld</figcaption>
+</figure>
+
+<p class="noindent">representation is a <em>partition;</em> the three detectors are disjoint and collectively cover all of <var class="cal">𝒮</var>.
+(That is, except for the goal state.
+We may safely ignore the goal state because the episode ends when we enter the goal state; hence, the agent is never called upon to choose an action from this state.
+Therefore we could extend either <var>f</var><sub>1</sub> or <var>f</var><sub>3</sub> to cover the cell (4, 4) without changing any of the action values or policies).
+The first detector, <var>f</var><sub>1</sub>, covers the top row, except for the goal cell, (4, 4).
+We can write the recognition function for <var>f</var><sub>1</sub> as</p>
+
+<div class="math" style="margin: 2.6pt 0 0.0pt 91.3pt"><img src="../figures/p110-3.svg" style="width: 252.7pt" alt=" 1 if (x, y) ∈ {(1, 4), (2, 4), (3, 4)}    f1 ((x, y)) =  0 otherwise  "></div>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

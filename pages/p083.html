@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 70 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="83" data-printed-page="70">
+<main class="sheet">
+<div class="folio">70</div>
+
+<p>Parti-game works well in high-dimensional spaces, if the task can be characterized as a kind of <em>geometric abstraction task:</em> the task is deterministic, there is a known region of the space which is the goal, and the actions consist of moving to neighboring regions in the space.
+But in the general reinforcement learning problem, the agent’s actions could lead anywhere, and the states of high reward (“goal states”) are only known by the rewards that the agent receives when it lands in those states.
+Parti-game treats states where the agent’s progress is blocked as the important states.
+This is compatible with a definition of importance in terms of differences of values and policies between states; the agent’s failure at these states would typically lead to negative feedback, while some other choice of action would result in success and positive feedback.
+But the assumptions required for the agent to know where the goal is and when its progress is blocked prevent Parti-game from being a solution to the general problem.</p>
+
+<h3 id="sec-2-3-3"><span class="secno">2.3.3</span> Distinguishing states with different action values</h3>
+
+<p class="noindent">Finally, some work has focused on separating states which differ in the value of one of their actions.
+Examples include the G-algorithm (Chapman and Kaelbling, 1991) and McCallum’s (1995) U-tree and UDM algorithms.
+Like some of the frequency-based schemes, these methods create a representation of varying resolution, but they do so by attempting to make distinctions precisely where necessary in order to distinguish states which have different action values.
+Their objective is a representation which allows the agent to accurately predict the expected reward from any state.
+Therefore, if two states differ on the basis of any of their action values, these methods make a distinction between those states.</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

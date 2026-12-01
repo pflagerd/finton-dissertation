@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 56 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="69" data-printed-page="56">
+<main class="sheet">
+<div class="folio">56</div>
+
+<p>By grouping certain states together, the agent’s representation causes the action values to be generalized over those states.
+So we adjust the values <var>Q</var>(<var>S</var><sub><var>i</var></sub><var>, a</var>) according to information from any of the separate states covered by the state region <var>S</var><sub><var>i</var></sub>.
+Thus, the apparent value of taking action <var>a</var> in state <var>x</var> will also be affected by the action value updates for the other states in <var>S</var><sub>4</sub>, such as <var>y</var>.
+All these states share the same action value for <var>a, Q</var>(<var>S</var><sub>4</sub><var>, a</var>).
+The success of a particular set of feature detectors will depend on whether the states which are grouped together are actually <em>similar,</em> in the sense of having similar action values.
+<a class="xref" href="p068.html#figure-5">Figure 5</a> is an example of a state generalization scheme which is poorly chosen if our task is to reach the state <span class="sf">G</span>. Here the correct policy in state <var>x</var> is {<span class="sf">down</span>}, while the correct policy in state <var>y</var> is {<span class="sf">up</span>}.
+The agent must be able to learn that <var>Q</var>(<var>x</var>, <span class="sf">up</span>) <var>&lt; Q</var>(<var>x</var>, <span class="sf">down</span>), but <var>Q</var>(<var>y</var>, <span class="sf">up</span>) <var>&gt; Q</var>(<var>y</var>, <span class="sf">down</span>).
+Therefore, the agent must be able to distinguish between states <var>x</var> and <var>y</var>, and maintain separate action values for these states.
+Thus <var>x</var> and <var>y</var> should not be grouped together.
+But notice that if our task is to reach the corner state <span class="sf">G</span><sub><span class="sf">2</span></sub>, the correct policy is {<span class="sf">up, right</span>} for <em>both</em> <var>x</var> and <var>y</var>; now it makes sense to group them together.
+Thus appropriate state generalization depends on the reinforcement expected <em>under a particular task.</em></p>
+
+<p class="runs-on">Watkins (1989) noted that Q-learning may not converge correctly if the action values employ state generalization.
+Another way of looking at this situation is to realize that, to the agent, a state region <var>S</var><sub><var>i</var></sub> may be regarded as a single state whose action values are very noisy, if individual states in <var>S</var><sub><var>i</var></sub> have different action values under the discrete state representation.
+If the learning rate, <var>α</var>, decays appropriately, the action values may, in fact, converge, although not necessarily to values which correspond to an optimal action policy.
+For example, in the extreme case where we lump all the states into a single state region, the action values will converge—to the expected value of a random</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

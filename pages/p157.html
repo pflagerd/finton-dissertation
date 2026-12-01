@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 144 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="157" data-printed-page="144">
+<main class="sheet">
+<div class="folio">144</div>
+
+<p class="cont">to be invalid for this representation.
+The reason is that neither detector can distinguish the top row from the left edge, since the detectors’ centers lie on the diagonal which separates the bottom-left from the top-right halves of the grid.
+The random policy has another advantage: by allowing us to sample all states, it gives us a comprehensive picture of the action values in this task.</p>
+
+<h4 id="method-1-soft-state-aggregation">Method 1: Soft state aggregation</h4>
+
+<p class="noindent">With state generalization, the action values depend on the sampling policy.
+<a class="xref" href="#table-9">Table 9</a> gives the state probabilities for a random sampling policy.
+Given the detector func-</p>
+
+<figure class="pdf table" id="table-9" style="margin: 3.3pt 0 20.0pt">
+<img src="../figures/p157-table-9.svg" style="width: 161.3pt; margin-left: 139.3pt" alt="0.023 0.045 0.057 0.000 0.045 0.068 0.068 0.057 0.091 0.091 0.068 0.045 0.182 0.091 0.045 0.023">
+<figcaption style="margin-top: 0.0pt">Table 9: Probability of state occurrence under a random policy</figcaption>
+</figure>
+
+<p class="noindent">tions and the state probabilities, we first calculate the conditional probabilities Pr{<var>s</var>|<var>S</var><sub><var>i</var></sub>} according to <a class="xref" href="p150.html#eq-31">Equation 31</a>.
+Then Equations <a class="xref" href="p149.html#eq-30">30</a> and <a class="xref" href="p150.html#eq-33">33</a> allow us to write a system of equations expressing the relationships between the action values for the regions (<var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var>)) and for the individual states (<var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var>)).
+Solving this system for the generalized action values (<var>ŵ</var><sub><var>ij</var></sub> = <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>S</var><sub><var>i</var></sub><var>, a</var><sub><var>j</var></sub>) here) gives the values which correspond to the state clusters; plugging these values into our system model <var>Q</var>(<var>s, a</var><sub><var>k</var></sub>) =<b>ŵ</b><sub><var>k</var></sub><b>f</b> then allows us to see how the action values have changed from the true values (which are seen under a discrete representation).</p>
+
+<p>The generalized action values are given by <a class="xref" href="p158.html#table-10">Table 10</a>; <a class="xref" href="p158.html#figure-23">Figure 23</a> shows the resulting function <var>Q</var>(<var>s</var>, <span class="sf">right</span>) and <a class="xref" href="p159.html#figure-24">Figure 24</a> shows the decision surface <var>Q</var>(<var>s</var>, <span class="sf">right</span>) − <var>Q</var>(<var>s</var>, <span class="sf">up</span>).
+The function <var>Q</var>(<var>s</var>, <span class="sf">up</span>) (not shown) is the mirror image of <var>Q</var>(<var>s</var>, <span class="sf">right</span>), reflected in the</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

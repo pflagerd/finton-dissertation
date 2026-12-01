@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 171 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="184" data-printed-page="171">
+<main class="sheet">
+<div class="folio">171</div>
+
+<ol>
+  <li class="cont">assumption, because they wished to regard the output of the feature detectors as probabilities that the current state was an example of each cluster-category; thus the detector outputs would need to sum to unity for these values to actually be probabilities.
+Besides making the proof easier, in practice, the normalization assumption tends to make the system more well-behaved.</li>
+</ol>
+
+<p class="noindent"><b>Quality of look-ahead values</b> For the purpose of this proof, assume that the one-</p>
+
+<blockquote><p>step look-ahead values are the true action values:</p></blockquote>
+
+<div class="math" style="margin: 14.0pt 0 14.0pt 180.7pt"><img src="../figures/p184-1.svg" style="width: 109.3pt" alt="Q1(s, aj) = υπ0(s, aj)"></div>
+
+<ol>
+  <li class="cont">where <var>π</var> is a policy which results from selecting actions from pref<sub><var>δ</var></sub>(<var>s</var>) for the remainder of the episode.</li>
+  <li class="cont">In <a class="xref" href="p134.html#chapter-4">Chapter 4</a> we saw that we have several candidates for the “true” action values for a particular representation.
+The <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var><sub><var>j</var></sub>) represent the expected sum of the reward for taking action <var>a</var><sub><var>j</var></sub> from <var>s</var> and the discounted value of the resulting state.
+This is a traditional one-step look-ahead.
+In contrast, the <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>1</sub></span>(<var>s, a</var><sub><var>j</var></sub>) represent the reward under the “whole-path” assumption—a Monte Carlo return for the rest of the episode.
+In <a class="xref" href="p134.html#chapter-4">Chapter 4</a>, the whole-path returns had the advantage of allowing us to see <em>exactly</em> how the representation affected the action values and policy for the task; but in this chapter, the one-step assumption is more appropriate, since we want to validate a set of criteria which may be used in feature extraction algorithms which can only see the next step ahead in the episode.
+Therefore, in the lemmas and theorem to follow, we will take <var>υ</var><sup><var>π</var></sup>(<var>s, a</var><sub><var>j</var></sub>) to mean <var>υ</var><span class="ss"><sup><var>π</var></sup><sub>0</sub></span>(<var>s, a</var><sub><var>j</var></sub>).</li>
+  <li class="runs-on cont">This assumption allows us to ignore the rest of the episode and focus on the incremental regret at the current state.
+The theorem will show that, according</li>
+</ol>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>

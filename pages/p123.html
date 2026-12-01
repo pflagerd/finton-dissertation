@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page 110 · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<body data-pdf-page="123" data-printed-page="110">
+<main class="sheet">
+<div class="folio">110</div>
+
+<p class="cont">each state; therefore, the action values will be accurate enough for the agent to make sound decisions—to always choose an action which is within some tolerance of the true best action, according to a limited look-ahead from the current state.</p>
+
+<p>Low incremental regret contributes to low total regret, but this relationship is complicated by the discounting of future rewards.
+Since we define action values in terms of <em>discounted</em> future rewards, we cannot determine the contribution of the incremental regret of a particular state toward the total regret without knowing how far each reward lies in the future.
+For example, an agent may make a single bad move at its initial state, with a small incremental regret.
+But that small incremental regret could be related to a large total regret if the loss of reward occurs only at the end of a long episode.
+In this case, the eventual loss would be heavily discounted.
+To further complicate matters, the amount of discounting also depends on the agent’s choice of action, since different actions may result in episodes of different lengths.
+Consequently, adjusting the representation to minimize incremental regret will not necessarily minimize total regret; however, incremental regret may be the appropriate measure of performance, given our assumptions regarding optimal behavior.
+Our model of optimality discounts reward by its distance into the future, and the agent makes its decisions on the basis of discounted reward without considering how far away that reward may be.</p>
+
+<h3 id="sec-3-5-4"><span class="secno">3.5.4</span> Criterion for representational adequacy</h3>
+
+<p class="runs-on noindent">The previous paragraphs defined an adequate representation as one having low incremental regret at each state, allowing the agent to make sound decisions.
+The following paragraphs define the <var>ϵ</var>-adequacy criterion, which allows us to say whether the incremental regret is always less than <var>ϵ</var>, a predefined tolerance for the amount of error we</p>
+
+</main>
+
+<!-- Notes for this page. Mark a phrase with <a class="term" href="#n-name">phrase</a>
+     (or a figure with data-note="n-name"), then write the note as an
+     <aside class="note" id="n-name"> in this section. -->
+<section class="notes" aria-label="Notes on this page">
+</section>
+</body>
+</html>
