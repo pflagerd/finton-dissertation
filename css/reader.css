@@ -100,7 +100,7 @@ body.annotations-off .ann-icon:hover, body.annotations-off .ann-icon:focus-visib
 
 /* Marked phrases: coloured text (the page is always white, so these are fixed
    colours). A colour change never moves line breaks. */
-:root { --mark-ink: #00796b; --mark-ink-on: #004d40; }
+:root { --mark-ink: #0b57a4; --mark-ink-on: #063a70; } /* the site's link blue, as in the pop-ups and write-up pages */
 .term { color: var(--mark-ink); text-decoration: none; cursor: help; }
 .term:hover, .term.on { color: var(--mark-ink-on); text-decoration: underline 1.5px; text-underline-offset: 0.16em; }
 [data-note]:not(.term) { cursor: help; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 4px; }
@@ -109,9 +109,10 @@ body.annotations-off .ann-icon:hover, body.annotations-off .ann-icon:focus-visib
 a.term[href]:not([href^="#"]) { cursor: pointer; }
 
 /* Mark colours to try, picked with ?marks=… in a page's address (reader.js).
-   teal is the default. */
-body[data-marks="amber"] { --mark-ink: #a15c00; --mark-ink-on: #6d3d00; }
-body[data-marks="blue"]  { --mark-ink: #0b57a4; --mark-ink-on: #063a70; }
+   blue (the site's link blue) is the default; bright is the browsers' own link blue. */
+body[data-marks="amber"]  { --mark-ink: #a15c00; --mark-ink-on: #6d3d00; }
+body[data-marks="teal"]   { --mark-ink: #00796b; --mark-ink-on: #004d40; }
+body[data-marks="bright"] { --mark-ink: #0000ee; --mark-ink-on: #00009e; }
 body[data-marks="green"] { --mark-ink: #2e7d32; --mark-ink-on: #1b5e20; }
 /* Annotations off (right-click menu, the A key, or the icon): marks and pop-ups go. */
 body.annotations-off .term { color: inherit; cursor: auto; text-decoration: none !important; }

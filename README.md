@@ -134,9 +134,10 @@ The browser console warns about a mark with no note, or a note with no mark.
 
 ### Trying mark colours
 
-Marked phrases are teal text. To try another colour, add `?marks=` and one of `amber`, `blue`
-or `green` to a page's address, for example `pages/p001.html?marks=blue`. The choice is
-remembered across pages in that browser, and `?marks=teal` goes back. The colours are the
+Marked phrases are blue text, the same blue as the site's links (`#0b57a4`). To try another
+colour, add `?marks=` and one of `bright` (browsers' own link blue, `#0000ee`), `teal`, `green`
+or `amber` to a page's address, for example `pages/p001.html?marks=bright`. The choice is
+remembered across pages in that browser, and `?marks=blue` goes back. The colours are the
 `body[data-marks=…]` rules in `css/reader.css`; add or change one there and in `MARK_LOOKS`
 in `js/reader.js`.
 
