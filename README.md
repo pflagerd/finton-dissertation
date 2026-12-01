@@ -93,7 +93,12 @@ always visible and darken when the pointer is over their strip; clicking anywher
 strip turns the page. The cover has only the right one and the last page only the left one.
 The keyboard's
 left and right arrow keys turn pages too, as do Page Up at the top of a page and
-Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrows`) and the
+Page Down at the bottom. So does the scroll wheel: wheeling down when the page is already
+at its bottom (or fits the window) goes to the next page, and wheeling up at the top goes
+to the previous one. A page taller than the window scrolls as usual until it reaches its
+edge, and then a fresh flick turns it; one flick, or a trackpad's coasting, turns only one
+page. Wheeling over a pop-up scrolls the pop-up. `WHEEL_PAUSE` and `WHEEL_TURN` in
+`js/reader.js` set how long a pause ends a flick and how far a flick must go to turn. All of this is in `js/reader.js` (`arrows`, `placeArrows`) and the
 `.turn` rules in `css/reader.css`.
 
 ## The line under each page

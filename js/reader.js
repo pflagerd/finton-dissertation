@@ -1,8 +1,8 @@
 // reader.js: page navigation and notes for one dissertation page.
 // Loaded by every page as <script type="module" src="../js/reader.js">.
-// It adds the page-turn arrows, turns pages with the arrow keys, scales the sheet to fit
-// small screens, and shows a pop-up on each marked phrase (tabbed, from its write-up
-// page, or from an <aside class="note">). Right-clicking opens a small menu
+// It adds the page-turn arrows, turns pages with the arrow keys and the scroll wheel,
+// scales the sheet to fit small screens, and shows a pop-up on each marked phrase
+// (tabbed, from its write-up page, or from an <aside class="note">). Right-clicking opens a small menu
 // whose "Highlight annotations" shows every marked phrase in blue, or only the one
 // the pointer is on.
 
@@ -91,6 +91,39 @@ document.addEventListener('keydown', (e) => {
 });
 const atTop = () => scrollY <= 0;
 const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+
+// The scroll wheel turns pages too. Wheeling down when the page is already at its
+// bottom (or fits the window) goes to the next page; wheeling up at the top goes to the
+// previous one. A page taller than the window scrolls as usual until it reaches its
+// edge, and then a fresh flick turns it. One flick, or a trackpad's coasting, turns
+// only one page: a turn waits for a pause in the wheel (WHEEL_PAUSE), even across the
+// new page's load. Wheeling over a pop-up or the menu scrolls that, never the page.
+const WHEEL_PAUSE = 300;   // ms with no wheel events that ends a flick
+const WHEEL_TURN = 50;     // how far (px) a flick must go at the edge to turn the page
+const WHEEL_KEY = 'finton-wheel-turn';
+let wheelLast = 0, flick = null;
+try { // just arrived by the wheel: the rest of that flick turns nothing here
+  const turned = Number(sessionStorage.getItem(WHEEL_KEY)) || 0;
+  if (Date.now() - turned < 1500) { wheelLast = Date.now(); flick = { dir: 'next', done: true }; }
+} catch { /* storage blocked */ }
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // zoom or sideways
+  if (e.target.closest?.('.pop, .ctxmenu, input, textarea, select, [contenteditable]')) return;
+  const now = Date.now();
+  const dir = e.deltaY > 0 ? 'next' : 'prev';
+  if (now - wheelLast > WHEEL_PAUSE || !flick || flick.dir !== dir) {
+    // a new flick: it can turn the page only if the page is already at that edge
+    flick = { dir, sum: 0, done: now - wheelLast <= WHEEL_PAUSE, edge: dir === 'next' ? atBottom() : atTop() };
+  }
+  wheelLast = now;
+  if (flick.done || !flick.edge) return;
+  flick.sum += Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  if (flick.sum < WHEEL_TURN || !turnHref(dir)) return;
+  flick.done = true;
+  try { sessionStorage.setItem(WHEEL_KEY, String(now)); } catch { /* storage blocked */ }
+  hidePop();
+  go(dir);
+}, { passive: true });
 
 /* ---------- write-ups on dissertation-size pages ---------- */
 // A write-up stays one HTML file, so its pop-up tabs and #anchors keep working and it
