@@ -113,8 +113,18 @@ Page Down at the bottom. All of this is in `js/reader.js` (`arrows`, `placeArrow
     that line once and commit it there.
 - **Middle:** the page's own file name (`pages/p001.html` and so on), so you know which
   file to open in WebStorm.
-- **Right:** the annotations icon, a small note card. It's amber while annotations are on
-  and dimmed grey while they're off; clicking it switches them.
+- **Right:** five icons, left to right:
+  - **Go to the beginning** (a bar on the left with an arrow pointing to it) opens the
+    cover. Its target is `FIRST_PAGE` in `js/reader.js`.
+  - **Contents** (a short bulleted list) opens the dissertation's own Contents, `p005.html`.
+    To have it open the Commentary's contents instead, set `CONTENTS_PAGE` in
+    `js/reader.js` to `'commentary-contents.html'`.
+  - **Commentary** (a speech bubble with lines in it) opens the Commentary's title page,
+    `commentary.html`. Its target is `COMMENTARY_PAGE` in `js/reader.js`.
+  - **Go to the end** (the mirror image) opens the very last page of the site, the last
+    Commentary page. Its target is `LAST_PAGE` in `js/reader.js`.
+  - **Annotations**, a small note card. It's amber while annotations are on and dimmed
+    grey while they're off; clicking it switches them.
 
 The branch and file name are plain text, not links, and appear when the pointer is over the
 line. The code is `footLine` in `js/reader.js` and `.pagefoot` in `css/reader.css`.

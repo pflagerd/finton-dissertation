@@ -527,9 +527,24 @@ function checkFit() {
 /* ---------- the line under the sheet ---------- */
 // Left: the Git branch these pages are from (js/branch.js). Middle: the page's file
 // name, such as "pages/p001.html". Both are read-only and appear when the pointer
-// is over the line. Right: a small note icon, amber while annotations are on and
-// dimmed grey while they're off; clicking it switches them.
+// is over the line. Right: icons that go to the beginning, the Contents, the Commentary
+// and the end,
+// and a small note icon, amber while annotations are on and dimmed grey while they're off;
+// clicking it switches them.
 const NOTE_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h12a1 1 0 0 1 1 1v8.5l-4.5 4.5H4a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1z"/><path d="M17 13h-3.5a1 1 0 0 0-1 1v3.5"/><path d="M6.5 7.5h7M6.5 10.5h4.5"/></svg>';
+// Where the icons beside it go. To have the contents icon open the Commentary's
+// contents instead, change CONTENTS_PAGE to 'commentary-contents.html'. FIRST_PAGE is
+// the cover; LAST_PAGE is the very last page of the site (the last write-up's last page).
+const CONTENTS_PAGE = 'p005.html';
+const COMMENTARY_PAGE = 'commentary.html';
+const FIRST_PAGE = pages[0].file;
+const LAST_PAGE = pages[pages.length - 1].file + (pages[pages.length - 1].writeup ? '#page-last' : '');
+const ICON = (d) => `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const FIRST_ICON = ICON('<path d="M4 4v12"/><path d="M16.5 10H7.5"/><path d="M11 6.5 7.5 10l3.5 3.5"/>');
+// A speech bubble with two lines of text in it, for the Commentary.
+const COMMENTARY_ICON = ICON('<path d="M4.5 3.5h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-3.5 3v-3a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M6 7.5h8"/><path d="M6 11h5"/>');
+const LAST_ICON = ICON('<path d="M16 4v12"/><path d="M3.5 10h9"/><path d="M9 6.5l3.5 3.5L9 13.5"/>');
+const CONTENTS_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 5.5h.01M3.5 10h.01M3.5 14.5h.01" stroke-width="2.6"/><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h6"/></svg>';
 let foot = null, annButton = null;
 function footLine() {
   const name = (pages[index] && pages[index].file) || location.pathname.split('/').pop();
@@ -541,7 +556,22 @@ function footLine() {
   annButton = document.createElement('button');
   annButton.type = 'button'; annButton.className = 'ann-icon'; annButton.innerHTML = NOTE_ICON;
   annButton.addEventListener('click', () => setAnnotations(!annotationsOn()));
-  foot.append(b, f, annButton);
+  const iconLink = (href, svg, label, title) => {
+    const a = document.createElement('a');
+    a.className = 'foot-icon'; a.href = href; a.innerHTML = svg;
+    a.setAttribute('aria-label', label); a.title = title;
+    if (fileName === href.split('#')[0]) a.setAttribute('aria-current', 'page');
+    return a;
+  };
+  const icons = document.createElement('span'); icons.className = 'foot-icons';
+  icons.append(
+    iconLink(FIRST_PAGE, FIRST_ICON, 'First page', 'Go to the beginning (the cover)'),
+    iconLink(CONTENTS_PAGE, CONTENTS_ICON, 'Contents', 'Go to the Contents'),
+    iconLink(COMMENTARY_PAGE, COMMENTARY_ICON, 'Commentary', 'Commentary'),
+    iconLink(LAST_PAGE, LAST_ICON, 'Last page', 'Go to the end (the last page)'),
+    annButton,
+  );
+  foot.append(b, f, icons);
   sheet.after(foot);
 }
 
