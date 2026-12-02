@@ -24,6 +24,7 @@
 <h2 id="rl-summary-h">Summary</h2>
 <p>Dr. Finton defines reinforcement learning by the feedback the agent gets: "The distinguishing characteristic of reinforcement learning is the type of feedback given to the agent—not the type of algorithm or representation employed by the agent" (<a href="p017.html#q-rl-distinguishing">p. 4</a>). That feedback "is usually just a number, possibly delayed in time" (<a href="p018.html#q-rl-number">p. 5</a>), so "reinforcement learning is a kind of 'trial-and-error' learning with occasional feedback from a critic, rather than from a teacher" (<a href="p018.html#q-gl-rl">p. 5</a>). The agent's aim is plain: "Simply put, the goal of the agent is to maximize its reinforcement over the long run" (<a href="p048.html#q-rl-goal">p. 35</a>).</p>
 <p>More broadly, reinforcement learning is the branch of machine learning that Sutton and Barto's textbook, which Dr. Finton cites, opens by defining: "Reinforcement learning is learning what to do—how to map situations to actions—so as to maximize a numerical reward signal" (2nd edition, 2018, p. 1). It is the framework of the whole dissertation: "this dissertation frames the issues within a particular framework for understanding intelligent action: reinforcement learning" (<a href="p015.html#q-ia-framework">p. 2</a>).</p>
+<p>The name comes from the psychology of animal learning, where a response that is followed by food or some other reward is said to be "reinforced". The mathematics comes from optimal control, through Bellman's dynamic programming. Since 1997 neuroscientists have matched the reward signal of reinforcement learning methods to the firing of dopamine neurons in the brain. And since Dr. Finton wrote, it has become one of the main tools of artificial intelligence: it taught programs to play Atari games from the screen alone (2015) and to beat human Go champions (2016), and it is how large language models such as ChatGPT are tuned to human preferences. In 2025 Barto and Sutton received the 2024 Turing Award for it. The tabs from "Psychology" on tell these stories.</p>
 </section>
 
 <section id="rl-finton">
@@ -87,6 +88,52 @@
 <p>Sutton and Barto tell the history the same way, in three threads: "All three threads came together in the late 1980s to produce the modern field of reinforcement learning" (2018, §1.7, p. 13).</p>
 </section>
 
+<section id="rl-psychology">
+<h2 id="rl-psychology-h">Psychology: the word "reinforcement"</h2>
+<p>In psychology a reinforcement is whatever, following a response, makes that response more likely to happen again. (That definition is my summary of the sources below.)</p>
+<ul>
+  <li><b>Pavlov (1927).</b> In the English translation of his <i>Conditioned Reflexes</i>, a signal such as a tone is "reinforced" when food or another unconditioned stimulus follows it. Two signals given together form a reflex of their own "when both are reinforced by food" (Lecture III, p. 41), and signals that "are not reinforced with any unconditioned or conditioned stimulus" do not (p. 46).</li>
+  <li><b>Thorndike (1911).</b> His Law of Effect, quoted in the tab "Where it came from", says the same for actions, and ends: "The greater the satisfaction or discomfort, the greater the strengthening or weakening of the bond" (<i>Animal Intelligence</i>, p. 244). Dr. Finton cites it (<a href="p020.html">p. 7</a>, reference <a href="p264.html#bib-55">[55]</a>).</li>
+  <li><b>Skinner (1948).</b> Skinner spent his career on how reinforcement shapes behaviour. His paper "'Superstition' in the pigeon" opens: "To say that a reinforcement is contingent upon a response may mean nothing more than that it follows the response" (p. 168). He fed hungry pigeons on a clock, whatever they were doing, and most of them took up odd rituals such as turning or head-swinging. "The experiment might be said to demonstrate a sort of superstition" (p. 171).</li>
+</ul>
+<p>Skinner's pigeons show the credit-assignment problem from the animal's side: whatever came just before the food gets the credit, whether it earned it or not. Dr. Finton's agent faces the same problem in "determining which action was responsible" for a reward (<a href="p017.html">p. 4</a>). The comparison is mine; neither Skinner nor Pavlov is cited in the dissertation.</p>
+<p>The AI field borrowed the word but changed it. Kaelbling, Littman and Moore warn that their subject "differs considerably in the details and in the use of the word ‘reinforcement.’" In psychology a reinforcer strengthens a response by definition. In reinforcement learning the "reinforcement" is the reward number itself, and it can be bad: Dr. Finton's gridworld agent gets "a reward of −1" for walking into the wall (<a href="p023.html">p. 10</a>).</p>
+</section>
+
+<section id="rl-neuroscience">
+<h2 id="rl-neuroscience-h">Neuroscience: dopamine</h2>
+<p>The best-known link between reinforcement learning and the brain is a 1997 paper in <i>Science</i> by Wolfram Schultz, Peter Dayan and P. Read Montague, "A neural substrate of prediction and reward". Recording from monkeys, they reported dopamine neurons "whose fluctuating output apparently signals changes or errors in the predictions of future salient and rewarding events" (abstract).</p>
+<ul>
+  <li><b>A reward that was expected.</b> The neurons give "no signal (no change in spike production) if an appetitive event occurs as predicted" (p. 1594).</li>
+  <li><b>A reward that fails to come.</b> At the moment it was due, "dopamine neurons are depressed markedly below their basal firing rate" (p. 1594).</li>
+  <li><b>The match.</b> "The TD algorithm (6, 7) is particularly well suited to understanding the functional role played by the dopamine signal in terms of the information it constructs and broadcasts" (p. 1594). TD, temporal-difference learning, is the family of methods that Q-learning belongs to (<a href="p021.html">p. 8</a>).</li>
+</ul>
+<p>So the neurons seem to signal not reward itself but the difference between the reward and what was predicted, which is the quantity a temporal-difference learner uses to update its values. ACM's 2025 Turing Award announcement goes further, saying that "specific RL algorithms developed in AI provide the best explanations for a wide range of findings concerning the dopamine system."</p>
+<p>The paper appeared five years before the dissertation, which doesn't cite it. It bears on the first of Dr. Finton's two reasons for studying reinforcement learning, that it "may lead to a better understanding of cognition in general" (<a href="p017.html">p. 4</a>).</p>
+</section>
+
+<section id="rl-control-ai">
+<h2 id="rl-control-ai-h">Control and early AI</h2>
+<ul>
+  <li><b>Bellman's dynamic programming (1954).</b> Richard Bellman wrote that "the theory was created to treat the mathematical problems arising from the study of various multi-stage decision processes" (p. 503). Its centre is his Principle of Optimality: "An optimal policy has the property that whatever the initial state and initial decisions are, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decisions" (p. 504). The Bellman equations that Dr. Finton uses come from this, for example Equation 4, "the Bellman optimality equation for Q∗" (<a href="p056.html#eq-4">p. 43</a>).</li>
+  <li><b>What reinforcement learning adds.</b> Dynamic programming assumes the system is known. Reinforcement learning drops that assumption: "optimal control methods usually require complete knowledge of the system to be controlled, and this information is typically not available to the reinforcement learner" (<a href="p020.html">p. 7</a>).</li>
+  <li><b>Minsky (1961).</b> Marvin Minsky's survey "Steps Toward Artificial Intelligence" already used the phrase, in a section heading: "The Basic Credit-Assignment Problem for Complex Reinforcement Learning Systems" (p. 20). In his picture, "the reinforcement operator does not initiate behavior, but merely selects that which the Trainer likes" (p. 17). And he named the difficulty that Dr. Finton faces on <a href="p017.html">p. 4</a>: "The trouble, it seems, is with credit-assignment" (p. 21). Minsky isn't cited in the dissertation.</li>
+  <li><b>Samuel's checkers player (1959).</b> Dr. Finton counts it among the first programs to use temporal-difference ideas (<a href="p021.html">p. 8</a>).</li>
+</ul>
+</section>
+
+<section id="rl-since-2002">
+<h2 id="rl-since-2002-h">Since 2002</h2>
+<p>When Dr. Finton finished, reinforcement learning's best-known success was TD-Gammon, which learned backgammon "at the level of world-class human players" (<a href="p019.html">p. 6</a>). Since then:</p>
+<ul>
+  <li><b>Atari games (2015).</b> Mnih and colleagues at DeepMind trained one program on 49 Atari games, "receiving only the pixels and the game score as inputs", and it reached "a level comparable to that of a professional human games tester across a set of 49 games" (<i>Nature</i>, abstract). As I understand it, the program learns Q-learning action values with a deep neural network, so it learns its own representation from the raw screen. That is the problem Dr. Finton set out to study, solved by a different route.</li>
+  <li><b>Go (2016).</b> AlphaGo's networks were "trained by a novel combination of supervised learning from human expert games, and reinforcement learning from games of self-play", and it "defeated the human European Go champion by 5 games to 0" (Silver and colleagues, <i>Nature</i>, abstract).</li>
+  <li><b>Language models (2022).</b> OpenAI collected human rankings of a model's answers and used them "to further fine-tune this supervised model using reinforcement learning from human feedback." The result: "outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3" (Ouyang and colleagues, abstract). ACM's announcement says ChatGPT's second training phase "employs a technique called reinforcement learning from human feedback (RLHF)." Here the reward comes from a model of what people prefer, not from the task itself.</li>
+  <li><b>Reasoning (2025).</b> DeepSeek reported that "the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL)", producing "advanced reasoning patterns, such as self-reflection, verification, and dynamic strategy adaptation" (abstract).</li>
+  <li><b>The Turing Award (2025).</b> On March 5, 2025, ACM named Barto and Sutton the recipients of the 2024 Turing Award "for developing the conceptual and algorithmic foundations of reinforcement learning." It called their textbook, the one Dr. Finton cites, "still the standard reference in the field."</li>
+</ul>
+</section>
+
 <section id="rl-ctx-intro" data-tab="no">
 <h2 id="rl-ctx-intro-h">Where the meaning shifts</h2>
 <p>Dr. Finton defines reinforcement learning as a kind of task, and that is how he mostly uses it. In some places he means the methods that solve such tasks, or the research field. Pointing at the phrase in those places adds the matching section below as one more tab in its pop-up, and opens the pop-up on it.</p>
@@ -110,6 +157,16 @@
   <li>David J. Finton, <i>Cognitive Economy and the Role of Representation in On-Line Learning</i>, PhD dissertation, University of Wisconsin–Madison, 2002. Online: <a href="p001.html">this site</a>.</li>
   <li>Sutton, R. S. &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i>, 2nd edition. MIT Press. §1.1 and §1.7 quoted from a <a href="https://people.engr.tamu.edu/guni/csce421/files/RLbook2018.pdf">course copy</a>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Authors' page for the book</a>. The 1998 first edition is Dr. Finton's reference <a href="p264.html#bib-53">[53]</a>.</li>
   <li>Kaelbling, L. P., Littman, M. L. &amp; Moore, A. W. (1996). Reinforcement learning: A survey. <i>Journal of Artificial Intelligence Research</i> 4, 237–285. <a href="https://doi.org/10.1613/jair.301">doi:10.1613/jair.301</a>; <a href="https://jair.org/index.php/jair/article/view/10166">the journal's page</a>; quoted from <a href="https://arxiv.org/abs/cs/9605103">the authors' arXiv copy</a>. Dr. Finton's reference <a href="p262.html#bib-27">[27]</a>.</li>
+  <li>Pavlov, I. P. (1927). <i>Conditioned Reflexes</i>, translated by G. V. Anrep. Lecture III, quoted from the <a href="https://psychclassics.yorku.ca/Pavlov/lecture3.htm">Classics in the History of Psychology transcription</a>.</li>
+  <li>Skinner, B. F. (1948). "Superstition" in the pigeon. <i>Journal of Experimental Psychology</i> 38(2), 168–172. Quoted from the <a href="https://www.bfskinner.org/wp-content/uploads/2022/02/Superstition-in-the-pigeon.pdf">B. F. Skinner Foundation's scan</a>.</li>
+  <li>Schultz, W., Dayan, P. &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <i>Science</i> 275(5306), 1593–1599. <a href="https://doi.org/10.1126/science.275.5306.1593">doi:10.1126/science.275.5306.1593</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/9054347/">PubMed abstract</a>; body quoted from <a href="https://people.cs.umass.edu/~barto/courses/cs687/sdm97.pdf">a course copy</a>.</li>
+  <li>Bellman, R. (1954). The theory of dynamic programming. <i>Bulletin of the American Mathematical Society</i> 60(6), 503–515. <a href="https://www.ams.org/bull/1954-60-06/S0002-9904-1954-09848-8/S0002-9904-1954-09848-8.pdf">The AMS's copy</a>.</li>
+  <li>Minsky, M. (1961). Steps toward artificial intelligence. <i>Proceedings of the IRE</i>, January 1961, from p. 8. <a href="https://courses.csail.mit.edu/6.803/pdf/steps.pdf">MIT course copy</a>.</li>
+  <li>Mnih, V. and 18 others (2015). Human-level control through deep reinforcement learning. <i>Nature</i> 518, 529–533. <a href="https://doi.org/10.1038/nature14236">doi:10.1038/nature14236</a>.</li>
+  <li>Silver, D. and 19 others (2016). Mastering the game of Go with deep neural networks and tree search. <i>Nature</i> 529. <a href="https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/">Google Research's page</a>.</li>
+  <li>Ouyang, L. and 19 others (2022). Training language models to follow instructions with human feedback. <a href="https://arxiv.org/abs/2203.02155">arXiv:2203.02155</a>.</li>
+  <li>DeepSeek-AI (2025). DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. <a href="https://arxiv.org/abs/2501.12948">arXiv:2501.12948</a>.</li>
+  <li>ACM (March 5, 2025). Press release on the 2024 A.M. Turing Award, and <a href="https://awards.acm.org/about/2024-turing">ACM's award page</a>.</li>
   <li>Thorndike, E. L. (1911). <i>Animal Intelligence: Experimental Studies</i>. Chapter V, p. 244, quoted from the <a href="https://psychclassics.yorku.ca/Thorndike/Animal/chap5.htm">Classics in the History of Psychology transcription</a> (York University). Dr. Finton's reference <a href="p264.html#bib-55">[55]</a> lists the Hafner printing.</li>
 </ol>
 </section>
