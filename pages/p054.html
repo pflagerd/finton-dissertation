@@ -14,7 +14,7 @@
 
 <p class="cont">the assumption that the task is a finite Markov decision process.
 A later section will discuss some ways in which real tasks often depart from these assumptions, and how these departures change the learning problem.
-Although this discussion will focus on Q-learning, these ideas also apply, at least in spirit, to the other popular reinforcement learning algorithms, such as SARSA, Adaptive Heuristic Critic, TD(<var>λ</var>) and Q(<var>λ</var>).
+<span class="quote-target" id="q-rl-algorithms">Although this discussion will focus on Q-learning, these ideas also apply, at least in spirit, to the other popular <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a> algorithms, such as SARSA, Adaptive Heuristic Critic, TD(<var>λ</var>) and Q(<var>λ</var>).</span>
 This material will provide a basis for defining action values for <em>generalized states</em> in the next chapter.</p>
 
 <h3 id="sec-2-2-1"><span class="secno">2.2.1</span> Policies and value functions</h3>
@@ -26,7 +26,7 @@ At time <var>t</var></p>
 <div class="math" style="margin: 15.3pt 0 14.6pt 146.0pt"><img src="../figures/p054-1.svg" style="width: 149.3pt" alt="π(s, a) = Pr{at = a | st = s}"></div>
 
 <p>According to our assumption of optimal behavior, the agent should learn a policy in which it selects the action with the highest expected return <var>R</var><sub><var>t</var></sub>.
-Most reinforcement learning algorithms do this by learning <em>value functions</em>, which predict the return the agent can expect when proceeding from a particular state under a particular policy.
+Most <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a> algorithms do this by learning <em>value functions</em>, which predict the return the agent can expect when proceeding from a particular state under a particular policy.
 Thus we define the value of a state <var>s</var> as the expected return for an agent starting in <var>s</var> at time <var>t</var>, and following policy <var>π</var>:</p>
 
 <div class="math" style="margin: 6.0pt 0 4.0pt 82.7pt"><img src="../figures/p054-2.svg" style="width: 275.3pt" alt="(∞ ) Xk Vπ(s) = Eπ{Rt | st = s} = Eπ γ rt+k+1 | st = s k=0"></div>

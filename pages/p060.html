@@ -28,9 +28,9 @@ Consider an optimal policy, <var>π</var><sup>∗</sup>:</p>
 <p class="noindent">Therefore, <var>V</var><sup>∗</sup>(<var>x</var>) = 89 and <var>V</var><sup>∗</sup>(<var>y</var>) = 100.
 As we might have expected, the optimal policy gives the agent a much higher expected return.</p>
 
-<p>But the reinforcement learning agent usually does not know the system dynamics, so it cannot directly calculate the state values as we have just done.
+<p>But the <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a> agent usually does not know the system dynamics, so it cannot directly calculate the state values as we have just done.
 Furthermore, even when knowledge of the system dynamics is available, these calculations would quickly become very difficult as the number of states increases, especially when the state transitions and reinforcement are non-deterministic.
-Therefore, most reinforcement learning agents learn estimates of these values, based on the rewards they receive from the environment.
+Therefore, most <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a> agents learn estimates of these values, based on the rewards they receive from the environment.
 One way to do this is to observe complete episodes and estimate the value of a state by the average of the returns which follow the occurrence of that state.
 Methods which do this are known as <em>Monte Carlo</em> methods because they take averages over random samples of actual returns.
 In the <em>first-visit MC</em> method, the agent considers only returns following the first occurrence of a state.

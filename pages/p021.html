@@ -21,13 +21,13 @@ The agent updates these action values according to the difference between the va
 Thus Q-learning combines a trial-and-error sampling of the problem space with an iterative, temporal-difference method for updating the values.
 The agent updates these values according to its experience of going from one state to the next, either in the real world, or by hypothetical actions in an internal model of the world.</p>
 
-<p>The temporal-difference method is not the only way of doing reinforcement learning.
+<p><span class="quote-target" id="q-rl-not-only">The temporal-difference method is not the only way of doing <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a>.</span>
 Other methods, such as Monte Carlo, attempt to correlate actions directly with the eventual rewards without considering the intervening history of other states.
 What all these methods have in common is that they learn a set of action values, based on the results of the agent’s actions in the task.
 These action values allow the agent to act intelligently by always selecting the action which has the highest potential for future reward (the <em>greedy policy</em>).
 This approach is called <em>value iteration.</em>
-Alternatively, we may learn reinforcement learning tasks by updating policy functions without learning action values; this approach is called <em>policy iteration.</em>
-The analysis of this dissertation is based on the value iteration approach.</p>
+Alternatively, we may learn <a class="term" href="w05-reinforcement-learning.html">reinforcement learning</a> tasks by updating policy functions without learning action values; this approach is called <em>policy iteration.</em>
+<span class="quote-target" id="q-rl-value-iteration">The analysis of this dissertation is based on the value iteration approach.</span></p>
 
 </main>
 

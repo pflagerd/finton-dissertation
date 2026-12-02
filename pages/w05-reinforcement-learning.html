@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement learning · Finton, Cognitive Economy (2002)</title>
+<link rel="stylesheet" href="../css/dissertation.css">
+<link rel="stylesheet" href="../css/reader.css">
+<script type="module" src="../js/reader.js"></script>
+</head>
+<!-- A write-up page, after the dissertation's last page. Phrases marked with
+     <a class="term" href="w05-reinforcement-learning.html"> show this page's sections as
+     tabs in their pop-up: each <section> is one tab, named by its <h2>, except
+     sections marked data-tab="no", which show only here. The first section is the
+     Summary tab. Page references are printed page numbers; the PDF page (the file
+     name) is 13 higher from Chapter 1 on. Links with #q-… open the page with the
+     quoted sentence highlighted. -->
+<body data-writeup="5">
+<main class="sheet writeup">
+<h1 id="rl-title">Reinforcement learning, as Dr. Finton uses it</h1>
+<p class="byline">A write-up on the dissertation's framework · 2 December 2026 · Marked throughout, first on <a href="p003.html">p. i</a>; defined on <a href="p017.html#q-rl-distinguishing">p. 4</a> and <a href="p048.html#q-rl-definition">p. 35</a></p>
+
+<section id="rl-summary">
+<h2 id="rl-summary-h">Summary</h2>
+<p>Dr. Finton defines reinforcement learning by the feedback the agent gets: "The distinguishing characteristic of reinforcement learning is the type of feedback given to the agent—not the type of algorithm or representation employed by the agent" (<a href="p017.html#q-rl-distinguishing">p. 4</a>). That feedback "is usually just a number, possibly delayed in time" (<a href="p018.html#q-rl-number">p. 5</a>), so "reinforcement learning is a kind of 'trial-and-error' learning with occasional feedback from a critic, rather than from a teacher" (<a href="p018.html#q-gl-rl">p. 5</a>). The agent's aim is plain: "Simply put, the goal of the agent is to maximize its reinforcement over the long run" (<a href="p048.html#q-rl-goal">p. 35</a>).</p>
+<p>More broadly, reinforcement learning is the branch of machine learning that Sutton and Barto's textbook, which Dr. Finton cites, opens by defining: "Reinforcement learning is learning what to do—how to map situations to actions—so as to maximize a numerical reward signal" (2nd edition, 2018, p. 1). It is the framework of the whole dissertation: "this dissertation frames the issues within a particular framework for understanding intelligent action: reinforcement learning" (<a href="p015.html#q-ia-framework">p. 2</a>).</p>
+</section>
+
+<section id="rl-finton">
+<h2 id="rl-finton-h">Dr. Finton's use</h2>
+<ul>
+  <li><b>The agent and its world (§2.1.1, <a href="p047.html#q-rl-agent-env">p. 34</a>).</b> "Reinforcement learning concerns an agent which interacts with its environment at discrete moments in time; the agent is the learner and decision-maker, while the environment consists of everything outside the agent." He describes the environment by its states, the actions open to the agent, the state transition probabilities and the distribution of rewards (same page).</li>
+  <li><b>Defined by the task (<a href="p048.html#q-rl-task">p. 35</a>).</b> "Any task which can be characterized in this way is a reinforcement learning task." And: "The definition of reinforcement learning has to do with the specification of the task, not with the internal structure or processing of the agent" (<a href="p048.html#q-rl-definition">p. 35</a>).</li>
+  <li><b>What the agent sees.</b> At each step it gets the current reward and a vector of observations of the state, and it chooses an action (<a href="p048.html">p. 35</a>, Figure 3 on <a href="p049.html#figure-3">p. 36</a>). He uses "reward" and "reinforcement" for the same number: the agent receives "rewards or reinforcements from time to time" (<a href="p017.html">p. 4</a>).</li>
+  <li><b>The gridworld (§1.2.5).</b> After describing an agent stumbling about a small grid until it finds the goal, he asks how it can find a good policy and answers: "This is the problem of reinforcement learning" (<a href="p023.html#q-rl-problem">p. 10</a>).</li>
+  <li><b>What counts as success (<a href="p053.html#q-rl-standard">p. 40</a>).</b> "This dissertation takes the position that the standard for successful reinforcement learning is that the agent learn to act optimally, exerting as little effort as possible." This is where cognitive economy comes in: by ignoring detail that doesn't matter, the agent can learn faster.</li>
+  <li><b>Which methods (<a href="p021.html#q-rl-value-iteration">p. 8</a>).</b> He works with methods that learn action values, such as Q-learning: "The analysis of this dissertation is based on the value iteration approach."</li>
+</ul>
+<p>"Reinforcement learning" appears 117 times in the dissertation, by my count, headings, contents and bibliography included. The 86 in the running text are marked.</p>
+</section>
+
+<section id="rl-feedback">
+<h2 id="rl-feedback-h">A critic, not a teacher</h2>
+<p>Dr. Finton places reinforcement learning on a scale of how much the learner is told. "Thus if we categorize learning problems along a continuum, from rich feedback to sparse feedback, reinforcement learning problems are close to the sparse end of the feedback spectrum" (<a href="p018.html#q-rl-sparse">p. 5</a>).</p>
+<ul>
+  <li><b>Supervised learning, the rich end (<a href="p018.html">p. 5</a>).</b> "the agent has a teacher which presents it with a series of situations to be classified, along with the correct response for each situation."</li>
+  <li><b>Reinforcement learning, near the sparse end.</b> The feedback is made sparse in two ways, both usual in reinforcement learning: it is only a number saying how useful the response was, and it may come late, only "for certain 'result' states" (<a href="p018.html">p. 5</a>).</li>
+  <li><b>Sparser still.</b> "Yet there are learning problems with even less feedback, in which the agent associates data points with action outcomes, without any external guidance at all" (<a href="p018.html">p. 5</a>). He doesn't name them; I take him to mean what is usually called unsupervised learning.</li>
+</ul>
+<p>The delay is what makes the problem hard. Because "there can be long delays between an action and the resulting reward", the agent "faces a difficult credit-assignment problem in determining which action was responsible for a negative reward, and what it should have done differently" (<a href="p017.html">p. 4</a>).</p>
+<p>Sutton and Barto draw the same line. "Supervised learning is learning from a training set of labeled examples provided by a knowledgable external supervisor," while in reinforcement learning "The learner is not told which actions to take, but instead must discover which actions yield the most reward by trying them" (2018, pp. 2 and 1). They call it "a third machine learning paradigm, alongside supervised learning and unsupervised learning and perhaps other paradigms" (p. 2).</p>
+</section>
+
+<section id="rl-sutton-barto">
+<h2 id="rl-sutton-barto-h">Sutton and Barto</h2>
+<p>Quoted from §1.1 of the 2nd edition (2018). Dr. Finton cites the 1998 first edition (<a href="p264.html#bib-53">[53]</a>). The authors' online copy of that edition wouldn't load today, so I haven't checked that its wording is the same.</p>
+<ul>
+  <li><b>Definition (p. 1).</b> "Reinforcement learning is learning what to do—how to map situations to actions—so as to maximize a numerical reward signal."</li>
+  <li><b>Its two marks (p. 2).</b> "These two characteristics—trial-and-error search and delayed reward—are the two most important distinguishing features of reinforcement learning."</li>
+  <li><b>Problem, methods and field (p. 2).</b> Reinforcement learning "is simultaneously a problem, a class of solution methods that work well on the problem, and the field that studies this problem and its solution methods."</li>
+  <li><b>Methods follow from the problem (p. 2).</b> "Any method that is well suited to solving such problems we consider to be a reinforcement learning method."</li>
+  <li><b>Exploration (p. 3).</b> "One of the challenges that arise in reinforcement learning, and not in other kinds of learning, is the trade-off between exploration and exploitation."</li>
+</ul>
+<p>Dr. Finton's "The definition of reinforcement learning has to do with the specification of the task" (<a href="p048.html#q-rl-definition">p. 35</a>) is the same idea as "Any method that is well suited to solving such problems": the problem comes first, and the methods are whatever solves it.</p>
+</section>
+
+<section id="rl-survey">
+<h2 id="rl-survey-h">Kaelbling, Littman and Moore</h2>
+<p>Dr. Finton points readers to two introductions: "Kaelbling, Littman and Moore's (1996) survey paper, and ... Sutton and Barto's (1998) text" (<a href="p046.html">p. 33</a>). The survey is his reference <a href="p262.html#bib-27">[27]</a>. Quoted from the authors' copy on arXiv.</p>
+<ul>
+  <li><b>Definition (abstract).</b> "Reinforcement learning is the problem faced by an agent that learns behavior through trial-and-error interactions with a dynamic environment."</li>
+  <li><b>The agent's job (p. 239).</b> "The agent's job is to find a policy, mapping states to actions, that maximizes some long-run measure of reinforcement."</li>
+  <li><b>Not supervised learning (p. 239).</b> The main difference, they say, is that "there is no presentation of input/output pairs."</li>
+  <li><b>The word (abstract).</b> Their work "has a resemblance to work in psychology, but differs considerably in the details and in the use of the word ‘reinforcement.’"</li>
+</ul>
+<p>Dr. Finton's bibliography gives the pages as 237–277. The journal's own page for the article gives 237–285.</p>
+</section>
+
+<section id="rl-history">
+<h2 id="rl-history-h">Where it came from</h2>
+<p>"Modern reinforcement learning descends from two separate research threads: the study of animal learning, and the solution of optimal control problems using value functions and dynamic programming" (<a href="p020.html#q-rl-history">p. 7</a>).</p>
+<ul>
+  <li><b>Animal learning.</b> From it comes learning by trial and error. Dr. Finton cites Thorndike's Law of Effect (1911, his <a href="p264.html#bib-55">[55]</a>), which reads in part: "Of several responses made to the same situation, those which are accompanied or closely followed by satisfaction to the animal will, other things being equal, be more firmly connected with the situation, so that, when it recurs, they will be more likely to recur" (<i>Animal Intelligence</i>, p. 244).</li>
+  <li><b>Optimal control.</b> From it comes the description of tasks as Markov decision processes and of a state's value as expected future reward. The difference is that optimal control usually needs "complete knowledge of the system to be controlled", which the reinforcement learner doesn't have (<a href="p020.html">p. 7</a>).</li>
+  <li><b>Temporal differences.</b> A third thread, learning from the difference between successive predictions, joined the other two in the late 1980s. "In 1989, Christopher Watkins brought these threads together with his development of Q-learning" (<a href="p021.html">p. 8</a>; Watkins's thesis is <a href="p265.html#bib-57">[57]</a>).</li>
+</ul>
+<p>Sutton and Barto tell the history the same way, in three threads: "All three threads came together in the late 1980s to produce the modern field of reinforcement learning" (2018, §1.7, p. 13).</p>
+</section>
+
+<section id="rl-ctx-intro" data-tab="no">
+<h2 id="rl-ctx-intro-h">Where the meaning shifts</h2>
+<p>Dr. Finton defines reinforcement learning as a kind of task, and that is how he mostly uses it. In some places he means the methods that solve such tasks, or the research field. Pointing at the phrase in those places adds the matching section below as one more tab in its pop-up, and opens the pop-up on it.</p>
+</section>
+
+<section id="rl-ctx-methods" data-tab="context">
+<h2 id="rl-ctx-methods-h">Here: the methods and the learner</h2>
+<p>Here "reinforcement learning" names a way of learning, or the learner that uses it, not the task. "The temporal-difference method is not the only way of doing reinforcement learning" (<a href="p021.html#q-rl-not-only">p. 8</a>). "Although this discussion will focus on Q-learning, these ideas also apply, at least in spirit, to the other popular reinforcement learning algorithms, such as SARSA, Adaptive Heuristic Critic, TD(λ) and Q(λ)" (<a href="p054.html#q-rl-algorithms">p. 41</a>).</p>
+<p>That fits his own definition: a method or an agent is a reinforcement learning one because of the kind of task it is built for (<a href="p048.html#q-rl-definition">p. 35</a>). Sutton and Barto put it the same way, as quoted in the Sutton and Barto section.</p>
+</section>
+
+<section id="rl-ctx-field" data-tab="context">
+<h2 id="rl-ctx-field-h">Here: the field of study</h2>
+<p>Here "reinforcement learning" is the research field. "Reinforcement learning is an important field of study for two reasons" (<a href="p017.html#q-rl-field">p. 4</a>): it may help us understand cognition, and it may let software adapt to a task instead of being programmed for it. The field's history is on <a href="p020.html#q-rl-history">p. 7</a>, and "Researchers in reinforcement learning recognize the need for cognitive economy, even though they may use different terms to describe it" (<a href="p095.html#q-rl-researchers">p. 82</a>).</p>
+<p>See the tab "Where it came from" for the history.</p>
+</section>
+
+<section id="rl-sources" data-tab="no">
+<h2 id="rl-sources-h">Source list</h2>
+<ol>
+  <li>David J. Finton, <i>Cognitive Economy and the Role of Representation in On-Line Learning</i>, PhD dissertation, University of Wisconsin–Madison, 2002. Online: <a href="p001.html">this site</a>.</li>
+  <li>Sutton, R. S. &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i>, 2nd edition. MIT Press. §1.1 and §1.7 quoted from a <a href="https://people.engr.tamu.edu/guni/csce421/files/RLbook2018.pdf">course copy</a>. <a href="http://incompleteideas.net/book/the-book-2nd.html">Authors' page for the book</a>. The 1998 first edition is Dr. Finton's reference <a href="p264.html#bib-53">[53]</a>.</li>
+  <li>Kaelbling, L. P., Littman, M. L. &amp; Moore, A. W. (1996). Reinforcement learning: A survey. <i>Journal of Artificial Intelligence Research</i> 4, 237–285. <a href="https://doi.org/10.1613/jair.301">doi:10.1613/jair.301</a>; <a href="https://jair.org/index.php/jair/article/view/10166">the journal's page</a>; quoted from <a href="https://arxiv.org/abs/cs/9605103">the authors' arXiv copy</a>. Dr. Finton's reference <a href="p262.html#bib-27">[27]</a>.</li>
+  <li>Thorndike, E. L. (1911). <i>Animal Intelligence: Experimental Studies</i>. Chapter V, p. 244, quoted from the <a href="https://psychclassics.yorku.ca/Thorndike/Animal/chap5.htm">Classics in the History of Psychology transcription</a> (York University). Dr. Finton's reference <a href="p264.html#bib-55">[55]</a> lists the Hafner printing.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

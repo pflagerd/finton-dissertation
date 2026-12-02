@@ -19,11 +19,11 @@ Furthermore, the criterion is recursive, in the sense that the agent needs the c
 This is not a concern for a static <a class="term" href="w02-representation.html">representation</a>, since we simply say that it meets the <var>ϵ</var>-adequacy criterion at all states.
 But if we are using the criterion to construct such a <a class="term" href="w02-representation.html">representation</a> through <a class="term" href="w03-on-line-learning.html">on-line learning</a>, the agent needs the <a class="term" href="w02-representation.html">representation</a> to be adequate for the remainder of the episode in order for the agent to make correct value distinctions at its current state.</p>
 
-<p>Such limitations are common to most algorithms for reinforcement learning, since the values of earlier states cannot be determined until the values of the later states stabilize.
+<p>Such limitations are common to most algorithms for <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a>, since the values of earlier states cannot be determined until the values of the later states stabilize.
 The effect is that of a “frontier,” beyond which the action values and <a class="term" href="w02-representation.html">representation</a> are completely learned, while the values of states in front of the frontier are still in flux.
 Initially, the frontier is at the final states of the task episodes.
 As the agent learns, and correct information percolates backwards from the ends of episodes to the beginning states, this frontier moves backwards toward the start of the episode, arriving at the initial state as the task is learned.
-The <var>ϵ</var>-adequacy criterion allows the agent to consider each decision separately, but is only informative at the frontier of learning—as are the other mechanisms for reinforcement learning, such as Q-learning.</p>
+The <var>ϵ</var>-adequacy criterion allows the agent to consider each decision separately, but is only informative at the frontier of learning—as are the other mechanisms for <a class="term" href="w05-reinforcement-learning.html#rl-ctx-methods">reinforcement learning</a>, such as Q-learning.</p>
 
 </main>
 

@@ -19,7 +19,7 @@ Otherwise the agent’s reward is 0, and its actions move it one cell across the
 If it is extremely lucky, its first attempt may be an optimal path to the goal, say, <span class="sf">right, right, down</span>, or <span class="sf">down, right, right</span>.
 More likely, the agent conducts a random walk: it retraces its steps a few times, hits the wall several times, and finally stumbles upon the goal.
 How can the agent discover a good policy, which produces one of the optimal paths to the goal?
-This is the problem of reinforcement learning.
+<span class="quote-target" id="q-rl-problem">This is the problem of <a class="term" href="w05-reinforcement-learning.html">reinforcement learning</a>.</span>
 In general, the agent needs to learn the best action to take from any state it finds itself in.
 The standard way of doing this is for the agent to learn the action values, as it observes the results of its actions in the grid.</p>
 

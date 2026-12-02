@@ -25,7 +25,7 @@ Plain HTML, CSS, JavaScript and SVG. No PDF.js, no framework, no build step.
 | `tools/convert.py` | Turns PDF pages into page files. Made every page except Chapter 1. |
 | `tools/link_xrefs.py` | Turns "Figure 12", "Table 3", "Equation 44", "Section 5.2", "Chapter 6" and "[27]" into links. |
 | `tools/make_pages_list.py` | Rebuilds `js/pages.js` after you add or remove page files. |
-| `tools/mark_terms.py` | Marks the three title terms and "intelligent agent" throughout the running text, with their context tabs. Safe to re-run. |
+| `tools/mark_terms.py` | Marks the three title terms, "intelligent agent" and "reinforcement learning" throughout the running text, with their context tabs. Safe to re-run. |
 
 ## Running it
 
@@ -263,7 +263,7 @@ Clicking the phrase opens the write-up at that section.
 ### The title terms throughout
 
 `python3 tools/mark_terms.py` marks every "cognitive economy", "representation(s)",
-"on-line" (with "learning" when it follows) and "intelligent agent(s)" in the running text, and gives the context hashes
+"on-line" (with "learning" when it follows), "intelligent agent(s)" and "reinforcement learning" in the running text, and gives the context hashes
 listed in its `CONTEXTS` table. It skips text already in a link, headings, the contents and
 lists, the bibliography, the title and copyright pages and the hidden notes, and doesn't mark
 "representational". Running it again changes nothing; `--dry-run` only counts.

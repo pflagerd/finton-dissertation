@@ -14,13 +14,13 @@
 
 <h3 id="sec-1-2-4"><span class="secno">1.2.4</span> A brief history of reinforcement learning</h3>
 
-<p class="noindent">Modern reinforcement learning descends from two separate research threads: the study of animal learning, and the solution of optimal control problems using value functions and dynamic programming.
+<p class="noindent"><span class="quote-target" id="q-rl-history">Modern <a class="term" href="w05-reinforcement-learning.html#rl-ctx-field">reinforcement learning</a> descends from two separate research threads: the study of animal learning, and the solution of optimal control problems using value functions and dynamic programming.</span>
 From the research on animal learning, the field draws its emphasis on learning by trial-and-error.
 For example, Edward Thorndike’s “Law of Effect” described how animals alter their tendency to select particular responses to a situation, according to the strength of the satisfaction or discomfort which results as the animal tries various actions in various situations (Thorndike, 1911).</p>
 
-<p>From optimal control, reinforcement learning gained a mathematical formulation of tasks as <a class="term" href="#n-mdp">Markov decision processes</a>, a characterization of the value of a state in terms of the optimal return function (the expectation of the sum of future rewards if the agent acts optimally from this point onward), and an incremental method of calculating state values.
+<p>From optimal control, <a class="term" href="w05-reinforcement-learning.html#rl-ctx-field">reinforcement learning</a> gained a mathematical formulation of tasks as <a class="term" href="#n-mdp">Markov decision processes</a>, a characterization of the value of a state in terms of the optimal return function (the expectation of the sum of future rewards if the agent acts optimally from this point onward), and an incremental method of calculating state values.
 An important distinction is that optimal control methods usually require complete knowledge of the system to be controlled, and this information is typically not available to the reinforcement learner.
-Instead, in a reinforcement learning task, the agent must learn the task dynamics along with the values of states, as it experiences the results of its actions.</p>
+Instead, in a <a class="term" href="w05-reinforcement-learning.html">reinforcement learning</a> task, the agent must learn the task dynamics along with the values of states, as it experiences the results of its actions.</p>
 
 <p class="runs-on">These two research threads came together in the late 1980s, along with a third thread concerning temporal-difference learning.
 In temporal-difference (TD) methods, we make repeated predictions of the value of some quantity, but we update the system according to error estimates that we get by comparing each estimate with the one which followed it, instead of by comparing each estimate with the final outcome.

@@ -13,7 +13,7 @@
 <div class="folio">70</div>
 
 <p>Parti-game works well in high-dimensional spaces, if the task can be characterized as a kind of <em>geometric abstraction task:</em> the task is deterministic, there is a known region of the space which is the goal, and the actions consist of moving to neighboring regions in the space.
-But in the general reinforcement learning problem, the agent’s actions could lead anywhere, and the states of high reward (“goal states”) are only known by the rewards that the agent receives when it lands in those states.
+But in the general <a class="term" href="w05-reinforcement-learning.html">reinforcement learning</a> problem, the agent’s actions could lead anywhere, and the states of high reward (“goal states”) are only known by the rewards that the agent receives when it lands in those states.
 Parti-game treats states where the agent’s progress is blocked as the important states.
 This is compatible with a definition of importance in terms of differences of values and policies between states; the agent’s failure at these states would typically lead to negative feedback, while some other choice of action would result in success and positive feedback.
 But the assumptions required for the agent to know where the goal is and when its progress is blocked prevent Parti-game from being a solution to the general problem.</p>

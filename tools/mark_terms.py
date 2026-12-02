@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Mark the three title terms, and "intelligent agent", wherever they appear in the dissertation's running text.
+"""Mark the three title terms, "intelligent agent" and "reinforcement learning", wherever they appear in the dissertation's running text.
 
     python3 tools/mark_terms.py            # mark pages/p003.html ... pages/p265.html
     python3 tools/mark_terms.py --dry-run  # only count what it would mark
 
 Each "cognitive economy", "representation(s)", "on-line" (with "learning" when it
-follows) and "intelligent agent(s)" becomes <a class="term" href="w0N-....html">...</a>, which opens that term's
+follows), "intelligent agent(s)" and "reinforcement learning" becomes <a class="term" href="w0N-....html">...</a>, which opens that term's
 pop-up. Where Dr. Finton uses the term in a specifically different sense, the link gets
 a #...-ctx-... hash naming a context section of the write-up (data-tab="context"),
 which adds a tab for that sense and opens the pop-up on it. CONTEXTS below says which.
@@ -27,6 +27,7 @@ TERMS = [
     ('w02-representation.html', re.compile(r'\brepresentations?\b', re.I)),
     ('w03-on-line-learning.html', re.compile(r'\bon-line(?:\s+learning)?\b', re.I)),
     ('w04-intelligent-agent.html', re.compile(r'\bintelligent\s+agents?\b', re.I)),
+    ('w05-reinforcement-learning.html', re.compile(r'\breinforcement\s+learning\b', re.I)),
 ]
 
 # Context tabs. Each rule: (write-up, context id, test). A test is either
@@ -71,6 +72,17 @@ CONTEXTS = [
     ('w03-on-line-learning.html', 'ol-ctx-algorithms', ('line', 'p133.html', 'implemented in on-line algorithms')),
     # intelligent agent
     ('w04-intelligent-agent.html', 'ia-ctx-general', ('line', 'p199.html', 'feature extraction by intelligent agents')),
+    # reinforcement learning: the field (checked first), then the methods and learners
+    ('w05-reinforcement-learning.html', 'rl-ctx-field', ('line', 'p017.html', 'is an important field of study')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-field', ('after', r'^\s+studies\b')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-field', ('line', 'p020.html', 'Modern reinforcement learning descends')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-field', ('line', 'p020.html', 'From optimal control, reinforcement learning gained')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-field', ('line', 'p095.html', 'Researchers in reinforcement learning')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-methods', ('after', r'^\s+(?:algorithms?|methods?|agents?|systems?|capability)\b')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-methods', ('before', r'\bdoing\s+$')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-methods', ('line', 'p128.html', 'common to most algorithms for reinforcement learning')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-methods', ('line', 'p128.html', 'other mechanisms for reinforcement learning')),
+    ('w05-reinforcement-learning.html', 'rl-ctx-methods', ('line', 'p072.html', 'learning action values in reinforcement learning')),
 ]
 
 SKIP_TAGS = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'title', 'head', 'script', 'style', 'svg', 'aside', 'math'}
