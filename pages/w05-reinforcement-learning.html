@@ -24,7 +24,7 @@
 <h2 id="rl-summary-h">Summary</h2>
 <p>Dr. Finton defines reinforcement learning by the feedback the agent gets: "The distinguishing characteristic of reinforcement learning is the type of feedback given to the agent—not the type of algorithm or representation employed by the agent" (<a href="p017.html#q-rl-distinguishing">p. 4</a>). That feedback "is usually just a number, possibly delayed in time" (<a href="p018.html#q-rl-number">p. 5</a>), so "reinforcement learning is a kind of 'trial-and-error' learning with occasional feedback from a critic, rather than from a teacher" (<a href="p018.html#q-gl-rl">p. 5</a>). The agent's aim is plain: "Simply put, the goal of the agent is to maximize its reinforcement over the long run" (<a href="p048.html#q-rl-goal">p. 35</a>).</p>
 <p>More broadly, reinforcement learning is the branch of machine learning that Sutton and Barto's textbook, which Dr. Finton cites, opens by defining: "Reinforcement learning is learning what to do—how to map situations to actions—so as to maximize a numerical reward signal" (2nd edition, 2018, p. 1). It is the framework of the whole dissertation: "this dissertation frames the issues within a particular framework for understanding intelligent action: reinforcement learning" (<a href="p015.html#q-ia-framework">p. 2</a>).</p>
-<p>The name comes from the psychology of animal learning, where a response that is followed by food or some other reward is said to be "reinforced". The mathematics comes from optimal control, through Bellman's dynamic programming. Since 1997 neuroscientists have matched the reward signal of reinforcement learning methods to the firing of dopamine neurons in the brain. And since Dr. Finton wrote, it has become one of the main tools of artificial intelligence: it taught programs to play Atari games from the screen alone (2015) and to beat human Go champions (2016), and it is how large language models such as ChatGPT are tuned to human preferences. In 2025 Barto and Sutton received the 2024 Turing Award for it. The tabs from "Psychology" on tell these stories.</p>
+<p>The name comes from the psychology of animal learning, where a response that is followed by food or some other reward is said to be "reinforced". The mathematics comes from optimal control, through Bellman's dynamic programming. Since 1997 neuroscientists have matched the reward signal of reinforcement learning methods to the firing of dopamine neurons in the brain. And since Dr. Finton wrote, it has become one of the main tools of artificial intelligence: it taught programs to play Atari games from the screen alone (2015) and to beat human Go champions (2016), and it is how large language models such as ChatGPT are tuned to human preferences. In 2025 Barto and Sutton received the 2024 Turing Award for it. The Commentary pages tell these stories, starting with <a href="w05-reinforcement-learning.html#rl-psychology">the psychology</a>.</p>
 </section>
 
 <section id="rl-finton">
@@ -88,7 +88,7 @@
 <p>Sutton and Barto tell the history the same way, in three threads: "All three threads came together in the late 1980s to produce the modern field of reinforcement learning" (2018, §1.7, p. 13).</p>
 </section>
 
-<section id="rl-psychology">
+<section id="rl-psychology" data-tab="no">
 <h2 id="rl-psychology-h">Psychology: the word "reinforcement"</h2>
 <p>In psychology a reinforcement is whatever, following a response, makes that response more likely to happen again. (That definition is my summary of the sources below.)</p>
 <ul>
@@ -100,7 +100,7 @@
 <p>The AI field borrowed the word but changed it. Kaelbling, Littman and Moore warn that their subject "differs considerably in the details and in the use of the word ‘reinforcement.’" In psychology a reinforcer strengthens a response by definition. In reinforcement learning the "reinforcement" is the reward number itself, and it can be bad: Dr. Finton's gridworld agent gets "a reward of −1" for walking into the wall (<a href="p023.html">p. 10</a>).</p>
 </section>
 
-<section id="rl-neuroscience">
+<section id="rl-neuroscience" data-tab="no">
 <h2 id="rl-neuroscience-h">Neuroscience: dopamine</h2>
 <p>The best-known link between reinforcement learning and the brain is a 1997 paper in <i>Science</i> by Wolfram Schultz, Peter Dayan and P. Read Montague, "A neural substrate of prediction and reward". Recording from monkeys, they reported dopamine neurons "whose fluctuating output apparently signals changes or errors in the predictions of future salient and rewarding events" (abstract).</p>
 <ul>
@@ -112,7 +112,7 @@
 <p>The paper appeared five years before the dissertation, which doesn't cite it. It bears on the first of Dr. Finton's two reasons for studying reinforcement learning, that it "may lead to a better understanding of cognition in general" (<a href="p017.html">p. 4</a>).</p>
 </section>
 
-<section id="rl-control-ai">
+<section id="rl-control-ai" data-tab="no">
 <h2 id="rl-control-ai-h">Control and early AI</h2>
 <ul>
   <li><b>Bellman's dynamic programming (1954).</b> Richard Bellman wrote that "the theory was created to treat the mathematical problems arising from the study of various multi-stage decision processes" (p. 503). Its centre is his Principle of Optimality: "An optimal policy has the property that whatever the initial state and initial decisions are, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decisions" (p. 504). The Bellman equations that Dr. Finton uses come from this, for example Equation 4, "the Bellman optimality equation for Q∗" (<a href="p056.html#eq-4">p. 43</a>).</li>
@@ -122,7 +122,7 @@
 </ul>
 </section>
 
-<section id="rl-since-2002">
+<section id="rl-since-2002" data-tab="no">
 <h2 id="rl-since-2002-h">Since 2002</h2>
 <p>When Dr. Finton finished, reinforcement learning's best-known success was TD-Gammon, which learned backgammon "at the level of world-class human players" (<a href="p019.html">p. 6</a>). Since then:</p>
 <ul>
